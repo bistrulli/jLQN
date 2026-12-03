@@ -36,6 +36,10 @@ def get_cli():
                         help='The probability of an asynchronous call.', required=False)
     parser.add_argument("-parallel", "--prob-parallel", type=float, default=0.0,
                         help='The probability of parallel calls.', required=False)
+
+    # Reproducibility
+    parser.add_argument("-seed", "--seed", type=int, default=None,
+                        help='Seed for random and numpy.random (default: unseeded, as before).', required=False)
     
     return parser.parse_args()
 

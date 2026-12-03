@@ -1,6 +1,7 @@
 from utils import *
 from jinja2 import Environment, FileSystemLoader
 import random
+import numpy as np
 import os
 import re
 
@@ -83,6 +84,10 @@ def get_highest_lqn_value(folder_path):
 
 if __name__ == '__main__':
     args = get_cli()
+
+    if args.seed is not None:
+        random.seed(args.seed)
+        np.random.seed(args.seed)
 
     max_len = 2 #len(str(args.num_lqns))
 

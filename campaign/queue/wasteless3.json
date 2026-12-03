@@ -8,7 +8,7 @@
   {
    "sid": "s07",
    "cls": "synch",
-   "model": "results/lqnmodel/20250522_synch/lqn07-8f.lqn",
+   "model": "campaign/models/20250522_synch/lqn07-8f.lqn",
    "prcp": true,
    "demands": {
     "Entr1": 2.4201,
@@ -417,7 +417,7 @@
   {
    "sid": "a01",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn01-7f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn01-7f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.6701,
@@ -654,7 +654,7 @@
   {
    "sid": "a02",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn02-8f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn02-8f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.3301000000000003,
@@ -958,7 +958,7 @@
   {
    "sid": "a03",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn03-6f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn03-6f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.4301000000000004,
@@ -1198,7 +1198,7 @@
   {
    "sid": "a04",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn04-16f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn04-16f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.21009999999999998,
@@ -1837,7 +1837,7 @@
   {
    "sid": "a05",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn05-7f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn05-7f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.4001,
@@ -2069,7 +2069,7 @@
   {
    "sid": "a06",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn06-6f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn06-6f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.4001,
@@ -2214,7 +2214,7 @@
   {
    "sid": "a07",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn07-15f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn07-15f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.3501000000000003,
@@ -2742,7 +2742,7 @@
   {
    "sid": "a08",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn08-5f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn08-5f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.3601,
@@ -2863,7 +2863,7 @@
   {
    "sid": "a09",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn09-5f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn09-5f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.4901,
@@ -3071,7 +3071,7 @@
   {
    "sid": "a10",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn10-14f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn10-14f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.2201,
@@ -3636,7 +3636,7 @@
   {
    "sid": "a11",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn11-12f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn11-12f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.0201,
@@ -4068,7 +4068,7 @@
   {
    "sid": "a12",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn12-11f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn12-11f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.4101000000000004,
@@ -4468,7 +4468,7 @@
   {
    "sid": "a13",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn13-5f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn13-5f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.5601,
@@ -4676,7 +4676,7 @@
   {
    "sid": "a14",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn14-6f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn14-6f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.9301,
@@ -4945,7 +4945,7 @@
   {
    "sid": "a15",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn15-5f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn15-5f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 3.0001,
@@ -5066,7 +5066,7 @@
   {
    "sid": "a16",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn16-6f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn16-6f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.0701,
@@ -5335,7 +5335,7 @@
   {
    "sid": "a17",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn17-9f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn17-9f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.9101000000000004,
@@ -5715,7 +5715,7 @@
   {
    "sid": "a18",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn18-19f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn18-19f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.9201,
@@ -6465,7 +6465,7 @@
   {
    "sid": "a19",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn19-10f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn19-10f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.48009999999999997,
@@ -6833,7 +6833,7 @@
   {
    "sid": "a20",
    "cls": "asynch",
-   "model": "results/lqnmodel/20250526_asynch/lqn20-14f.lqn",
+   "model": "campaign/models/20250526_asynch/lqn20-14f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.1001000000000003,
@@ -7398,7 +7398,7 @@
   {
    "sid": "x10",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn10-4f.lqn",
+   "model": "campaign/models/20261203_async100/lqn10-4f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.7901,
@@ -7480,7 +7480,7 @@
   {
    "sid": "x18",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn18-5f.lqn",
+   "model": "campaign/models/20261203_async100/lqn18-5f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.2701,
@@ -7574,7 +7574,7 @@
   {
    "sid": "x01",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn01-8f.lqn",
+   "model": "campaign/models/20261203_async100/lqn01-8f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.0001,
@@ -7704,7 +7704,7 @@
   {
    "sid": "x06",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn06-9f.lqn",
+   "model": "campaign/models/20261203_async100/lqn06-9f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.5101,
@@ -7846,7 +7846,7 @@
   {
    "sid": "x09",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn09-10f.lqn",
+   "model": "campaign/models/20261203_async100/lqn09-10f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.6901,
@@ -8000,7 +8000,7 @@
   {
    "sid": "x07",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn07-11f.lqn",
+   "model": "campaign/models/20261203_async100/lqn07-11f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.9201,
@@ -8166,7 +8166,7 @@
   {
    "sid": "x12",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn12-13f.lqn",
+   "model": "campaign/models/20261203_async100/lqn12-13f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.6301,
@@ -8356,7 +8356,7 @@
   {
    "sid": "x02",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn02-14f.lqn",
+   "model": "campaign/models/20261203_async100/lqn02-14f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.9701,
@@ -8558,7 +8558,7 @@
   {
    "sid": "x20",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn20-17f.lqn",
+   "model": "campaign/models/20261203_async100/lqn20-17f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.4001,
@@ -8796,7 +8796,7 @@
   {
    "sid": "x16",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn16-18f.lqn",
+   "model": "campaign/models/20261203_async100/lqn16-18f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.0101,
@@ -9046,7 +9046,7 @@
   {
    "sid": "x03",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn03-12f.lqn",
+   "model": "campaign/models/20261203_async100/lqn03-12f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 1.7801,
@@ -9224,7 +9224,7 @@
   {
    "sid": "x04",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn04-7f.lqn",
+   "model": "campaign/models/20261203_async100/lqn04-7f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.3101,
@@ -9342,7 +9342,7 @@
   {
    "sid": "x05",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn05-5f.lqn",
+   "model": "campaign/models/20261203_async100/lqn05-5f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.0101,
@@ -9436,7 +9436,7 @@
   {
    "sid": "x08",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn08-9f.lqn",
+   "model": "campaign/models/20261203_async100/lqn08-9f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.7601,
@@ -9578,7 +9578,7 @@
   {
    "sid": "x11",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn11-10f.lqn",
+   "model": "campaign/models/20261203_async100/lqn11-10f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.6201000000000003,
@@ -9732,7 +9732,7 @@
   {
    "sid": "x13",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn13-16f.lqn",
+   "model": "campaign/models/20261203_async100/lqn13-16f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.2201000000000004,
@@ -9958,7 +9958,7 @@
   {
    "sid": "x14",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn14-7f.lqn",
+   "model": "campaign/models/20261203_async100/lqn14-7f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.8301000000000003,
@@ -10076,7 +10076,7 @@
   {
    "sid": "x15",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn15-9f.lqn",
+   "model": "campaign/models/20261203_async100/lqn15-9f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.5801,
@@ -10218,7 +10218,7 @@
   {
    "sid": "x17",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn17-4f.lqn",
+   "model": "campaign/models/20261203_async100/lqn17-4f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 2.9001,
@@ -10300,7 +10300,7 @@
   {
    "sid": "x19",
    "cls": "async100",
-   "model": "results/lqnmodel/20261203_async100/lqn19-11f.lqn",
+   "model": "campaign/models/20261203_async100/lqn19-11f.lqn",
    "prcp": false,
    "demands": {
     "Entr1": 0.3301,
