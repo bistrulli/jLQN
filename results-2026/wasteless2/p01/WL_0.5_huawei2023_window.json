@@ -1,0 +1,19 @@
+{
+ "sid": "p01",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn01-4f.lqn",
+ "label": "WL_0.5_huawei2023",
+ "variant": "w50",
+ "trace": "huawei2023",
+ "cfg": "WL_0.5",
+ "prefix": "p01w50-",
+ "t0": "2026-12-03T20:03:48Z",
+ "t1": "2026-12-03T20:13:50Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p01w50-entr1",
+  "p01w50-entr2",
+  "p01w50-entr3"
+ ]
+}
