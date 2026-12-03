@@ -1,0 +1,20 @@
+{
+ "sid": "p17",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn17-5f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "p17nc-",
+ "t0": "2026-12-03T21:48:43Z",
+ "t1": "2026-12-03T21:58:44Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p17nc-entr1",
+  "p17nc-entr2",
+  "p17nc-entr3",
+  "p17nc-entr4"
+ ]
+}
