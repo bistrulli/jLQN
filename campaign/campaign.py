@@ -161,7 +161,8 @@ class Lane:
                             check=False, out=fdir / "deploy.log")
                 if r.returncode == 0:
                     break
-                self.log(f"deploy {name} failed (attempt {attempt + 1}/3)")
+                why = [ln for ln in (r.stderr or "").splitlines() if ln.strip()][-3:]
+                self.log(f"deploy {name} failed (attempt {attempt + 1}/3): {' | '.join(why)[-600:]}")
                 time.sleep(60)
             else:
                 raise RuntimeError(f"deploy {name} failed 3 times, see {fdir / 'deploy.log'}")
@@ -399,6 +400,7 @@ class Lane:
         bg = ThreadPoolExecutor(1)        # deploys the next system while the current one runs
         collectors = ThreadPoolExecutor(8)
         nxt: Future | None = None
+        failed_in_a_row = 0
         for i, s in enumerate(systems):
             done = self.res_root / s["sid"] / "DONE"
             if done.exists():
@@ -410,9 +412,14 @@ class Lane:
                 try:
                     self.deploy(s)
                 except Exception as e2:  # noqa: BLE001
-                    self.log(f"FAILED {s['sid']}: {e2}; next system")
+                    failed_in_a_row += 1
+                    self.log(f"FAILED {s['sid']}: {e2}")
+                    if failed_in_a_row >= 2:  # systematic (permissions, quota, gcloud): stop, do not burn the queue
+                        self.log("STOPPED: 2 systems in a row failed to deploy; fix the cause, then pilot/start again")
+                        return
                     nxt = None
                     continue
+            failed_in_a_row = 0
             nxt = bg.submit(self.deploy, systems[i + 1]) if i + 1 < len(systems) else None
             pending: list[Future] = []
             for run in s["runs"]:

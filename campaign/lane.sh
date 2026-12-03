@@ -10,6 +10,7 @@
 #   bash campaign/lane.sh status    progress and first results, from the result branches pushed by the VM
 #   bash campaign/lane.sh logs <lane>   follow the log of one lane (Ctrl-C to leave)
 #   bash campaign/lane.sh stop      stop every lane (a later start resumes)
+#   bash campaign/lane.sh why <lane>    show the cause of the last failure (deploy log, service state)
 #   bash campaign/lane.sh vm-stop   stop the VM (only the disk is billed); vm-start to start it again
 #   bash campaign/lane.sh bootstrap (runs ON the VM, called by `up`)
 #
@@ -277,6 +278,16 @@ cmd_logs() {
   exec gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" -- "tail -n 40 -F ~/lanes/$1/campaign.log"
 }
 
+cmd_why() {
+  load_lanes; need_tools
+  local L="${1:-${LANES[0]}}"
+  on_vm "echo '== service'; systemctl --no-pager --plain status wl-lane@$L 2>&1 | head -4;
+    echo '== last lines of the lane log'; tail -n 5 ~/lanes/$L/campaign.log 2>/dev/null;
+    f=\$(ls -t ~/lanes/$L/work/*/*/*/Entr*/deploy.log 2>/dev/null | head -1);
+    echo \"== newest deploy log: \$f\"; [ -n \"\$f\" ] && grep -v '^\s*\$' \"\$f\" | tail -n 25;
+    echo '== gcloud on the VM'; gcloud --version 2>&1 | head -3; gcloud config list 2>&1 | grep -E 'account|project'"
+}
+
 cmd_vm() {  # vm-start | vm-stop | ssh
   load_lanes; need_tools
   case "$1" in
@@ -293,6 +304,7 @@ case "${1:-}" in
   pilot|start|stop) cmd_lanes "$1" ;;
   status) cmd_status ;;
   logs) cmd_logs "${2:-}" ;;
+  why) cmd_why "${2:-}" ;;
   bootstrap) cmd_bootstrap ;;
-  *) sed -n '2,24p' "$0"; exit 2 ;;
+  *) sed -n '2,25p' "$0"; exit 2 ;;
 esac
