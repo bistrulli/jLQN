@@ -1,0 +1,19 @@
+{
+ "sid": "s05",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn05-4f.lqn",
+ "label": "GCR_twitter",
+ "variant": "gcr",
+ "trace": "twitter",
+ "cfg": "GCR",
+ "prefix": "s05gcr-",
+ "t0": "2026-12-03T22:12:16Z",
+ "t1": "2026-12-03T22:22:18Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s05gcr-entr1",
+  "s05gcr-entr2",
+  "s05gcr-entr3"
+ ]
+}
