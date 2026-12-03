@@ -1,0 +1,19 @@
+{
+ "sid": "s05",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn05-4f.lqn",
+ "label": "WL_1.0_twitter",
+ "variant": "w100",
+ "trace": "twitter",
+ "cfg": "WL_1.0",
+ "prefix": "s05w100-",
+ "t0": "2026-12-03T21:52:13Z",
+ "t1": "2026-12-03T22:02:14Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s05w100-entr1",
+  "s05w100-entr2",
+  "s05w100-entr3"
+ ]
+}
