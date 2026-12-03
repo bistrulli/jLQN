@@ -76,3 +76,6 @@ Creating Revision.............................Terminated
 2026-12-03T18:13:14Z [wasteless3] s07 NC_twitter: start (variant nc, trace twitter)
 2026-12-03T18:23:15Z [wasteless3] s07 NC_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-03T18:23:16Z [wasteless3] s07 PRCP_twitter: start (variant prcp, trace twitter)
+2026-12-03T18:32:22Z [wasteless3] s07 NC_twitter: collected; flags none
+2026-12-03T18:33:17Z [wasteless3] s07 PRCP_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-03T18:33:18Z [wasteless3] s07 GCR_twitter: start (variant gcr, trace twitter)
