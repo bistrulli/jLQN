@@ -1,3 +1,4 @@
 lane,sid,cls,label,cfg,trace,t0,requests,failures,rt_mean_ms,rt_p95_ms,billable_s,cost_usd,starts,instances_max,delivery_min,flags
 wasteless2,p01,par,WL_1.0_twitter,WL_1.0,twitter,2026-12-03T18:13:12Z,15921,0,4154.024159317556,11000.0,82954.7,2.1888,351,130,0.9997528270407218,
 wasteless2,p01,par,WL_0.75_twitter,WL_0.75,twitter,2026-12-03T18:23:14Z,16877,0,3851.218727647036,10000.0,91566.0,2.416,488,189,0.9859434237386994,
+wasteless2,p01,par,WL_0.5_twitter,WL_0.5,twitter,2026-12-03T18:33:16Z,16874,0,3847.6953236033364,10000.0,95508.1,2.52,450,191,0.9880938484883857,
