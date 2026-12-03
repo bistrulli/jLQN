@@ -1,0 +1,19 @@
+{
+ "sid": "p01",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn01-4f.lqn",
+ "label": "WL_0.25_twitter",
+ "variant": "w25",
+ "trace": "twitter",
+ "cfg": "WL_0.25",
+ "prefix": "p01w25-",
+ "t0": "2026-12-03T18:53:20Z",
+ "t1": "2026-12-03T19:03:22Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p01w25-entr1",
+  "p01w25-entr2",
+  "p01w25-entr3"
+ ]
+}
