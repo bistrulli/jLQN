@@ -119,6 +119,10 @@ public class Main {
         outputDirOption.setRequired(true);
         options.addOption(outputDirOption);
 
+        Option namePrefixOption = new Option("x", "name-prefix", true, "Prefix of the deployed function names (default: none, the 2025 names)");
+        namePrefixOption.setRequired(false);
+        options.addOption(namePrefixOption);
+
         CommandLineParser parser = new DefaultParser();
         HelpFormatter formatter = new HelpFormatter();
 
@@ -132,7 +136,9 @@ public class Main {
             String lqnPath = cmd.getOptionValue("lqnPath");
             String outputDir = cmd.getOptionValue("output");
 
-            return new Config(project, region, isTest, isSleep, prometheusIp, lqnPath, outputDir);
+            Config c = new Config(project, region, isTest, isSleep, prometheusIp, lqnPath, outputDir);
+            c.setNamePrefix(cmd.getOptionValue("name-prefix", ""));
+            return c;
         } catch (ParseException e) {
             System.out.println(e.getMessage());
             formatter.printHelp("utility-name", options);

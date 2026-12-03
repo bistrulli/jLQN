@@ -218,12 +218,12 @@ public class LqnToGcf {
         if (Paths.get(dest.toString() + File.separator + "pom.xml").toFile().exists())
             this.updatePlaceholder(Paths.get(dest.toString() + File.separator + "pom.xml"), "$fname", f.getName());
         if (Paths.get(dest.toString() + File.separator + "deploy.sh").toFile().exists()) {
-            this.updatePlaceholder(Paths.get(dest.toString() + File.separator + "deploy.sh"), "$fname", f.getName());
+            this.updatePlaceholder(Paths.get(dest.toString() + File.separator + "deploy.sh"), "$fname", Main.config.functionName(f.getName()));
             this.updatePlaceholder(Paths.get(dest.toString() + File.separator + "deploy.sh"), "$region", Main.config.getRegionName());
             this.updatePlaceholder(Paths.get(dest.toString() + File.separator + "deploy.sh"), "$project", Main.config.getProjectName());
         }
         if (Paths.get(dest.toString() + File.separator + "update.sh").toFile().exists()) {
-            this.updatePlaceholder(Paths.get(dest.toString() + File.separator + "update.sh"), "$fname", f.getName());
+            this.updatePlaceholder(Paths.get(dest.toString() + File.separator + "update.sh"), "$fname", Main.config.functionName(f.getName()));
             this.updatePlaceholder(Paths.get(dest.toString() + File.separator + "update.sh"), "$region", Main.config.getRegionName());
             this.updatePlaceholder(Paths.get(dest.toString() + File.separator + "update.sh"), "$project", Main.config.getProjectName());
         }

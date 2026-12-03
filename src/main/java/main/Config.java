@@ -12,6 +12,7 @@ public class Config {
     private String prometheusIp;
     private String lqnModelPath;
     private String outputDirectory;
+    private String namePrefix = "";  // prefix of every deployed function name (FGCS 2026 campaign); "" = 2025 names
 
     public Config(String projectName, String regionName, Boolean testOption, Boolean sleepOption, 
     String prometheusIp, String lqnModelPath, String outputDirectory) {
@@ -66,5 +67,24 @@ public class Config {
 
     public String getOutputDirectory() {
         return outputDirectory;
+    }
+
+    public String getNamePrefix() {
+        return namePrefix;
+    }
+
+    public void setNamePrefix(String namePrefix) {
+        if (namePrefix == null) {
+            namePrefix = "";
+        }
+        if (!namePrefix.matches("[a-z0-9-]*") || (!namePrefix.isEmpty() && !Character.isLetter(namePrefix.charAt(0)))) {
+            throw new IllegalArgumentException("name prefix must be lowercase letters, digits or '-', starting with a letter: " + namePrefix);
+        }
+        this.namePrefix = namePrefix;
+    }
+
+    /** Deployed function name of an entry: the 2025 name when the prefix is empty, else prefix + lowercase entry name. */
+    public String functionName(String entryName) {
+        return namePrefix.isEmpty() ? entryName : namePrefix + entryName.toLowerCase();
     }
 }
