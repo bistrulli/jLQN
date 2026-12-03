@@ -31,8 +31,9 @@ FN_SA="wl-functions" # runtime SA of the functions in each project (EXPERIMENT_S
 VM_SA="wl-loader"    # SA of the loader VM (in the first project): deploys, invokes, reads Cloud Monitoring/Logging
 APIS=(run.googleapis.com cloudfunctions.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
       compute.googleapis.com monitoring.googleapis.com logging.googleapis.com iam.googleapis.com
-      iamcredentials.googleapis.com storage.googleapis.com)
-LOADER_ROLES=(roles/editor roles/run.invoker roles/monitoring.viewer)  # editor: dedicated throwaway projects
+      iamcredentials.googleapis.com storage.googleapis.com cloudresourcemanager.googleapis.com
+      serviceusage.googleapis.com)   # gcloud functions deploy needs Cloud Resource Manager (first pilot, 2026-12-03)
+LOADER_ROLES=(roles/editor roles/run.invoker roles/monitoring.viewer roles/logging.viewer)  # editor: throwaway projects
 BUILD_ROLES=(roles/cloudbuild.builds.builder roles/logging.logWriter roles/artifactregistry.writer
              roles/storage.objectViewer)
 EXPORTER_IMAGE="${EXPORTER_IMAGE:-prometheuscommunity/stackdriver-exporter:latest}"
@@ -127,8 +128,10 @@ cmd_up() {
     for r in "${LOADER_ROLES[@]}"; do
       retry gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$LOADER" --role "$r" --condition=None -q --format=none
     done
-    # actAs only on the functions' SA (deploy --service-account), not project-wide
+    # actAs only on the functions' SA (deploy --service-account) and on the gen2 build SA, not project-wide
     retry gcloud iam service-accounts add-iam-policy-binding "$FN_SA@$P.iam.gserviceaccount.com" --project "$P" \
+      --member "serviceAccount:$LOADER" --role roles/iam.serviceAccountUser -q --format=none
+    retry gcloud iam service-accounts add-iam-policy-binding "$N-compute@developer.gserviceaccount.com" --project "$P" \
       --member "serviceAccount:$LOADER" --role roles/iam.serviceAccountUser -q --format=none
     for r in "${BUILD_ROLES[@]}"; do  # gen2 builds run as the default compute SA in projects created after 2024
       retry gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$N-compute@developer.gserviceaccount.com" \
