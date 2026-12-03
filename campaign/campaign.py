@@ -458,6 +458,27 @@ class Lane:
         self.log("lane finished")
 
 
+def reset(lane: str, dry: bool, tag: str) -> None:
+    """Delete every function of the lane's project/region (as the 2025 delete_gcf_functions.sh) and move the lane's
+    results to pilot/<tag>/<lane> on its branch, so the next run starts clean (nothing is lost)."""
+    L = Lane(lane, dry)
+    L.prepare_results()
+    r = L.sh(["gcloud", "functions", "list", "--regions", L.region, "--project", L.project,
+              "--format=value(name.basename())"])
+    names = [n for n in r.stdout.split() if n]
+    with ThreadPoolExecutor(DEPLOY_WORKERS) as ex:
+        list(ex.map(lambda n: L.sh(["gcloud", "functions", "delete", n, "--gen2", "--region", L.region, "--project",
+                                    L.project, "--quiet"], check=False), names))
+    L.log(f"reset: {len(names)} functions deleted")
+    src, dst = L.res_root, L.res_repo / "pilot" / tag / lane
+    if src.exists() and any(src.iterdir()) and not dry:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        L.sh(["git", "mv", str(src), str(dst)], cwd=L.res_repo)
+        L.push([dst.parent, L.res_repo / "results-2026"], f"{lane}: pilot {tag} archived, results reset")
+    shutil.rmtree(L.work, ignore_errors=True)  # regenerate with the current generator/templates
+    L.log(f"reset: results moved to pilot/{tag}/{lane}; work dir cleared")
+
+
 def status(results: Path) -> None:
     rows = []
     for p in sorted(results.glob("results-2026/*/runs.csv")):
@@ -493,11 +514,17 @@ def main() -> None:
     r.add_argument("--dry-run", action="store_true", help="generate for real, print every cloud/git/locust command")
     r.add_argument("--only", nargs="+", help="only these system ids (e.g. s05)")
     r.add_argument("--include-optional", action="store_true", help="also the optional Async100 systems")
+    rs = sub.add_parser("reset", help="delete the lane's functions and archive its results (before a new start)")
+    rs.add_argument("lane")
+    rs.add_argument("--tag", required=True, help="archive name, e.g. 2026-12-03a")
+    rs.add_argument("--dry-run", action="store_true")
     st = sub.add_parser("status")
     st.add_argument("--results", type=Path, default=REPO, help="a checkout that contains results-2026/<lane>/runs.csv")
     a = ap.parse_args()
     if a.cmd == "run":
         Lane(a.lane, a.dry_run).run(a.only, a.include_optional)
+    elif a.cmd == "reset":
+        reset(a.lane, a.dry_run, a.tag)
     else:
         status(a.results)
 

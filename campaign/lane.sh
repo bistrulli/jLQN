@@ -10,6 +10,8 @@
 #   bash campaign/lane.sh status    progress and first results, from the result branches pushed by the VM
 #   bash campaign/lane.sh logs <lane>   follow the log of one lane (Ctrl-C to leave)
 #   bash campaign/lane.sh stop      stop every lane (a later start resumes)
+#   bash campaign/lane.sh reset     after stop: delete every function of the 3 projects and archive the results so
+#                                   far under pilot/<date> on the result branches (the next pilot/start is clean)
 #   bash campaign/lane.sh why <lane>    show the cause of the last failure (deploy log, service state)
 #   bash campaign/lane.sh running   what is still running: lane services and processes on the VM, builds and
 #                                   functions in each project (exit 0 only when nothing runs)
@@ -269,6 +271,22 @@ cmd_lanes() {  # pilot | start | stop
   esac
 }
 
+cmd_reset() {
+  load_lanes; need_tools
+  local tag remote L
+  tag="$(date -u +%Y-%m-%dT%H%M)"
+  remote="set -e; cd ~/jLQN && git pull -q --ff-only && mvn -q -DskipTests package"
+  for L in "${LANES[@]}"; do
+    remote+="; systemctl is-active -q wl-lane@$L && { echo 'lane $L still running: bash campaign/lane.sh stop first'; exit 1; } || true"
+  done
+  for L in "${LANES[@]}"; do
+    remote+="; CLOUDSDK_CORE_DISABLE_PROMPTS=1 .venv/bin/python campaign/campaign.py reset $L --tag $tag"
+  done
+  [ "${DRY_RUN:-0}" = 1 ] && { echo "DRY_RUN on $VM_NAME: $remote"; return; }
+  on_vm "$remote"
+  echo "reset done (archive pilot/$tag on the result branches). Next: bash campaign/lane.sh pilot"
+}
+
 cmd_status() {
   load_lanes
   local tmp L
@@ -341,6 +359,7 @@ case "${1:-}" in
   logs) cmd_logs "${2:-}" ;;
   why) cmd_why "${2:-}" ;;
   running) cmd_running ;;
+  reset) cmd_reset ;;
   bootstrap) cmd_bootstrap ;;
-  *) sed -n '2,27p' "$0"; exit 2 ;;
+  *) sed -n '2,29p' "$0"; exit 2 ;;
 esac

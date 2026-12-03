@@ -12,6 +12,6 @@ gcloud beta functions deploy $fname \
 --no-allow-unauthenticated \
 --service-account="$EXPERIMENT_SA_EMAIL" \
 --project $project \
---max-instances=100 \
+--max-instances=400 \
 --min-instances=0 \
 --timeout=300
