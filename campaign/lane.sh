@@ -5,6 +5,11 @@
 #                                   to resume; DRY_RUN=1 prints every gcloud/gh command without running it)
 #   bash campaign/lane.sh check     read-only: what is missing (exit 1 if anything)
 #   bash campaign/lane.sh ssh       open a shell on the loader VM
+#   bash campaign/lane.sh pilot     run only the FIRST system of every lane (check its results before `start`)
+#   bash campaign/lane.sh start     run every lane to the end as a service on the VM (resumes where it stopped)
+#   bash campaign/lane.sh status    progress and first results, from the result branches pushed by the VM
+#   bash campaign/lane.sh logs <lane>   follow the log of one lane (Ctrl-C to leave)
+#   bash campaign/lane.sh stop      stop every lane (a later start resumes)
 #   bash campaign/lane.sh vm-stop   stop the VM (only the disk is billed); vm-start to start it again
 #   bash campaign/lane.sh bootstrap (runs ON the VM, called by `up`)
 #
@@ -195,7 +200,81 @@ export WL_LANES="$lanes"
 export GCP_REGION="$region"
 EOF
   grep -q "lanes.env" "$HOME/.bashrc" || echo 'source "$HOME/lanes.env"; source "$HOME/jLQN/.venv/bin/activate"' >> "$HOME/.bashrc"
-  echo "OK: bootstrap done (Prometheus :9090, exporter :9255 for $lanes)"
+  # deploy.sh uses `gcloud beta functions deploy` (2025): beta must be there and nothing may prompt
+  CLOUDSDK_CORE_DISABLE_PROMPTS=1 gcloud beta functions --help >/dev/null 2>&1 ||
+    die "gcloud beta is missing on the VM (sudo snap refresh google-cloud-cli, or install the beta component)"
+  # one systemd service per lane: restarts on failure and after a reboot, resumes from the results
+  local unit
+  unit="[Unit]
+Description=WasteLess FGCS 2026 campaign lane %i
+After=network-online.target docker.service
+
+[Service]
+User=$USER
+WorkingDirectory=$HOME/jLQN
+EnvironmentFile=-$HOME/lanes/%i/env
+Environment=PATH=$HOME/jLQN/.venv/bin:/snap/bin:/usr/local/bin:/usr/bin:/bin
+Environment=CLOUDSDK_CORE_DISABLE_PROMPTS=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=$HOME/jLQN/.venv/bin/python campaign/campaign.py run %i \$WL_ARGS
+Restart=on-failure
+RestartSec=120
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target"
+  echo "$unit" | sudo tee /etc/systemd/system/wl-lane@.service >/dev/null
+  sudo systemctl daemon-reload
+  echo "OK: bootstrap done (Prometheus :9090, exporter :9255 for $lanes; service wl-lane@<lane>)"
+}
+
+on_vm() { gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" -q --command "$1"; }
+
+cmd_lanes() {  # pilot | start | stop
+  load_lanes; need_tools
+  local remote L first
+  if [ "$1" = stop ]; then
+    remote=""
+    for L in "${LANES[@]}"; do remote+="sudo systemctl stop wl-lane@$L || true; "; done
+  else
+    remote="set -e; cd ~/jLQN && git pull -q --ff-only && mvn -q -DskipTests package && mkdir -p ~/lanes"
+    for L in "${LANES[@]}"; do
+      first="$(python3 -c "import json; print(json.load(open('$HERE/queue/$L.json'))['systems'][0]['sid'])")"
+      if [ "$1" = pilot ]; then
+        remote+="; mkdir -p ~/lanes/$L && echo 'WL_ARGS=--only $first' > ~/lanes/$L/env && sudo systemctl restart wl-lane@$L"
+      else
+        remote+="; mkdir -p ~/lanes/$L && : > ~/lanes/$L/env && sudo systemctl enable -q wl-lane@$L && sudo systemctl restart wl-lane@$L"
+      fi
+    done
+  fi
+  [ "${DRY_RUN:-0}" = 1 ] && { echo "DRY_RUN on $VM_NAME: $remote"; return; }
+  on_vm "$remote"
+  on_vm "systemctl --no-pager --plain list-units 'wl-lane@*' | head -5"
+  case "$1" in
+    pilot) echo "pilot started (first system of each lane). Watch: bash campaign/lane.sh status ; bash campaign/lane.sh logs <lane>" ;;
+    start) echo "campaign started. Watch: bash campaign/lane.sh status ; bash campaign/lane.sh logs <lane>" ;;
+    stop) echo "lanes stopped (start resumes)" ;;
+  esac
+}
+
+cmd_status() {
+  load_lanes
+  local tmp L
+  tmp="$(mktemp -d)"
+  git -C "$HERE/.." fetch -q origin "+refs/heads/results-*:refs/remotes/origin/results-*" 2>/dev/null || true
+  for L in "${LANES[@]}"; do
+    mkdir -p "$tmp/results-2026/$L"
+    git -C "$HERE/.." show "origin/results-$L:results-2026/$L/runs.csv" > "$tmp/results-2026/$L/runs.csv" 2>/dev/null ||
+      rm -f "$tmp/results-2026/$L/runs.csv"
+  done
+  python3 "$HERE/campaign.py" status --results "$tmp"
+  rm -rf "$tmp"
+}
+
+cmd_logs() {
+  load_lanes; need_tools
+  [ -n "${1:-}" ] || die "usage: lane.sh logs <lane> (one of: ${LANES[*]})"
+  exec gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" -- "tail -n 40 -F ~/lanes/$1/campaign.log"
 }
 
 cmd_vm() {  # vm-start | vm-stop | ssh
@@ -211,6 +290,9 @@ case "${1:-}" in
   up) cmd_up ;;
   check) cmd_check ;;
   ssh|vm-stop|vm-start) cmd_vm "$1" ;;
+  pilot|start|stop) cmd_lanes "$1" ;;
+  status) cmd_status ;;
+  logs) cmd_logs "${2:-}" ;;
   bootstrap) cmd_bootstrap ;;
-  *) sed -n '2,19p' "$0"; exit 2 ;;
+  *) sed -n '2,24p' "$0"; exit 2 ;;
 esac
