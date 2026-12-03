@@ -298,7 +298,8 @@ cmd_why() {
     echo '== last lines of the lane log'; tail -n 5 ~/lanes/$L/campaign.log 2>/dev/null;
     f=\$(ls -t ~/lanes/$L/work/*/*/*/Entr*/deploy.log 2>/dev/null | head -1);
     echo \"== newest deploy log: \$f\"; [ -n \"\$f\" ] && grep -v '^\s*\$' \"\$f\" | tail -n 25;
-    echo '== gcloud on the VM'; gcloud --version 2>&1 | head -3; gcloud config list 2>&1 | grep -E 'account|project'"
+    echo '== gcloud on the VM'; gcloud --version 2>&1 | head -3; gcloud config list 2>&1 | grep -E 'account|project';
+    echo '== snapd (refreshes kill running gcloud)'; snap refresh --time 2>&1 | head -4; snap changes 2>&1 | tail -4"
 }
 
 cmd_running() {

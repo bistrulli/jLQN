@@ -173,8 +173,16 @@ class Lane:
         args = [str(spec["concurrency"]), "400", "0"]
         if v == "prcp":
             args += [f"{spec['cpu']:g}", f"{spec['memory_mib']}Mi"]
-        self.sh(["bash", "update.sh", *args], cwd=fdir, out=fdir / "update.log")
-        return self.describe(name, spec, check_memory=(v == "prcp"))
+        for attempt in range(3):  # gcloud on the VM is occasionally SIGTERMed (exit 143): retry, as for deploy.sh
+            try:
+                self.sh(["bash", "update.sh", *args], cwd=fdir, out=fdir / "update.log")
+                return self.describe(name, spec, check_memory=(v == "prcp"))
+            except RuntimeError as e:
+                if attempt == 2:
+                    raise
+                self.log(f"update {name} failed (attempt {attempt + 1}/3): {str(e)[-300:]}")
+                time.sleep(30)
+        raise RuntimeError(f"update {name} failed")
 
     def describe(self, name: str, spec: dict, check_memory: bool) -> dict:
         if self.dry:
