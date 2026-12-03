@@ -1,0 +1,19 @@
+{
+ "sid": "p01",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn01-4f.lqn",
+ "label": "GCR_azure2019",
+ "variant": "gcr",
+ "trace": "azure2019",
+ "cfg": "GCR",
+ "prefix": "p01gcr-",
+ "t0": "2026-12-03T19:23:26Z",
+ "t1": "2026-12-03T19:33:28Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p01gcr-entr1",
+  "p01gcr-entr2",
+  "p01gcr-entr3"
+ ]
+}
