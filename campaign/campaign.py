@@ -193,18 +193,32 @@ class Lane:
         d = json.loads(r.stdout)
         tmpl = d["spec"]["template"]
         ann = tmpl["metadata"].get("annotations", {})
+        # every max-instances limit anywhere in the service (service level from the functions deploy, revision level
+        # from update.sh): Cloud Run applies the smallest (pilot: deploy.sh max 100 capped the services at ~100)
+        def max_limits(node, path=""):
+            if isinstance(node, dict):
+                for k, val in node.items():
+                    yield from max_limits(val, f"{path}/{k}")
+            elif isinstance(node, list):
+                for i, val in enumerate(node):
+                    yield from max_limits(val, f"{path}/{i}")
+            elif isinstance(node, (str, int)) and str(node).isdigit() and any(
+                    t in path.lower() for t in ("maxscale", "max-instances", "maxinstance", "max_instance")):
+                yield path, int(node)
+        limits = dict(max_limits(d))
         lim = tmpl["spec"]["containers"][0]["resources"]["limits"]
         got = {"service": name, "revision": d.get("status", {}).get("latestReadyRevisionName"),
                "concurrency": int(tmpl["spec"].get("containerConcurrency", 0)), "cpu": lim.get("cpu"),
                "memory": lim.get("memory"), "max": int(ann.get("autoscaling.knative.dev/maxScale", -1)),
-               "min": int(ann.get("autoscaling.knative.dev/minScale", 0))}
+               "min": int(ann.get("autoscaling.knative.dev/minScale", 0)), "max_limits": limits,
+               "max_effective": min(limits.values()) if limits else None}
         mem_mib = {"Mi": 1, "Gi": 1024, "M": 1e6 / 2 ** 20, "G": 1e9 / 2 ** 20}
         unit = next((u for u in ("Mi", "Gi", "M", "G") if str(got["memory"]).endswith(u)), None)
         got["memory_mib"] = round(float(str(got["memory"])[: -len(unit)]) * mem_mib[unit]) if unit else None
         cpu = str(got["cpu"])
         got["cpu_v"] = float(cpu[:-1]) / 1000 if cpu.endswith("m") else float(cpu)
         got["ok"] = (got["concurrency"] == spec["concurrency"] and abs(got["cpu_v"] - spec["cpu"]) < 1e-6
-                     and got["max"] == 400 and got["min"] == 0
+                     and got["max"] == 400 and got["min"] == 0 and (got["max_effective"] or 0) >= 400
                      and (not check_memory or (got["memory_mib"] is not None
                                                and abs(got["memory_mib"] - spec["memory_mib"]) <= 2)))
         if not got["ok"]:
