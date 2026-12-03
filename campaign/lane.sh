@@ -194,6 +194,8 @@ cmd_bootstrap() {
   # gcloud is a snap on Ubuntu: an automatic snap refresh kills running gcloud processes (first pilot: "Terminated",
   # "gcloud crashed" in the middle of builds), so refreshes are held for the whole campaign
   run sudo snap refresh --hold
+  # ssh sessions must not take running gcloud (snap) processes down with them (pilot: 'Terminated' at session end)
+  run sudo loginctl enable-linger "$USER"
   command -v docker >/dev/null || run sudo bash compute-engine/install_docker.sh
   [ -x .venv/bin/python ] || run python3 -m venv .venv
   run .venv/bin/pip install -q -r compute-engine/requirements.txt
@@ -251,7 +253,9 @@ cmd_lanes() {  # pilot | start | stop
     remote=""
     for L in "${LANES[@]}"; do remote+="sudo systemctl stop wl-lane@$L || true; "; done
   else
-    remote="set -e; cd ~/jLQN && git pull -q --ff-only && mvn -q -DskipTests package && mkdir -p ~/lanes"
+    # linger: gcloud is a snap, started while an ssh session is open it lands in the user's systemd manager,
+    # which is stopped (SIGTERM to gcloud: 'Terminated') when the last ssh session closes; linger keeps it alive
+    remote="set -e; sudo loginctl enable-linger \$USER; cd ~/jLQN && git pull -q --ff-only && mvn -q -DskipTests package && mkdir -p ~/lanes"
     for L in "${LANES[@]}"; do
       first="$(python3 -c "import json; print(json.load(open('$HERE/queue/$L.json'))['systems'][0]['sid'])")"
       if [ "$1" = pilot ]; then
