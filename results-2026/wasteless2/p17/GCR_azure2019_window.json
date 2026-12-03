@@ -1,0 +1,20 @@
+{
+ "sid": "p17",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn17-5f.lqn",
+ "label": "GCR_azure2019",
+ "variant": "gcr",
+ "trace": "azure2019",
+ "cfg": "GCR",
+ "prefix": "p17gcr-",
+ "t0": "2026-12-03T22:58:57Z",
+ "t1": "2026-12-03T23:08:58Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p17gcr-entr1",
+  "p17gcr-entr2",
+  "p17gcr-entr3",
+  "p17gcr-entr4"
+ ]
+}
