@@ -139,3 +139,4 @@ Creating Revision...........................Terminated
 2026-12-03T20:53:21Z [wasteless2] lane finished
 2026-12-03T21:26:36Z [wasteless2] start: 21 systems, 116 runs (dry=False)
 2026-12-03T21:38:41Z [wasteless2] p17: 28 functions deployed and configured in 725 s
+2026-12-03T21:48:43Z [wasteless2] p17 NC_twitter: start (variant nc, trace twitter)
