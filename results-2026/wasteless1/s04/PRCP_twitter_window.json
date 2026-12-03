@@ -1,0 +1,22 @@
+{
+ "sid": "s04",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn04-7f.lqn",
+ "label": "PRCP_twitter",
+ "variant": "prcp",
+ "trace": "twitter",
+ "cfg": "PRCP",
+ "prefix": "s04prcp-",
+ "t0": "2026-12-03T18:52:33Z",
+ "t1": "2026-12-03T19:02:35Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s04prcp-entr1",
+  "s04prcp-entr2",
+  "s04prcp-entr3",
+  "s04prcp-entr4",
+  "s04prcp-entr5",
+  "s04prcp-entr6"
+ ]
+}
