@@ -7,6 +7,7 @@
 #   bash campaign/lane.sh ssh       open a shell on the loader VM
 #   bash campaign/lane.sh pilot     run only the FIRST system of every lane (check its results before `start`)
 #   bash campaign/lane.sh start     run every lane to the end as a service on the VM (resumes where it stopped)
+#   bash campaign/lane.sh start <lane>   (re)start only that lane, e.g. after its queue changed; the others go on
 #   bash campaign/lane.sh status    progress and first results, from the result branches pushed by the VM
 #   bash campaign/lane.sh logs <lane>   follow the log of one lane (Ctrl-C to leave)
 #   bash campaign/lane.sh stop      stop every lane (a later start resumes)
@@ -246,16 +247,21 @@ WantedBy=multi-user.target"
 
 on_vm() { gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" -q --command "$1"; }
 
-cmd_lanes() {  # pilot | start | stop
+cmd_lanes() {  # pilot | start | stop [lane]
   load_lanes; need_tools
   local remote L first
+  if [ -n "${2:-}" ]; then  # only that lane: the running service of the others is not touched
+    [[ " ${LANES[*]} " == *" $2 "* ]] || die "unknown lane '$2' (one of: ${LANES[*]})"
+    LANES=("$2")
+  fi
   if [ "$1" = stop ]; then
     remote=""
     for L in "${LANES[@]}"; do remote+="sudo systemctl stop wl-lane@$L || true; "; done
   else
     # linger: gcloud is a snap, started while an ssh session is open it lands in the user's systemd manager,
     # which is stopped (SIGTERM to gcloud: 'Terminated') when the last ssh session closes; linger keeps it alive
-    remote="set -e; sudo loginctl enable-linger \$USER; cd ~/jLQN && git pull -q --ff-only && mvn -q -DskipTests package && mkdir -p ~/lanes"
+    # rebuild the generator only if its sources changed: the other lanes may be running it (java -jar) right now
+    remote="set -e; sudo loginctl enable-linger \$USER; cd ~/jLQN; old=\$(git rev-parse HEAD); git pull -q --ff-only; if ! git diff --quiet \$old HEAD -- src pom.xml || ! ls target/*.jar >/dev/null 2>&1; then mvn -q -DskipTests package; fi; mkdir -p ~/lanes"
     for L in "${LANES[@]}"; do
       first="$(python3 -c "import json; print(json.load(open('$HERE/queue/$L.json'))['systems'][0]['sid'])")"
       if [ "$1" = pilot ]; then
@@ -360,7 +366,7 @@ case "${1:-}" in
   up) cmd_up ;;
   check) cmd_check ;;
   ssh|vm-stop|vm-start) cmd_vm "$1" ;;
-  pilot|start|stop) cmd_lanes "$1" ;;
+  pilot|start|stop) cmd_lanes "$1" "${2:-}" ;;
   status) cmd_status ;;
   logs) cmd_logs "${2:-}" ;;
   why) cmd_why "${2:-}" ;;

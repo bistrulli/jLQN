@@ -7350,7 +7350,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   },
   {
    "sid": "x04",
@@ -7468,7 +7468,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   },
   {
    "sid": "x05",
@@ -7562,7 +7562,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   },
   {
    "sid": "x08",
@@ -7704,7 +7704,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   },
   {
    "sid": "x11",
@@ -7858,7 +7858,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   },
   {
    "sid": "x13",
@@ -8084,7 +8084,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   },
   {
    "sid": "x14",
@@ -8202,7 +8202,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   },
   {
    "sid": "x15",
@@ -8344,7 +8344,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   },
   {
    "sid": "x17",
@@ -8426,7 +8426,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   },
   {
    "sid": "x19",
@@ -8592,7 +8592,7 @@
     }
    ],
    "est_min": 23.0,
-   "optional": true
+   "optional": false
   }
  ]
 }
