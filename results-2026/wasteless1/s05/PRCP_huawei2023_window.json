@@ -1,0 +1,19 @@
+{
+ "sid": "s05",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn05-4f.lqn",
+ "label": "PRCP_huawei2023",
+ "variant": "prcp",
+ "trace": "huawei2023",
+ "cfg": "PRCP",
+ "prefix": "s05prcp-",
+ "t0": "2026-12-03T23:12:28Z",
+ "t1": "2026-12-03T23:22:30Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s05prcp-entr1",
+  "s05prcp-entr2",
+  "s05prcp-entr3"
+ ]
+}
