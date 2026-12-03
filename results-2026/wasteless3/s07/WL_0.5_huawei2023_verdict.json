@@ -1,0 +1,25 @@
+{
+ "label": "WL_0.5_huawei2023",
+ "duration_s": 602.0,
+ "locust": {
+  "requests": 9807,
+  "failures": 0,
+  "rt_mean_ms": 6352.220897452007,
+  "rt_p95_ms": 14000.0
+ },
+ "billable_s": 126212.00888099901,
+ "cost_usd": 3.330135900343039,
+ "starts": 644,
+ "instances_max": 243,
+ "delivery_min": 0.9714200358494324,
+ "service_time_max_dev": 0.18839354342813253,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
