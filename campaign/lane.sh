@@ -304,8 +304,8 @@ cmd_running() {
   local busy=0 L out
   say "loader VM $VM_NAME"
   out="$(on_vm "for L in ${LANES[*]}; do printf '%s %s\n' \$L \$(systemctl is-active wl-lane@\$L 2>/dev/null); done;
-    printf 'processes campaign.py=%s locust=%s gcloud=%s\n' \$(pgrep -fc 'campaign/campaign.py run' || true) \
-      \$(pgrep -fc 'bin/locust' || true) \$(pgrep -fc 'google-cloud-sdk|/snap/bin/gcloud|gcloud.py' || true)")" || die "cannot reach the VM"
+    printf 'processes campaign.py=%s locust=%s gcloud=%s\n' \$(pgrep -fc '[c]ampaign/campaign.py run' || true) \
+      \$(pgrep -fc '[b]in/locust' || true) \$(pgrep -fc '[g]oogle-cloud-sdk|/snap/bin/[g]cloud|[g]cloud.py' || true)")" || die "cannot reach the VM"
   echo "$out"
   grep -Eq ' (active|activating|reloading)$' <<<"$out" && busy=1
   grep -Eq 'campaign.py=[1-9]|locust=[1-9]|gcloud=[1-9]' <<<"$out" && busy=1
