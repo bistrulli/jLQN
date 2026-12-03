@@ -1,0 +1,21 @@
+{
+ "sid": "s13",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn13-6f.lqn",
+ "label": "WL_1.0_twitter",
+ "variant": "w100",
+ "trace": "twitter",
+ "cfg": "WL_1.0",
+ "prefix": "s13w100-",
+ "t0": "2026-12-03T22:49:51Z",
+ "t1": "2026-12-03T22:59:52Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s13w100-entr1",
+  "s13w100-entr2",
+  "s13w100-entr3",
+  "s13w100-entr4",
+  "s13w100-entr5"
+ ]
+}
