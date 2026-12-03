@@ -184,7 +184,7 @@ cmd_bootstrap() {
   [ -x .venv/bin/python ] || run python3 -m venv .venv
   run .venv/bin/pip install -q -r compute-engine/requirements.txt
   [ -f target/jLQN-0.0.1-SNAPSHOT.jar ] || run mvn -q -DskipTests package
-  run bash compute-engine/prometheus/run_prometheus.sh
+  run bash "$PWD/compute-engine/prometheus/run_prometheus.sh"  # absolute: the script bind-mounts $(dirname "$0")/prometheus.yml
   sudo docker rm -f stackdriver-exporter >/dev/null 2>&1 || true
   local args=()
   for p in "${PREFIXES[@]}"; do args+=(--monitoring.metrics-prefixes="$p"); done
