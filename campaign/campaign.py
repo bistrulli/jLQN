@@ -79,7 +79,11 @@ class Lane:
         if self.dry:  # every external command is printed, not run (generation runs for real, not through sh)
             self.log("DRY " + " ".join(cmd) + (f"  (cwd {cwd})" if cwd else ""))
             return subprocess.CompletedProcess(cmd, 0, "", "")
-        full_env = {**os.environ, **(env or {})}
+        # one gcloud config dir per thread: many gcloud processes sharing ~/.config/gcloud crash on its sqlite
+        # caches (first pilot); on the VM a fresh dir uses the metadata-server credentials of the loader SA
+        cfg = self.base / "gcloud" / f"t{threading.get_ident()}"
+        cfg.mkdir(parents=True, exist_ok=True)
+        full_env = {**os.environ, "CLOUDSDK_CONFIG": str(cfg), "CLOUDSDK_CORE_DISABLE_PROMPTS": "1", **(env or {})}
         r = subprocess.run(cmd, cwd=cwd, env=full_env, timeout=timeout, capture_output=True, text=True)
         if out is not None:
             out.write_text(r.stdout + "\n--- stderr ---\n" + r.stderr)
@@ -203,8 +207,11 @@ class Lane:
         self.generate(s)
         jobs = [(v, f) for v in s["variants"] for f in self.functions(s)]
         applied = {}
+        # the first deploy alone: in a fresh project the parallel deploys race to create the GCF source bucket (409)
+        v0, f0 = jobs[0]
+        applied[self.service(s, v0, f0)] = self.deploy_one(s, v0, f0)
         with ThreadPoolExecutor(DEPLOY_WORKERS) as ex:
-            for (v, f), got in zip(jobs, ex.map(lambda vf: self.deploy_one(s, *vf), jobs)):
+            for (v, f), got in zip(jobs[1:], ex.map(lambda vf: self.deploy_one(s, *vf), jobs[1:])):
                 applied[self.service(s, v, f)] = got
         d = self.res_root / s["sid"]
         d.mkdir(parents=True, exist_ok=True)

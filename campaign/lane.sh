@@ -33,7 +33,10 @@ APIS=(run.googleapis.com cloudfunctions.googleapis.com cloudbuild.googleapis.com
       compute.googleapis.com monitoring.googleapis.com logging.googleapis.com iam.googleapis.com
       iamcredentials.googleapis.com storage.googleapis.com cloudresourcemanager.googleapis.com
       serviceusage.googleapis.com)   # gcloud functions deploy needs Cloud Resource Manager (first pilot, 2026-12-03)
-LOADER_ROLES=(roles/editor roles/run.invoker roles/monitoring.viewer roles/logging.viewer)  # editor: throwaway projects
+# editor: throwaway projects; run.admin + cloudfunctions.admin: deploy sets the service IAM policy (Editor cannot,
+# first pilot 2026-12-03: 403 run.services.setIamPolicy); in 2025 the deploys ran under the owner's account
+LOADER_ROLES=(roles/editor roles/run.admin roles/cloudfunctions.admin roles/run.invoker roles/monitoring.viewer
+              roles/logging.viewer)
 BUILD_ROLES=(roles/cloudbuild.builds.builder roles/logging.logWriter roles/artifactregistry.writer
              roles/storage.objectViewer)
 EXPORTER_IMAGE="${EXPORTER_IMAGE:-prometheuscommunity/stackdriver-exporter:latest}"
@@ -184,6 +187,9 @@ cmd_bootstrap() {
   git remote set-url --push origin "git@github.com:$REPO.git"
   git config user.name "wl-loader"; git config user.email "wl-loader@users.noreply.github.com"
   run git pull -q --ff-only
+  # gcloud is a snap on Ubuntu: an automatic snap refresh kills running gcloud processes (first pilot: "Terminated",
+  # "gcloud crashed" in the middle of builds), so refreshes are held for the whole campaign
+  run sudo snap refresh --hold
   command -v docker >/dev/null || run sudo bash compute-engine/install_docker.sh
   [ -x .venv/bin/python ] || run python3 -m venv .venv
   run .venv/bin/pip install -q -r compute-engine/requirements.txt
