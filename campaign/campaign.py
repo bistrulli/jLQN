@@ -40,7 +40,8 @@ P_CPU, P_GIB = 0.000024, 0.0000025  # Cloud Run Tier 1, request-based billing, $
 RUN_S, COLLECT_AFTER_S, ZERO_WAIT_S, SETTLE_S = 600, 540, 1800, 240
 DEPLOY_WORKERS = 6
 CORE_METRICS = {"request_count", "container/billable_instance_time"}
-GATES = ("not_from_zero", "short_run", "incomplete", "delivery_low", "service_time_off", "loader_cpu", "censored")
+GATES = ("not_from_zero", "short_run", "incomplete", "delivery_low", "service_time_off", "loader_cpu", "censored",
+         "throttled")
 
 
 def now() -> dt.datetime:
@@ -364,6 +365,11 @@ class Lane:
                 delivery.append((m.get("requests_2xx") or 0) / exp)
         st_dev = [abs(m["log_cpu_mean_s"] / s["demands"][f] - 1) for f, m in fn.items()
                   if m.get("log_cpu_mean_s") and s["demands"].get(f)]
+        # off = more than 25% AND more than 0.1 s away from D: each call adds ~0.05 s of client CPU (pilot: D 0.13 s,
+        # 0.19 s measured), which is not an error of the service time
+        st_off = [f for f, m in fn.items() if m.get("log_cpu_mean_s") and s["demands"].get(f)
+                  and abs(m["log_cpu_mean_s"] - s["demands"][f]) > max(0.25 * s["demands"][f], 0.1)]
+        r429 = [(m.get("requests_429") or 0) / m["requests_total"] for m in fn.values() if m.get("requests_total")]
         loader_log = (d / f"{meta['label']}_locust.log")
         return {"label": meta["label"], "duration_s": dur, "locust": loc, "billable_s": billable, "cost_usd": cost,
                 "starts": starts, "instances_max": inst_max, "delivery_min": min(delivery) if delivery else None,
@@ -373,7 +379,8 @@ class Lane:
                 # lists stay in <label>_cloud.json and every run is collected again before the analysis (backfill)
                 "incomplete": any(set(m.get("missing") or []) & CORE_METRICS or not m for m in fn.values()),
                 "delivery_low": bool(delivery) and min(delivery) < 0.9,
-                "service_time_off": bool(st_dev) and max(st_dev) > 0.25,
+                "service_time_off": bool(st_off), "requests_429_max_share": max(r429) if r429 else None,
+                "throttled": bool(r429) and max(r429) > 0.01,
                 "loader_cpu": loader_log.exists() and "CPU usage above" in loader_log.read_text(errors="ignore"),
                 "censored": inst_max >= 400}
 
