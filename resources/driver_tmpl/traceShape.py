@@ -1,8 +1,31 @@
 from locust import  LoadTestShape
 import subprocess
 import math
+import os
 import numpy as np
 from scipy.io import loadmat
+
+# Optional env var WL_TRACE selects the trace: one of these names (resolved next to this script)
+# or a file path (.mat with key "tweets", or .csv). Unset/empty -> 2025 behaviour (traceFile argument).
+TRACE_NAMES = {
+    "twitter": "twitter_20210101_730-24_freq120sec.mat",
+    "azure2019": os.path.join("traces", "azure2019.csv"),
+    "huawei2023": os.path.join("traces", "huawei2023.csv"),
+}
+
+def resolveTraceFile(traceFile):
+    choice = os.environ.get("WL_TRACE", "")
+    if not choice:
+        return traceFile
+    if choice in TRACE_NAMES:
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)), TRACE_NAMES[choice])
+    return choice
+
+def loadTrace(traceFile):
+    if traceFile.lower().endswith(".csv"):
+        # first column, header row skipped (traces/*.csv: one column "requests")
+        return np.loadtxt(traceFile, delimiter=",", skiprows=1, usecols=0, ndmin=1)
+    return loadmat(f"{traceFile}")["tweets"][0]
 
 class traceShape(LoadTestShape):
     
@@ -18,9 +41,9 @@ class traceShape(LoadTestShape):
         self.mod = mod
         self.shift =  shift
         self.duration = duration
-        self.traceFile=traceFile
-        #load trace data (for now in matlab format but in general I have to use a csv)
-        self.data=loadmat(f"{self.traceFile}")["tweets"][0]
+        self.traceFile=resolveTraceFile(traceFile)
+        #load trace data (.mat as in 2025, or .csv)
+        self.data=loadTrace(self.traceFile)
         self.maxIndex = len(self.data)
         #rescale the trace
         mx = max(self.data)
