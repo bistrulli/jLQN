@@ -469,8 +469,9 @@ class Lane:
                    and (include_optional or not s.get("optional"))]
         self.log(f"start: {len(systems)} systems, {sum(len(s['runs']) for s in systems)} runs (dry={self.dry})")
         bg = ThreadPoolExecutor(1)        # deploys the next system while the current one runs
-        collectors = ThreadPoolExecutor(8)
+        collectors = ThreadPoolExecutor(16)  # collections (one per run, each waits 9 min) + system finishers
         nxt: Future | None = None
+        finishing: list[Future] = []
         failed_in_a_row = 0
         for i, s in enumerate(systems):
             done = self.res_root / s["sid"] / "DONE"
@@ -498,13 +499,20 @@ class Lane:
                     self.run_one(s, run, pending, collectors)
                 except Exception as e:  # noqa: BLE001
                     self.log(f"ERROR run {s['sid']} {run['label']}: {e}")
-            for f in pending:
-                f.result()
-            self.delete(s)
-            done.parent.mkdir(parents=True, exist_ok=True)
-            done.write_text(iso(now()))
-            self.push([done], f"{self.lane} {s['sid']} DONE")
+            # finish the system in the background (its collections end 9 min after its last run, then the delete and
+            # the DONE marker), so the next system, already deployed, starts right away
+            finishing.append(collectors.submit(self.finish, s, pending, done))
+        for f in finishing:
+            f.result()
         self.log("lane finished")
+
+    def finish(self, s: dict, pending: list[Future], done: Path) -> None:
+        for f in pending:
+            f.result()
+        self.delete(s)
+        done.parent.mkdir(parents=True, exist_ok=True)
+        done.write_text(iso(now()))
+        self.push([done], f"{self.lane} {s['sid']} DONE")
 
 
 def reset(lane: str, dry: bool, tag: str) -> None:
