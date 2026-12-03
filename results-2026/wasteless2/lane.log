@@ -90,3 +90,4 @@ Creating Revision...........................Terminated
 2026-12-03T17:53:28Z [wasteless2] p01: 21 functions deployed and configured in 164 s
 2026-12-03T17:55:19Z [wasteless2] start: 1 systems, 15 runs (dry=False)
 2026-12-03T17:56:09Z [wasteless2] p01: 21 functions deployed and configured in 50 s
+2026-12-03T18:13:12Z [wasteless2] p01 WL_1.0_twitter: start (variant w100, trace twitter)
