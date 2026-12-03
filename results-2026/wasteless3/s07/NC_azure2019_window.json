@@ -1,0 +1,23 @@
+{
+ "sid": "s07",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn07-8f.lqn",
+ "label": "NC_azure2019",
+ "variant": "nc",
+ "trace": "azure2019",
+ "cfg": "NC",
+ "prefix": "s07nc-",
+ "t0": "2026-12-03T19:33:31Z",
+ "t1": "2026-12-03T19:43:32Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s07nc-entr1",
+  "s07nc-entr2",
+  "s07nc-entr3",
+  "s07nc-entr4",
+  "s07nc-entr5",
+  "s07nc-entr6",
+  "s07nc-entr7"
+ ]
+}
