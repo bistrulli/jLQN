@@ -1,0 +1,19 @@
+{
+ "sid": "p01",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn01-4f.lqn",
+ "label": "PRCP_azure2019",
+ "variant": "prcp",
+ "trace": "azure2019",
+ "cfg": "PRCP",
+ "prefix": "p01prcp-",
+ "t0": "2026-12-03T19:43:31Z",
+ "t1": "2026-12-03T19:53:32Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p01prcp-entr1",
+  "p01prcp-entr2",
+  "p01prcp-entr3"
+ ]
+}
