@@ -3,7 +3,7 @@
  "project": "wasteless2",
  "region": "us-central1",
  "seed": 20261203,
- "run_minutes_estimate": 12.0,
+ "run_minutes_estimate": 10.0,
  "systems": [
   {
    "sid": "p01",
@@ -264,7 +264,7 @@
      "label": "NC_huawei2023"
     }
    ],
-   "est_min": 200.0
+   "est_min": 153.0
   },
   {
    "sid": "p17",
@@ -562,7 +562,7 @@
      "label": "PRCP_huawei2023"
     }
    ],
-   "est_min": 200.0
+   "est_min": 153.0
   },
   {
    "sid": "s01",
@@ -971,7 +971,7 @@
      "label": "GCR_huawei2023"
     }
    ],
-   "est_min": 200.0
+   "est_min": 153.0
   },
   {
    "sid": "p02",
@@ -1323,7 +1323,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p03",
@@ -1719,7 +1719,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p04",
@@ -1858,7 +1858,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 56.0
+   "est_min": 33.0
   },
   {
    "sid": "p05",
@@ -2056,7 +2056,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p06",
@@ -2386,7 +2386,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p07",
@@ -2760,7 +2760,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p08",
@@ -3046,7 +3046,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p09",
@@ -3244,7 +3244,7 @@
      "label": "WL_SEAMS_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p10",
@@ -3464,7 +3464,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p11",
@@ -3706,7 +3706,7 @@
      "label": "WL_SEAMS_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p12",
@@ -3992,7 +3992,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p13",
@@ -4168,7 +4168,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p14",
@@ -4476,7 +4476,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p15",
@@ -4916,7 +4916,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p16",
@@ -5268,7 +5268,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p18",
@@ -5686,7 +5686,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p19",
@@ -5862,7 +5862,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "p20",
@@ -6236,7 +6236,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   }
  ]
 }

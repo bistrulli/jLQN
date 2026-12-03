@@ -3,7 +3,7 @@
  "project": "wasteless3",
  "region": "us-central1",
  "seed": 20261203,
- "run_minutes_estimate": 12.0,
+ "run_minutes_estimate": 10.0,
  "systems": [
   {
    "sid": "s07",
@@ -412,7 +412,342 @@
      "label": "PRCP_huawei2023"
     }
    ],
-   "est_min": 200.0
+   "est_min": 153.0
+  },
+  {
+   "sid": "s13",
+   "cls": "synch",
+   "model": "campaign/models/20250522_synch/lqn13-6f.lqn",
+   "prcp": true,
+   "demands": {
+    "Entr1": 0.7401,
+    "Entr2": 2.2001000000000004,
+    "Entr3": 2.9101000000000004,
+    "Entr4": 0.1701,
+    "Entr5": 2.9
+   },
+   "visits": {
+    "Entr1": 1.0,
+    "Entr2": 0.25,
+    "Entr3": 0.33499999999999996,
+    "Entr4": 0.49999999999999994,
+    "Entr5": 1.0
+   },
+   "variants": {
+    "nc": {
+     "cfg": "NC",
+     "functions": {
+      "Entr1": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "s13nc-"
+    },
+    "gcr": {
+     "cfg": "GCR",
+     "functions": {
+      "Entr1": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "s13gcr-"
+    },
+    "w50": {
+     "cfg": "WL_0.5",
+     "functions": {
+      "Entr1": {
+       "concurrency": 4,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 9,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "s13w50-"
+    },
+    "prcp": {
+     "cfg": "PRCP",
+     "functions": {
+      "Entr1": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1664
+      },
+      "Entr2": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1664
+      },
+      "Entr3": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1856
+      },
+      "Entr4": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1664
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1856
+      }
+     },
+     "prefix": "s13prcp-"
+    },
+    "w25": {
+     "cfg": "WL_0.25",
+     "functions": {
+      "Entr1": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 5,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "s13w25-"
+    },
+    "w75": {
+     "cfg": "WL_0.75",
+     "functions": {
+      "Entr1": {
+       "concurrency": 5,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 14,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "s13w75-"
+    },
+    "w100": {
+     "cfg": "WL_1.0",
+     "functions": {
+      "Entr1": {
+       "concurrency": 7,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 3,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 18,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "s13w100-"
+    }
+   },
+   "aliases": {},
+   "results_of": {
+    "NC_twitter": "NC_twitter",
+    "GCR_twitter": "GCR_twitter",
+    "WL_0.5_twitter": "WL_0.5_twitter",
+    "PRCP_twitter": "PRCP_twitter",
+    "WL_0.25_twitter": "WL_0.25_twitter",
+    "WL_0.75_twitter": "WL_0.75_twitter",
+    "WL_1.0_twitter": "WL_1.0_twitter",
+    "NC_azure2019": "NC_azure2019",
+    "GCR_azure2019": "GCR_azure2019",
+    "WL_0.5_azure2019": "WL_0.5_azure2019",
+    "PRCP_azure2019": "PRCP_azure2019",
+    "NC_huawei2023": "NC_huawei2023",
+    "GCR_huawei2023": "GCR_huawei2023",
+    "WL_0.5_huawei2023": "WL_0.5_huawei2023",
+    "PRCP_huawei2023": "PRCP_huawei2023"
+   },
+   "runs": [
+    {
+     "variant": "gcr",
+     "trace": "twitter",
+     "label": "GCR_twitter"
+    },
+    {
+     "variant": "w75",
+     "trace": "twitter",
+     "label": "WL_0.75_twitter"
+    },
+    {
+     "variant": "w50",
+     "trace": "twitter",
+     "label": "WL_0.5_twitter"
+    },
+    {
+     "variant": "w25",
+     "trace": "twitter",
+     "label": "WL_0.25_twitter"
+    },
+    {
+     "variant": "nc",
+     "trace": "twitter",
+     "label": "NC_twitter"
+    },
+    {
+     "variant": "w100",
+     "trace": "twitter",
+     "label": "WL_1.0_twitter"
+    },
+    {
+     "variant": "prcp",
+     "trace": "twitter",
+     "label": "PRCP_twitter"
+    },
+    {
+     "variant": "nc",
+     "trace": "azure2019",
+     "label": "NC_azure2019"
+    },
+    {
+     "variant": "w50",
+     "trace": "azure2019",
+     "label": "WL_0.5_azure2019"
+    },
+    {
+     "variant": "prcp",
+     "trace": "azure2019",
+     "label": "PRCP_azure2019"
+    },
+    {
+     "variant": "gcr",
+     "trace": "azure2019",
+     "label": "GCR_azure2019"
+    },
+    {
+     "variant": "w50",
+     "trace": "huawei2023",
+     "label": "WL_0.5_huawei2023"
+    },
+    {
+     "variant": "nc",
+     "trace": "huawei2023",
+     "label": "NC_huawei2023"
+    },
+    {
+     "variant": "gcr",
+     "trace": "huawei2023",
+     "label": "GCR_huawei2023"
+    },
+    {
+     "variant": "prcp",
+     "trace": "huawei2023",
+     "label": "PRCP_huawei2023"
+    }
+   ],
+   "est_min": 153.0
   },
   {
    "sid": "a01",
@@ -610,7 +945,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a02",
@@ -830,7 +1165,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a03",
@@ -1006,7 +1341,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a04",
@@ -1402,7 +1737,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a05",
@@ -1561,7 +1896,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 56.0
+   "est_min": 33.0
   },
   {
    "sid": "a06",
@@ -1703,7 +2038,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 56.0
+   "est_min": 33.0
   },
   {
    "sid": "a07",
@@ -2077,7 +2412,7 @@
      "label": "WL_SEAMS_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a08",
@@ -2170,7 +2505,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0
+   "est_min": 23.0
   },
   {
    "sid": "a09",
@@ -2324,7 +2659,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a10",
@@ -2676,7 +3011,7 @@
      "label": "WL_SEAMS_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a11",
@@ -2984,7 +3319,7 @@
      "label": "WL_SEAMS_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a12",
@@ -3270,7 +3605,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a13",
@@ -3424,7 +3759,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a14",
@@ -3600,7 +3935,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a15",
@@ -3693,7 +4028,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0
+   "est_min": 23.0
   },
   {
    "sid": "a16",
@@ -3869,7 +4204,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a17",
@@ -4111,7 +4446,7 @@
      "label": "WL_SEAMS_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a18",
@@ -4573,7 +4908,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a19",
@@ -4837,7 +5172,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "a20",
@@ -5189,7 +5524,7 @@
      "label": "WL_0.5_twitter"
     }
    ],
-   "est_min": 68.0
+   "est_min": 43.0
   },
   {
    "sid": "x10",
@@ -5270,7 +5605,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -5364,7 +5699,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -5494,7 +5829,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -5636,7 +5971,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -5790,7 +6125,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -5956,7 +6291,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -6146,7 +6481,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -6348,7 +6683,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -6586,7 +6921,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -6836,7 +7171,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": false
   },
   {
@@ -7014,7 +7349,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   },
   {
@@ -7132,7 +7467,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   },
   {
@@ -7226,7 +7561,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   },
   {
@@ -7368,7 +7703,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   },
   {
@@ -7522,7 +7857,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   },
   {
@@ -7748,7 +8083,7 @@
      "label": "GCR_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   },
   {
@@ -7866,7 +8201,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   },
   {
@@ -8008,7 +8343,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   },
   {
@@ -8090,7 +8425,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   },
   {
@@ -8256,7 +8591,7 @@
      "label": "NC_twitter"
     }
    ],
-   "est_min": 44.0,
+   "est_min": 23.0,
    "optional": true
   }
  ]
