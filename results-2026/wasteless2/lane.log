@@ -173,3 +173,4 @@ Creating Revision...........................Terminated
 2026-12-03T23:38:09Z [wasteless2] p17 WL_0.5_azure2019: collected; flags none
 2026-12-03T23:39:05Z [wasteless2] p17 NC_azure2019: done in 602 s, collection at t1 + 540 s
 2026-12-03T23:39:05Z [wasteless2] p17 GCR_huawei2023: start (variant gcr, trace huawei2023)
+2026-12-03T23:48:10Z [wasteless2] p17 NC_azure2019: collected; flags none
