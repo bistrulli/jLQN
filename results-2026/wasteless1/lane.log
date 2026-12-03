@@ -122,3 +122,5 @@ Creating Revision.......................Terminated
 2026-12-03T21:34:09Z [wasteless1] s05: 15 functions deployed and configured in 453 s
 2026-12-03T21:52:13Z [wasteless1] s05 WL_1.0_twitter: start (variant w100, trace twitter)
 2026-12-03T21:54:35Z [wasteless1] s14: 56 functions deployed and configured in 1226 s
+2026-12-03T22:02:14Z [wasteless1] s05 WL_1.0_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-03T22:02:15Z [wasteless1] s05 PRCP_twitter: start (variant prcp, trace twitter)
