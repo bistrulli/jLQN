@@ -1,0 +1,25 @@
+{
+ "label": "NC_azure2019",
+ "duration_s": 602.0,
+ "locust": {
+  "requests": 28368,
+  "failures": 0,
+  "rt_mean_ms": 3099.561090993293,
+  "rt_p95_ms": 7000.0
+ },
+ "billable_s": 151280.70041670374,
+ "cost_usd": 3.9915796916100685,
+ "starts": 605,
+ "instances_max": 307,
+ "delivery_min": 0.9797778709136631,
+ "service_time_max_dev": 0.0185752864754396,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
