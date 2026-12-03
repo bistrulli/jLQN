@@ -39,6 +39,7 @@ HOME = Path.home()
 P_CPU, P_GIB = 0.000024, 0.0000025  # Cloud Run Tier 1, request-based billing, $ per vCPU-s and GiB-s
 RUN_S, COLLECT_AFTER_S, ZERO_WAIT_S, SETTLE_S = 600, 540, 1800, 240
 DEPLOY_WORKERS = 6
+CORE_METRICS = {"request_count", "container/billable_instance_time"}
 GATES = ("not_from_zero", "short_run", "incomplete", "delivery_low", "service_time_off", "loader_cpu", "censored")
 
 
@@ -304,7 +305,15 @@ class Lane:
             else:
                 sys.path.insert(0, str(REPO / "campaign"))
                 from collect import collect  # noqa: PLC0415
-                cloud = collect(self.project, meta["services"], t0, t1, logs=True)
+                for attempt in range(3):  # e.g. a Cloud Logging read quota (HTTP 429): wait and retry
+                    try:
+                        cloud = collect(self.project, meta["services"], t0, t1, logs=True, log_limit=1000)
+                        break
+                    except (SystemExit, Exception) as e:  # noqa: BLE001
+                        if attempt == 2:
+                            raise
+                        self.log(f"collection {s['sid']} {label} failed ({e}); retry in 120 s")
+                        time.sleep(120)
             (d / f"{label}_cloud.json").write_text(json.dumps(cloud, indent=1, default=str))
             verdict = self.verdict(s, meta, cloud)
             (d / f"{label}_verdict.json").write_text(json.dumps(verdict, indent=1))
@@ -344,7 +353,9 @@ class Lane:
                 "starts": starts, "instances_max": inst_max, "delivery_min": min(delivery) if delivery else None,
                 "service_time_max_dev": max(st_dev) if st_dev else None,
                 "not_from_zero": not meta["from_zero"], "short_run": abs(dur - RUN_S) > 30,
-                "incomplete": any(m.get("incomplete") for m in fn.values()),
+                # gate only on the two indispensable metrics having no data at all; the full incomplete/missing
+                # lists stay in <label>_cloud.json and every run is collected again before the analysis (backfill)
+                "incomplete": any(set(m.get("missing") or []) & CORE_METRICS or not m for m in fn.values()),
                 "delivery_low": bool(delivery) and min(delivery) < 0.9,
                 "service_time_off": bool(st_dev) and max(st_dev) > 0.25,
                 "loader_cpu": loader_log.exists() and "CPU usage above" in loader_log.read_text(errors="ignore"),

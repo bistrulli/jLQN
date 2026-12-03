@@ -1,0 +1,92 @@
+[
+  {
+    "timeSeries": [
+      {
+        "metric": {"type": "run.googleapis.com/request_count",
+                   "labels": {"response_code": "200", "response_code_class": "2xx"}},
+        "resource": {"type": "cloud_run_revision",
+                     "labels": {"project_id": "wasteless1", "location": "us-central1", "service_name": "fn1",
+                                "revision_name": "fn1-00001-abc", "configuration_name": "fn1"}},
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {"interval": {"startTime": "2026-12-03T15:04:00Z", "endTime": "2026-12-03T15:05:00Z"}, "value": {"int64Value": "10"}},
+          {"interval": {"startTime": "2026-12-03T15:03:00Z", "endTime": "2026-12-03T15:04:00Z"}, "value": {"int64Value": "10"}},
+          {"interval": {"startTime": "2026-12-03T15:02:00Z", "endTime": "2026-12-03T15:03:00Z"}, "value": {"int64Value": "10"}},
+          {"interval": {"startTime": "2026-12-03T15:01:00Z", "endTime": "2026-12-03T15:02:00Z"}, "value": {"int64Value": "10"}},
+          {"interval": {"startTime": "2026-12-03T15:00:00Z", "endTime": "2026-12-03T15:01:00Z"}, "value": {"int64Value": "10"}}
+        ]
+      },
+      {
+        "metric": {"type": "run.googleapis.com/request_count",
+                   "labels": {"response_code": "429", "response_code_class": "4xx"}},
+        "resource": {"type": "cloud_run_revision",
+                     "labels": {"project_id": "wasteless1", "location": "us-central1", "service_name": "fn1",
+                                "revision_name": "fn1-00002-def", "configuration_name": "fn1"}},
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {"interval": {"startTime": "2026-12-03T15:06:00Z", "endTime": "2026-12-03T15:07:00Z"}, "value": {"int64Value": "2"}},
+          {"interval": {"startTime": "2026-12-03T15:05:00Z", "endTime": "2026-12-03T15:06:00Z"}, "value": {"int64Value": "3"}}
+        ]
+      },
+      {
+        "metric": {"type": "run.googleapis.com/request_count", "labels": {"response_code": "404"}},
+        "resource": {"type": "cloud_run_revision",
+                     "labels": {"project_id": "wasteless1", "location": "us-central1", "service_name": "fn1",
+                                "revision_name": "fn1-00001-abc", "configuration_name": "fn1"}},
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {"interval": {"startTime": "2026-12-03T15:02:00Z", "endTime": "2026-12-03T15:03:00Z"}, "value": {"int64Value": "2"}}
+        ]
+      }
+    ],
+    "nextPageToken": "1"
+  },
+  {
+    "timeSeries": [
+      {
+        "metric": {"type": "run.googleapis.com/request_count",
+                   "labels": {"response_code": "200", "response_code_class": "2xx"}},
+        "resource": {"type": "cloud_run_revision",
+                     "labels": {"project_id": "wasteless1", "location": "us-central1", "service_name": "fn1",
+                                "revision_name": "fn1-00002-def", "configuration_name": "fn1"}},
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {"interval": {"startTime": "2026-12-03T15:10:00Z", "endTime": "2026-12-03T15:11:00Z"}, "value": {"int64Value": "20"}},
+          {"interval": {"startTime": "2026-12-03T15:09:00Z", "endTime": "2026-12-03T15:10:00Z"}, "value": {"int64Value": "20"}},
+          {"interval": {"startTime": "2026-12-03T15:08:00Z", "endTime": "2026-12-03T15:09:00Z"}, "value": {"int64Value": "20"}},
+          {"interval": {"startTime": "2026-12-03T15:07:00Z", "endTime": "2026-12-03T15:08:00Z"}, "value": {"int64Value": "20"}},
+          {"interval": {"startTime": "2026-12-03T15:06:00Z", "endTime": "2026-12-03T15:07:00Z"}, "value": {"int64Value": "20"}},
+          {"interval": {"startTime": "2026-12-03T15:05:00Z", "endTime": "2026-12-03T15:06:00Z"}, "value": {"int64Value": "20"}}
+        ]
+      },
+      {
+        "metric": {"type": "run.googleapis.com/request_count",
+                   "labels": {"response_code": "500", "response_code_class": "5xx"}},
+        "resource": {"type": "cloud_run_revision",
+                     "labels": {"project_id": "wasteless1", "location": "us-central1", "service_name": "fn1",
+                                "revision_name": "fn1-00002-def", "configuration_name": "fn1"}},
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {"interval": {"startTime": "2026-12-03T15:07:00Z", "endTime": "2026-12-03T15:08:00Z"}, "value": {"int64Value": "1"}}
+        ]
+      },
+      {
+        "metric": {"type": "run.googleapis.com/request_count",
+                   "labels": {"response_code": "200", "response_code_class": "2xx"}},
+        "resource": {"type": "cloud_run_revision",
+                     "labels": {"project_id": "wasteless1", "location": "us-central1", "service_name": "fn1",
+                                "revision_name": "fn1-00001-abc", "configuration_name": "fn1"}},
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {"interval": {"startTime": "2026-12-03T15:05:00Z", "endTime": "2026-12-03T15:06:00Z"}, "value": {"int64Value": "4"}}
+        ]
+      }
+    ]
+  }
+]

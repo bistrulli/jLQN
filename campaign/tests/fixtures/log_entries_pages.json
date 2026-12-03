@@ -1,0 +1,31 @@
+[
+  {
+    "entries": [
+      {"logName": "projects/wasteless1/logs/run.googleapis.com%2Fstderr",
+       "resource": {"type": "cloud_run_revision", "labels": {"service_name": "fn1", "revision_name": "fn1-00001-abc"}},
+       "timestamp": "2026-12-03T15:00:05.123456789Z", "severity": "DEFAULT",
+       "textPayload": "INFO: cpu:=2000000000  rt:=2500000000  cpu%:=80.00"},
+      {"logName": "projects/wasteless1/logs/run.googleapis.com%2Fstdout",
+       "resource": {"type": "cloud_run_revision", "labels": {"service_name": "fn1", "revision_name": "fn1-00001-abc"}},
+       "timestamp": "2026-12-03T15:00:06Z", "severity": "INFO",
+       "jsonPayload": {"message": "cpu:=1000000000  rt:=1000000000  cpu%:=100.00"}},
+      {"logName": "projects/wasteless1/logs/run.googleapis.com%2Fstderr",
+       "resource": {"type": "cloud_run_revision", "labels": {"service_name": "fn1", "revision_name": "fn1-00001-abc"}},
+       "timestamp": "2026-12-03T15:00:06Z", "severity": "DEFAULT",
+       "textPayload": "Dec 03, 2026 3:00:06 PM functions.Logic handleRequest"}
+    ],
+    "nextPageToken": "1"
+  },
+  {
+    "entries": [
+      {"logName": "projects/wasteless1/logs/run.googleapis.com%2Fstdout",
+       "resource": {"type": "cloud_run_revision", "labels": {"service_name": "fn1", "revision_name": "fn1-00002-def"}},
+       "timestamp": "2026-12-03T15:09:59Z", "severity": "INFO",
+       "jsonPayload": {"message": "cpu:=3000000000  rt:=4500000000  cpu%:=66.67", "thread": 12}},
+      {"logName": "projects/wasteless1/logs/run.googleapis.com%2Fstdout",
+       "resource": {"type": "cloud_run_revision", "labels": {"service_name": "fn1", "revision_name": "fn1-00002-def"}},
+       "timestamp": "2026-12-03T15:09:59Z", "severity": "INFO",
+       "jsonPayload": {"other": "no message field"}}
+    ]
+  }
+]
