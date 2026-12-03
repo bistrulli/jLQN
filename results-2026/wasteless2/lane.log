@@ -134,3 +134,6 @@ Creating Revision...........................Terminated
 2026-12-03T20:33:55Z [wasteless2] p01 NC_huawei2023: start (variant nc, trace huawei2023)
 2026-12-03T20:42:58Z [wasteless2] p01 GCR_huawei2023: collected; flags none
 2026-12-03T20:43:56Z [wasteless2] p01 NC_huawei2023: done in 602 s, collection at t1 + 540 s
+2026-12-03T20:53:00Z [wasteless2] p01 NC_huawei2023: collected; flags none
+2026-12-03T20:53:20Z [wasteless2] p01: 21 functions deleted
+2026-12-03T20:53:21Z [wasteless2] lane finished
