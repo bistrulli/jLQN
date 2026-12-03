@@ -1,0 +1,20 @@
+{
+ "sid": "p17",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn17-5f.lqn",
+ "label": "WL_1.0_twitter",
+ "variant": "w100",
+ "trace": "twitter",
+ "cfg": "WL_1.0",
+ "prefix": "p17w100-",
+ "t0": "2026-12-03T22:18:49Z",
+ "t1": "2026-12-03T22:28:51Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p17w100-entr1",
+  "p17w100-entr2",
+  "p17w100-entr3",
+  "p17w100-entr4"
+ ]
+}
