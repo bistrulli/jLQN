@@ -1,0 +1,21 @@
+{
+ "sid": "s13",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn13-6f.lqn",
+ "label": "GCR_twitter",
+ "variant": "gcr",
+ "trace": "twitter",
+ "cfg": "GCR",
+ "prefix": "s13gcr-",
+ "t0": "2026-12-03T21:59:40Z",
+ "t1": "2026-12-03T22:09:42Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s13gcr-entr1",
+  "s13gcr-entr2",
+  "s13gcr-entr3",
+  "s13gcr-entr4",
+  "s13gcr-entr5"
+ ]
+}
