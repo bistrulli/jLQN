@@ -1,0 +1,20 @@
+{
+ "sid": "p17",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn17-5f.lqn",
+ "label": "WL_0.5_azure2019",
+ "variant": "w50",
+ "trace": "azure2019",
+ "cfg": "WL_0.5",
+ "prefix": "p17w50-",
+ "t0": "2026-12-03T23:19:01Z",
+ "t1": "2026-12-03T23:29:03Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p17w50-entr1",
+  "p17w50-entr2",
+  "p17w50-entr3",
+  "p17w50-entr4"
+ ]
+}
