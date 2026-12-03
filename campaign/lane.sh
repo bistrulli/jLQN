@@ -300,6 +300,8 @@ cmd_status() {
     mkdir -p "$tmp/results-2026/$L"
     git -C "$HERE/.." show "origin/results-$L:results-2026/$L/runs.csv" > "$tmp/results-2026/$L/runs.csv" 2>/dev/null ||
       rm -f "$tmp/results-2026/$L/runs.csv"
+    git -C "$HERE/.." show "origin/results-$L:results-2026/$L/lane.log" > "$tmp/results-2026/$L/lane.log" 2>/dev/null ||
+      rm -f "$tmp/results-2026/$L/lane.log"
   done
   python3 "$HERE/campaign.py" status --results "$tmp"
   rm -rf "$tmp"

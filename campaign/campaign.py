@@ -425,11 +425,46 @@ class Lane:
                     w.writeheader()
                 w.writerow(row)
 
+    # ---------------------------------------------------------------- lane log on the branch
+    def publish_log(self) -> None:
+        """Copy the last 400 lines of the lane log to results-2026/<lane>/lane.log and push it (if it changed), so
+        progress and errors are visible from the branch without ssh."""
+        src = self.base / "campaign.log"
+        if not src.exists():
+            return
+        lines = src.read_text(errors="ignore").splitlines()[-400:]
+        dst = self.res_root / "lane.log"
+        text = "\n".join(lines) + "\n"
+        if dst.exists() and dst.read_text(errors="ignore") == text:
+            return
+        dst.write_text(text)
+        self.push([dst], f"{self.lane} log")
+
+    def heartbeat(self, stop: threading.Event) -> None:
+        while not stop.wait(120):
+            try:
+                self.publish_log()
+            except Exception as e:  # noqa: BLE001 (never let the log publisher stop the lane)
+                print(f"log publish failed: {e}", flush=True)
+
     # ---------------------------------------------------------------- main loop
     def run(self, only: list[str] | None, include_optional: bool) -> None:
+        stop = threading.Event()
+        hb = threading.Thread(target=self.heartbeat, args=(stop,), daemon=True)
+        try:
+            self.prepare_results()
+            hb.start()
+            self._run(only, include_optional)
+        finally:
+            stop.set()
+            try:
+                self.publish_log()
+            except Exception:  # noqa: BLE001
+                pass
+
+    def _run(self, only: list[str] | None, include_optional: bool) -> None:
         if not JAR.exists():
             raise SystemExit(f"generator jar missing: {JAR} (mvn -q -DskipTests package in {REPO})")
-        self.prepare_results()
         systems = [s for s in self.q["systems"] if (not only or s["sid"] in only)
                    and (include_optional or not s.get("optional"))]
         self.log(f"start: {len(systems)} systems, {sum(len(s['runs']) for s in systems)} runs (dry={self.dry})")
@@ -499,6 +534,21 @@ def status(results: Path) -> None:
         with p.open() as fh:
             rows += list(csv.DictReader(fh))
     queues = {p.stem: json.loads(p.read_text()) for p in (REPO / "campaign" / "queue").glob("*.json")}
+    for lane in sorted(queues):
+        log = results / "results-2026" / lane / "lane.log"
+        if not log.exists():
+            print(f"{lane}: no lane log on the branch yet")
+            continue
+        lines = log.read_text(errors="ignore").splitlines()
+        starts = [i for i, ln in enumerate(lines) if " start: " in ln]
+        cur = lines[starts[-1]:] if starts else lines
+        bad = [ln for ln in cur if any(k in ln for k in ("ERROR", "FAILED", "STOPPED", "failed (attempt", "WARNING"))]
+        print(f"{lane}: last log line {cur[-1][:19] if cur else '-'} | problems since the last start: {len(bad)}")
+        for ln in bad[-3:]:
+            print(f"   ! {ln[:200]}")
+        for ln in cur[-2:]:
+            print(f"   . {ln[:200]}")
+    print()
     print(f"{'lane':11s} {'runs done':>9s} {'planned':>8s} {'flagged':>8s}  last run")
     for lane, q in sorted(queues.items()):
         lr = [r for r in rows if r["lane"] == lane]
