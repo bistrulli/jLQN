@@ -1,0 +1,2 @@
+lane,sid,cls,label,cfg,trace,t0,requests,failures,rt_mean_ms,rt_p95_ms,billable_s,cost_usd,starts,instances_max,delivery_min,flags
+wasteless1,s04,synch,NC_twitter,NC,twitter,2026-12-03T16:59:45Z,13245,0,5257.879427513159,15000.0,88517.3,2.3356,332,107,0.9940071026931043,

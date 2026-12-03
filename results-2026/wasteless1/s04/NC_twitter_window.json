@@ -1,0 +1,22 @@
+{
+ "sid": "s04",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn04-7f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "s04nc-",
+ "t0": "2026-12-03T16:59:45Z",
+ "t1": "2026-12-03T17:09:46Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s04nc-entr1",
+  "s04nc-entr2",
+  "s04nc-entr3",
+  "s04nc-entr4",
+  "s04nc-entr5",
+  "s04nc-entr6"
+ ]
+}
