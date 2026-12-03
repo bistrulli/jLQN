@@ -1,0 +1,21 @@
+{
+ "sid": "s13",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn13-6f.lqn",
+ "label": "WL_0.25_twitter",
+ "variant": "w25",
+ "trace": "twitter",
+ "cfg": "WL_0.25",
+ "prefix": "s13w25-",
+ "t0": "2026-12-03T22:29:46Z",
+ "t1": "2026-12-03T22:39:47Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s13w25-entr1",
+  "s13w25-entr2",
+  "s13w25-entr3",
+  "s13w25-entr4",
+  "s13w25-entr5"
+ ]
+}
