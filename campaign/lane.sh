@@ -22,7 +22,7 @@ VM_SA="wl-loader"    # SA of the loader VM: deploys, calls the functions, reads 
 APIS=(run.googleapis.com cloudfunctions.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
       compute.googleapis.com monitoring.googleapis.com logging.googleapis.com iam.googleapis.com
       iamcredentials.googleapis.com storage.googleapis.com)
-VM_ROLES=(roles/editor roles/run.invoker roles/iam.serviceAccountUser roles/monitoring.viewer)
+VM_ROLES=(roles/editor roles/run.invoker roles/monitoring.viewer)  # editor: dedicated throwaway project
 FN_ROLES=(roles/run.invoker)
 BUILD_ROLES=(roles/cloudbuild.builds.builder roles/logging.logWriter roles/artifactregistry.writer
              roles/storage.objectViewer)
@@ -95,6 +95,9 @@ cmd_setup() {
   for r in "${VM_ROLES[@]}"; do
     run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$VM_EMAIL" --role "$r" --condition=None -q --format=none
   done
+  # actAs only on the functions' SA (deploy --service-account), not project-wide
+  run gcloud iam service-accounts add-iam-policy-binding "$FN_EMAIL" --project "$P" \
+    --member "serviceAccount:$VM_EMAIL" --role roles/iam.serviceAccountUser -q --format=none
   for r in "${FN_ROLES[@]}"; do
     run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$FN_EMAIL" --role "$r" --condition=None -q --format=none
   done
@@ -138,7 +141,9 @@ cmd_bootstrap() {
   if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
     ssh-keygen -t ed25519 -N "" -C "wl-loader-$LANE" -f "$HOME/.ssh/id_ed25519" >/dev/null
   fi
-  ssh-keyscan -t ed25519 github.com >> "$HOME/.ssh/known_hosts" 2>/dev/null
+  # GitHub's published ed25519 host key (docs.github.com, "GitHub's SSH key fingerprints"), not ssh-keyscan
+  local gh_key="github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
+  grep -qxF "$gh_key" "$HOME/.ssh/known_hosts" 2>/dev/null || echo "$gh_key" >> "$HOME/.ssh/known_hosts"
   if [ ! -d "$HOME/jLQN/.git" ]; then
     if ! git clone -b "$BRANCH" "$REPO_URL" "$HOME/jLQN" 2>/dev/null; then
       echo "Add this public key as a deploy key WITH WRITE ACCESS to github.com/bistrulli/jLQN (Settings > Deploy keys),"
