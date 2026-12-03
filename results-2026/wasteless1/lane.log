@@ -84,3 +84,5 @@ Creating Revision.......................Terminated
 2026-12-03T17:55:19Z [wasteless1] start: 1 systems, 11 runs (dry=False)
 2026-12-03T17:56:19Z [wasteless1] s04: 30 functions deployed and configured in 60 s
 2026-12-03T18:12:25Z [wasteless1] s04 NC_twitter: start (variant nc, trace twitter)
+2026-12-03T18:22:27Z [wasteless1] s04 NC_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-03T18:22:27Z [wasteless1] s04 WL_0.75_twitter: start (variant w75, trace twitter)
