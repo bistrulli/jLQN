@@ -1,193 +1,212 @@
 #!/usr/bin/env bash
-# Set up one GCR lane (GCP project + loader VM) for the FGCS 2026 campaign, as the 2025 setup in
-# compute-engine/README.md and GUIDE.md: region us-central1, c2-standard-16 Ubuntu 24.04 loader VM in the same region,
-# Prometheus + stackdriver-exporter (2025 prefixes + 3 cold-start prefixes), functions behind IAM (run.invoker).
+# One loader VM for the 3 GCR lanes of the FGCS 2026 campaign (user decisions 2026-12-03: option B, 3 lanes, one VM).
 #
-#   bash campaign/lane.sh check     <lane>   read-only: what is missing in the project (exit 1 if anything)
-#   bash campaign/lane.sh setup     <lane>   enable APIs, service accounts, IAM, loader VM (idempotent; DRY_RUN=1 prints)
-#   bash campaign/lane.sh vm        <lane>   copy this script to the VM and run bootstrap there (rerun to resume)
-#   bash campaign/lane.sh ssh       <lane>   ssh into the loader VM
-#   bash campaign/lane.sh bootstrap          ON THE VM: packages, repo, venv, Prometheus, exporter (rerun to resume)
+#   bash campaign/lane.sh up        prepare the 3 projects + create and bootstrap the loader VM (idempotent; rerun
+#                                   to resume; DRY_RUN=1 prints every gcloud/gh command without running it)
+#   bash campaign/lane.sh check     read-only: what is missing (exit 1 if anything)
+#   bash campaign/lane.sh ssh       open a shell on the loader VM
+#   bash campaign/lane.sh vm-stop   stop the VM (only the disk is billed); vm-start to start it again
+#   bash campaign/lane.sh bootstrap (runs ON the VM, called by `up`)
 #
-# <lane> is campaign/lanes/<lane>.env (GCP_PROJECT_ID, GCP_REGION, GCP_ZONE, LANE_CLASS). Run check/setup/ssh on a
-# machine where `gcloud auth login` was done with an owner of the project; run bootstrap on the VM.
+# Lanes: campaign/lanes/<project>.env (GCP_PROJECT_ID, GCP_REGION, GCP_ZONE, LANE_CLASS). The VM lives in the first
+# lane's project, in the same region as the functions (us-central1, as 2025), machine as the paper (c2-standard-16,
+# Ubuntu 24.04), on-demand (not spot: no preemption), live migration and automatic restart, deletion protection.
+# Monitoring as 2025 (Prometheus + stackdriver-exporter, compute-engine/), one exporter for the 3 projects, plus the
+# cold-start prefixes. Run `up` and `check` on a machine with `gcloud auth login` (owner of the 3 projects) and `gh`
+# logged in (it adds the VM's deploy key, write access, to github.com/bistrulli/jLQN).
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-REPO_URL="${REPO_URL:-git@github.com:bistrulli/jLQN.git}"
+REPO="bistrulli/jLQN"
 BRANCH="${BRANCH:-fgcs-campaign}"
 VM_NAME="wl-loader"
-FN_SA="wl-fn"        # runtime SA of the functions (EXPERIMENT_SA_EMAIL in deploy.sh)
-VM_SA="wl-loader"    # SA of the loader VM: deploys, calls the functions, reads Cloud Monitoring
+MACHINE="c2-standard-16"
+FN_SA="wl-fn"        # runtime SA of the functions in each project (EXPERIMENT_SA_EMAIL in deploy.sh)
+VM_SA="wl-loader"    # SA of the loader VM (in the first project): deploys, invokes, reads Cloud Monitoring/Logging
 APIS=(run.googleapis.com cloudfunctions.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
       compute.googleapis.com monitoring.googleapis.com logging.googleapis.com iam.googleapis.com
       iamcredentials.googleapis.com storage.googleapis.com)
-VM_ROLES=(roles/editor roles/run.invoker roles/monitoring.viewer)  # editor: dedicated throwaway project
-FN_ROLES=(roles/run.invoker)
+LOADER_ROLES=(roles/editor roles/run.invoker roles/monitoring.viewer)  # editor: dedicated throwaway projects
 BUILD_ROLES=(roles/cloudbuild.builds.builder roles/logging.logWriter roles/artifactregistry.writer
              roles/storage.objectViewer)
 EXPORTER_IMAGE="${EXPORTER_IMAGE:-prometheuscommunity/stackdriver-exporter:latest}"
-PREFIXES_2025=(run.googleapis.com/container/instance_count run.googleapis.com/container/billable_instance_time
-               run.googleapis.com/request_count run.googleapis.com/container/cpu/usage
-               run.googleapis.com/container/cpu/utilizations run.googleapis.com/container/cpu/allocation_time
-               run.googleapis.com/request_latencies)
-PREFIXES_NEW=(run.googleapis.com/container/startup_latencies run.googleapis.com/request_latency/pending
-              run.googleapis.com/request_latency/e2e_latencies)
+PREFIXES=(run.googleapis.com/container/instance_count run.googleapis.com/container/billable_instance_time
+          run.googleapis.com/request_count run.googleapis.com/container/cpu/usage
+          run.googleapis.com/container/cpu/utilizations run.googleapis.com/container/cpu/allocation_time
+          run.googleapis.com/request_latencies
+          run.googleapis.com/container/startup_latencies run.googleapis.com/request_latency/pending
+          run.googleapis.com/request_latency/e2e_latencies)   # 7 of 2025 (GUIDE.md) + 3 for cold starts
+GH_HOST_KEY="github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
 
 die() { echo "lane.sh: $*" >&2; exit 1; }
 run() { if [ "${DRY_RUN:-0}" = 1 ]; then echo "DRY_RUN: $*"; else echo "+ $*"; "$@"; fi; }
+say() { printf '\n== %s\n' "$*"; }
 
-load_lane() {
-  local f="$HERE/lanes/${1:-}.env"
-  [ -n "${1:-}" ] && [ -f "$f" ] || die "lane file missing: $f (available: $(ls "$HERE/lanes" 2>/dev/null | tr '\n' ' '))"
-  # shellcheck disable=SC1090
-  source "$f"
-  for v in GCP_PROJECT_ID GCP_REGION GCP_ZONE LANE_CLASS; do
-    [ -n "${!v:-}" ] || die "$v not set in $f"
+load_lanes() {
+  LANES=(); CLASSES=()
+  for f in "$HERE"/lanes/*.env; do
+    [ -f "$f" ] || die "no lane files in $HERE/lanes"
+    # shellcheck disable=SC1090
+    ( source "$f"; for v in GCP_PROJECT_ID GCP_REGION GCP_ZONE LANE_CLASS; do [ -n "${!v:-}" ] || exit 1; done ) ||
+      die "incomplete lane file $f (needs GCP_PROJECT_ID GCP_REGION GCP_ZONE LANE_CLASS)"
+    LANES+=("$(. "$f"; echo "$GCP_PROJECT_ID")"); CLASSES+=("$(. "$f"; echo "$LANE_CLASS")")
   done
-  P="$GCP_PROJECT_ID"
-  PNUM="$(gcloud projects describe "$P" --format='value(projectNumber)' 2>/dev/null)" ||
-    die "project $P not visible to $(gcloud config get-value account 2>/dev/null): gcloud auth login, or create it"
-  FN_EMAIL="$FN_SA@$P.iam.gserviceaccount.com"
-  VM_EMAIL="$VM_SA@$P.iam.gserviceaccount.com"
-  BUILD_EMAIL="$PNUM-compute@developer.gserviceaccount.com"
+  # shellcheck disable=SC1090
+  . "$HERE/lanes/${LANES[0]}.env"
+  CTRL="$GCP_PROJECT_ID"; REGION="$GCP_REGION"; ZONE="$GCP_ZONE"
+  LOADER="$VM_SA@$CTRL.iam.gserviceaccount.com"
 }
 
-has_role() {  # has_role <member> <role>
-  gcloud projects get-iam-policy "$P" --flatten="bindings[].members" \
-    --filter="bindings.role=$2 AND bindings.members=$1" --format="value(bindings.role)" 2>/dev/null | grep -q .
+need_tools() {
+  command -v gcloud >/dev/null || die "gcloud not found (install the Google Cloud SDK)"
+  [ "${DRY_RUN:-0}" = 1 ] || gcloud auth list --filter=status:ACTIVE --format='value(account)' | grep -q . ||
+    die "no active gcloud account: run gcloud auth login"
+  command -v gh >/dev/null || die "gh not found (brew install gh; gh auth login)"
 }
+
+pnum() { gcloud projects describe "$1" --format='value(projectNumber)' 2>/dev/null || die "project $1 not visible to $(gcloud config get-value account 2>/dev/null)"; }
+billing_on() { [ "$(gcloud billing projects describe "$1" --format='value(billingEnabled)' 2>/dev/null)" = "True" ]; }
+has_role() {  # has_role <project> <member> <role>
+  gcloud projects get-iam-policy "$1" --flatten="bindings[].members" \
+    --filter="bindings.role=$3 AND bindings.members=$2" --format="value(bindings.role)" 2>/dev/null | grep -q .
+}
+sa_exists() { gcloud iam service-accounts describe "$1" --project "$2" >/dev/null 2>&1; }
+vm_exists() { gcloud compute instances describe "$VM_NAME" --zone "$ZONE" --project "$CTRL" >/dev/null 2>&1; }
 
 cmd_check() {
-  load_lane "$1"
+  load_lanes; need_tools
   local missing=0
-  echo "== lane $1: project $P ($PNUM), region $GCP_REGION, zone $GCP_ZONE, class $LANE_CLASS"
-  [ "$(gcloud billing projects describe "$P" --format='value(billingEnabled)' 2>/dev/null)" = "True" ] ||
-    { echo "MISSING billing: link a billing account to $P"; missing=1; }
-  local enabled; enabled="$(gcloud services list --enabled --project "$P" --format='value(config.name)' 2>/dev/null)"
-  for a in "${APIS[@]}"; do grep -qx "$a" <<<"$enabled" || { echo "MISSING api $a"; missing=1; }; done
-  for sa in "$FN_EMAIL" "$VM_EMAIL"; do
-    gcloud iam service-accounts describe "$sa" --project "$P" >/dev/null 2>&1 || { echo "MISSING sa $sa"; missing=1; }
+  say "lanes: ${LANES[*]} (classes ${CLASSES[*]}), VM $VM_NAME in $CTRL/$ZONE"
+  for P in "${LANES[@]}"; do
+    local N; N="$(pnum "$P")"
+    billing_on "$P" || { echo "MISSING [$P] billing account"; missing=1; }
+    local enabled; enabled="$(gcloud services list --enabled --project "$P" --format='value(config.name)' 2>/dev/null)"
+    for a in "${APIS[@]}"; do grep -qx "$a" <<<"$enabled" || { echo "MISSING [$P] api $a"; missing=1; }; done
+    sa_exists "$FN_SA@$P.iam.gserviceaccount.com" "$P" || { echo "MISSING [$P] sa $FN_SA"; missing=1; }
+    has_role "$P" "serviceAccount:$FN_SA@$P.iam.gserviceaccount.com" roles/run.invoker || { echo "MISSING [$P] run.invoker for $FN_SA"; missing=1; }
+    for r in "${LOADER_ROLES[@]}"; do has_role "$P" "serviceAccount:$LOADER" "$r" || { echo "MISSING [$P] $r for $LOADER"; missing=1; }; done
+    for r in "${BUILD_ROLES[@]}"; do has_role "$P" "serviceAccount:$N-compute@developer.gserviceaccount.com" "$r" || { echo "MISSING [$P] $r for the build SA"; missing=1; }; done
+    echo "quota [$P] Cloud Run CPU and memory per region (target >= 2,200 vCPU and >= 2,300 GiB): https://console.cloud.google.com/iam-admin/quotas?project=$P&service=run.googleapis.com"
   done
-  for r in "${VM_ROLES[@]}"; do has_role "serviceAccount:$VM_EMAIL" "$r" || { echo "MISSING $r for $VM_EMAIL"; missing=1; }; done
-  for r in "${FN_ROLES[@]}"; do has_role "serviceAccount:$FN_EMAIL" "$r" || { echo "MISSING $r for $FN_EMAIL"; missing=1; }; done
-  for r in "${BUILD_ROLES[@]}"; do has_role "serviceAccount:$BUILD_EMAIL" "$r" || { echo "MISSING $r for $BUILD_EMAIL"; missing=1; }; done
-  if gcloud compute instances describe "$VM_NAME" --zone "$GCP_ZONE" --project "$P" >/dev/null 2>&1; then
-    echo "vm $VM_NAME: $(gcloud compute instances describe "$VM_NAME" --zone "$GCP_ZONE" --project "$P" \
-      --format='value(status,machineType.basename(),networkInterfaces[0].accessConfigs[0].natIP)')"
+  sa_exists "$LOADER" "$CTRL" || { echo "MISSING loader sa $LOADER"; missing=1; }
+  if vm_exists; then
+    echo "vm: $(gcloud compute instances describe "$VM_NAME" --zone "$ZONE" --project "$CTRL" --format='value(status,machineType.basename())')"
   else
-    echo "MISSING vm $VM_NAME in $GCP_ZONE"; missing=1
+    echo "MISSING vm $VM_NAME"; missing=1
   fi
-  echo "quotas to check by hand (Cloud Run CPU and memory per region, target >= 2,200 vCPU and >= 2,300 GiB):"
-  echo "  https://console.cloud.google.com/iam-admin/quotas?project=$P&pageState=(%22allQuotasTable%22:(%22f%22:%22%255B%257B_22k_22_3A_22Service_22_2C_22t_22_3A10_2C_22v_22_3A_22_5C_22run.googleapis.com_5C_22_22%257D%255D%22))"
-  [ "$missing" = 0 ] && echo "OK: lane $1 ready (apart from quotas and bootstrap)" || { echo "lane $1 NOT ready: run setup"; exit 1; }
+  gh repo deploy-key list -R "$REPO" 2>/dev/null | grep -q "$VM_NAME" || { echo "MISSING deploy key $VM_NAME on $REPO"; missing=1; }
+  [ "$missing" = 0 ] && echo "OK: everything in place" || { echo "NOT READY: run  bash campaign/lane.sh up"; exit 1; }
 }
 
-cmd_setup() {
-  load_lane "$1"
-  [ "$(gcloud billing projects describe "$P" --format='value(billingEnabled)' 2>/dev/null)" = "True" ] ||
-    die "billing is not enabled on $P: link a billing account first (console > Billing)"
-  run gcloud services enable "${APIS[@]}" --project "$P"
-  for sa in "$FN_SA" "$VM_SA"; do
-    gcloud iam service-accounts describe "$sa@$P.iam.gserviceaccount.com" --project "$P" >/dev/null 2>&1 ||
-      run gcloud iam service-accounts create "$sa" --project "$P" --display-name "WasteLess campaign $sa"
+cmd_up() {
+  load_lanes; need_tools
+  for P in "${LANES[@]}"; do
+    billing_on "$P" || [ "${DRY_RUN:-0}" = 1 ] || die "billing not enabled on $P: link a billing account (console > Billing > My projects), then rerun"
   done
-  for r in "${VM_ROLES[@]}"; do
-    run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$VM_EMAIL" --role "$r" --condition=None -q --format=none
+  say "loader service account in $CTRL"
+  run gcloud services enable iam.googleapis.com compute.googleapis.com --project "$CTRL"
+  sa_exists "$LOADER" "$CTRL" || run gcloud iam service-accounts create "$VM_SA" --project "$CTRL" --display-name "WasteLess loader VM"
+  for P in "${LANES[@]}"; do
+    say "project $P"
+    local N; N="$(pnum "$P")"
+    run gcloud services enable "${APIS[@]}" --project "$P"
+    sa_exists "$FN_SA@$P.iam.gserviceaccount.com" "$P" ||
+      run gcloud iam service-accounts create "$FN_SA" --project "$P" --display-name "WasteLess functions"
+    run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$FN_SA@$P.iam.gserviceaccount.com" \
+      --role roles/run.invoker --condition=None -q --format=none
+    for r in "${LOADER_ROLES[@]}"; do
+      run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$LOADER" --role "$r" --condition=None -q --format=none
+    done
+    # actAs only on the functions' SA (deploy --service-account), not project-wide
+    run gcloud iam service-accounts add-iam-policy-binding "$FN_SA@$P.iam.gserviceaccount.com" --project "$P" \
+      --member "serviceAccount:$LOADER" --role roles/iam.serviceAccountUser -q --format=none
+    for r in "${BUILD_ROLES[@]}"; do  # gen2 builds run as the default compute SA in projects created after 2024
+      run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$N-compute@developer.gserviceaccount.com" \
+        --role "$r" --condition=None -q --format=none
+    done
   done
-  # actAs only on the functions' SA (deploy --service-account), not project-wide
-  run gcloud iam service-accounts add-iam-policy-binding "$FN_EMAIL" --project "$P" \
-    --member "serviceAccount:$VM_EMAIL" --role roles/iam.serviceAccountUser -q --format=none
-  for r in "${FN_ROLES[@]}"; do
-    run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$FN_EMAIL" --role "$r" --condition=None -q --format=none
-  done
-  for r in "${BUILD_ROLES[@]}"; do  # gen2 builds run as the default compute SA in projects created after 2024
-    run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$BUILD_EMAIL" --role "$r" --condition=None -q --format=none
-  done
-  if ! gcloud compute instances describe "$VM_NAME" --zone "$GCP_ZONE" --project "$P" >/dev/null 2>&1; then
-    run gcloud compute instances create "$VM_NAME" --project "$P" --zone "$GCP_ZONE" \
-      --machine-type c2-standard-16 --image-family ubuntu-2404-lts-amd64 --image-project ubuntu-os-cloud \
-      --boot-disk-size 100GB --service-account "$VM_EMAIL" --scopes cloud-platform \
-      --metadata "lane=$1,lane-class=$LANE_CLASS,project=$P,region=$GCP_REGION,zone=$GCP_ZONE"
+  say "loader VM $VM_NAME ($MACHINE, on-demand) in $CTRL/$ZONE"
+  if ! vm_exists; then
+    run gcloud compute instances create "$VM_NAME" --project "$CTRL" --zone "$ZONE" --machine-type "$MACHINE" \
+      --image-family ubuntu-2404-lts-amd64 --image-project ubuntu-os-cloud --boot-disk-size 200GB \
+      --boot-disk-type pd-balanced --service-account "$LOADER" --scopes cloud-platform \
+      --maintenance-policy MIGRATE --restart-on-failure --deletion-protection \
+      --metadata "lanes=$(IFS=,; echo "${LANES[*]}"),classes=$(IFS=,; echo "${CLASSES[*]}"),region=$REGION,branch=$BRANCH"
   fi
-  [ "${DRY_RUN:-0}" = 1 ] || cmd_check "$1"
-}
-
-cmd_vm() {
-  load_lane "$1"
-  run gcloud compute scp "$0" "$VM_NAME:~/lane.sh" --zone "$GCP_ZONE" --project "$P"
-  run gcloud compute ssh "$VM_NAME" --zone "$GCP_ZONE" --project "$P" --command "bash ~/lane.sh bootstrap"
-}
-
-cmd_ssh() {
-  load_lane "$1"
-  exec gcloud compute ssh "$VM_NAME" --zone "$GCP_ZONE" --project "$P"
+  [ "${DRY_RUN:-0}" = 1 ] && { echo "DRY_RUN: copy lane.sh to the VM, run bootstrap, add its deploy key"; return; }
+  say "waiting for SSH on $VM_NAME"
+  for _ in $(seq 1 30); do
+    gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" --command true -q >/dev/null 2>&1 && break
+    sleep 10
+  done
+  gcloud compute scp "$0" "$VM_NAME:~/lane.sh" --zone "$ZONE" --project "$CTRL" -q
+  gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" -q --command "bash ~/lane.sh bootstrap"
+  say "deploy key of the VM on $REPO (write access, for the result pushes)"
+  if ! gh repo deploy-key list -R "$REPO" | grep -q "$VM_NAME"; then
+    local key; key="$(mktemp)"
+    gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" -q --command "cat ~/.ssh/id_ed25519.pub" > "$key"
+    gh repo deploy-key add "$key" --allow-write --title "$VM_NAME" -R "$REPO"
+    rm -f "$key"
+  fi
+  gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" -q --command \
+    "cd ~/jLQN && git push --dry-run origin HEAD:refs/heads/$BRANCH >/dev/null 2>&1 && echo 'push from the VM: OK' || echo 'push from the VM: FAILED'"
+  cmd_check
 }
 
 meta() { curl -sf -H "Metadata-Flavor: Google" "http://metadata.google.internal/computeMetadata/v1/$1"; }
 
 cmd_bootstrap() {
   meta "instance/name" >/dev/null 2>&1 || die "bootstrap runs on the loader VM (no GCE metadata server here)"
-  local P REGION ZONE LANE
-  P="$(meta instance/attributes/project)"; REGION="$(meta instance/attributes/region)"
-  ZONE="$(meta instance/attributes/zone)"; LANE="$(meta instance/attributes/lane)"
-  echo "== bootstrap lane $LANE on $(hostname): project $P region $REGION"
-  # 1. packages (as compute-engine/README.md: maven, docker, python venv; Java 17 for the functions' build)
-  if ! command -v mvn >/dev/null || ! command -v java >/dev/null; then
+  local lanes region branch
+  lanes="$(meta instance/attributes/lanes)"; region="$(meta instance/attributes/region)"; branch="$(meta instance/attributes/branch)"
+  say "bootstrap on $(hostname): lanes $lanes, region $region, branch $branch"
+  if ! command -v mvn >/dev/null || ! command -v java >/dev/null || ! command -v tmux >/dev/null; then
     run sudo apt-get update -y
-    run sudo apt-get install -y openjdk-17-jdk maven python3-venv git jq
+    run sudo apt-get install -y openjdk-17-jdk maven python3-venv git jq tmux
   fi
-  # 2. deploy key for clone + result pushes (decision 12): add it to GitHub with write access, then rerun
-  if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
-    ssh-keygen -t ed25519 -N "" -C "wl-loader-$LANE" -f "$HOME/.ssh/id_ed25519" >/dev/null
-  fi
-  # GitHub's published ed25519 host key (docs.github.com, "GitHub's SSH key fingerprints"), not ssh-keyscan
-  local gh_key="github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
-  grep -qxF "$gh_key" "$HOME/.ssh/known_hosts" 2>/dev/null || echo "$gh_key" >> "$HOME/.ssh/known_hosts"
-  if [ ! -d "$HOME/jLQN/.git" ]; then
-    if ! git clone -b "$BRANCH" "$REPO_URL" "$HOME/jLQN" 2>/dev/null; then
-      echo "Add this public key as a deploy key WITH WRITE ACCESS to github.com/bistrulli/jLQN (Settings > Deploy keys),"
-      echo "title wl-loader-$LANE, then rerun: bash campaign/lane.sh bootstrap"
-      cat "$HOME/.ssh/id_ed25519.pub"
-      exit 1
-    fi
-  fi
+  [ -f "$HOME/.ssh/id_ed25519" ] || ssh-keygen -t ed25519 -N "" -C "wl-loader" -f "$HOME/.ssh/id_ed25519" >/dev/null
+  grep -qxF "$GH_HOST_KEY" "$HOME/.ssh/known_hosts" 2>/dev/null || echo "$GH_HOST_KEY" >> "$HOME/.ssh/known_hosts"
+  [ -d "$HOME/jLQN/.git" ] || run git clone -b "$branch" "https://github.com/$REPO.git" "$HOME/jLQN"
   cd "$HOME/jLQN"
-  git config user.name "wl-loader-$LANE"; git config user.email "wl-loader-$LANE@users.noreply.github.com"
-  # 3. docker (2025 script) and python venv (2025 requirements)
+  git remote set-url --push origin "git@github.com:$REPO.git"
+  git config user.name "wl-loader"; git config user.email "wl-loader@users.noreply.github.com"
+  run git pull -q --ff-only
   command -v docker >/dev/null || run sudo bash compute-engine/install_docker.sh
   [ -x .venv/bin/python ] || run python3 -m venv .venv
   run .venv/bin/pip install -q -r compute-engine/requirements.txt
-  # 4. build the generator jar (as 2025)
   [ -f target/jLQN-0.0.1-SNAPSHOT.jar ] || run mvn -q -DskipTests package
-  # 5. Prometheus (2025 script) + stackdriver-exporter with the 2025 prefixes + the cold-start ones
   run bash compute-engine/prometheus/run_prometheus.sh
   sudo docker rm -f stackdriver-exporter >/dev/null 2>&1 || true
   local args=()
-  for p in "${PREFIXES_2025[@]}" "${PREFIXES_NEW[@]}"; do args+=(--monitoring.metrics-prefixes="$p"); done
+  for p in "${PREFIXES[@]}"; do args+=(--monitoring.metrics-prefixes="$p"); done
   run sudo docker run -d --name stackdriver-exporter -p 9255:9255 --restart=unless-stopped \
-    --network prometheus_network "$EXPORTER_IMAGE" --google.project-ids="$P" "${args[@]}" \
+    --network prometheus_network "$EXPORTER_IMAGE" --google.project-ids="$lanes" "${args[@]}" \
     --monitoring.filters='resource.type = "cloud_run_revision"' --monitoring.metrics-interval="1m" \
     --monitoring.aggregate-deltas --web.listen-address=":9255"
   sleep 5
-  echo "exporter image digest: $(sudo docker inspect --format='{{index .RepoDigests 0}}' "$EXPORTER_IMAGE")"
-  sudo docker logs stackdriver-exporter 2>&1 | tail -3
-  cat > "$HOME/lane.env" <<EOF
-export GCP_PROJECT_ID="$P"
-export GCP_REGION="$REGION"
-export GCP_ZONE="$ZONE"
-export EXPERIMENT_SA_EMAIL="$FN_SA@$P.iam.gserviceaccount.com"
-export LANE="$LANE"
+  echo "exporter image: $(sudo docker inspect --format='{{index .RepoDigests 0}}' "$EXPORTER_IMAGE")"
+  sudo docker logs stackdriver-exporter 2>&1 | tail -2
+  cat > "$HOME/lanes.env" <<EOF
+export WL_LANES="$lanes"
+export GCP_REGION="$region"
 EOF
-  grep -q "lane.env" "$HOME/.bashrc" || echo 'source "$HOME/lane.env"; source "$HOME/jLQN/.venv/bin/activate"' >> "$HOME/.bashrc"
-  echo "OK: bootstrap done on lane $LANE (Prometheus :9090, exporter :9255, env in ~/lane.env)"
+  grep -q "lanes.env" "$HOME/.bashrc" || echo 'source "$HOME/lanes.env"; source "$HOME/jLQN/.venv/bin/activate"' >> "$HOME/.bashrc"
+  echo "OK: bootstrap done (Prometheus :9090, exporter :9255 for $lanes)"
+}
+
+cmd_vm() {  # vm-start | vm-stop | ssh
+  load_lanes; need_tools
+  case "$1" in
+    ssh) exec gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" ;;
+    vm-stop) run gcloud compute instances stop "$VM_NAME" --zone "$ZONE" --project "$CTRL" ;;
+    vm-start) run gcloud compute instances start "$VM_NAME" --zone "$ZONE" --project "$CTRL" ;;
+  esac
 }
 
 case "${1:-}" in
-  check) cmd_check "${2:-}" ;;
-  setup) cmd_setup "${2:-}" ;;
-  vm) cmd_vm "${2:-}" ;;
-  ssh) cmd_ssh "${2:-}" ;;
+  up) cmd_up ;;
+  check) cmd_check ;;
+  ssh|vm-stop|vm-start) cmd_vm "$1" ;;
   bootstrap) cmd_bootstrap ;;
-  *) sed -n '2,13p' "$0"; exit 2 ;;
+  *) sed -n '2,19p' "$0"; exit 2 ;;
 esac
