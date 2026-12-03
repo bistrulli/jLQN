@@ -286,7 +286,9 @@ cmd_status() {
 cmd_logs() {
   load_lanes; need_tools
   [ -n "${1:-}" ] || die "usage: lane.sh logs <lane> (one of: ${LANES[*]})"
-  exec gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" -- "tail -n 40 -F ~/lanes/$1/campaign.log"
+  # only the current attempt: from the last 'start:' line of the lane log, then follow
+  exec gcloud compute ssh "$VM_NAME" --zone "$ZONE" --project "$CTRL" -- \
+    "f=~/lanes/$1/campaign.log; n=\$(grep -n ' start: ' \$f 2>/dev/null | tail -1 | cut -d: -f1); tail -n +\${n:-1} -F \$f"
 }
 
 cmd_why() {
