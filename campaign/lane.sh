@@ -21,7 +21,7 @@ REPO="bistrulli/jLQN"
 BRANCH="${BRANCH:-fgcs-campaign}"
 VM_NAME="wl-loader"
 MACHINE="c2-standard-16"
-FN_SA="wl-fn"        # runtime SA of the functions in each project (EXPERIMENT_SA_EMAIL in deploy.sh)
+FN_SA="wl-functions" # runtime SA of the functions in each project (EXPERIMENT_SA_EMAIL); IDs need 6-30 chars
 VM_SA="wl-loader"    # SA of the loader VM (in the first project): deploys, invokes, reads Cloud Monitoring/Logging
 APIS=(run.googleapis.com cloudfunctions.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
       compute.googleapis.com monitoring.googleapis.com logging.googleapis.com iam.googleapis.com
@@ -40,6 +40,10 @@ GH_HOST_KEY="github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoq
 
 die() { echo "lane.sh: $*" >&2; exit 1; }
 run() { if [ "${DRY_RUN:-0}" = 1 ]; then echo "DRY_RUN: $*"; else echo "+ $*"; "$@"; fi; }
+# IAM is eventually consistent: a service account just created (or the default compute SA right after the Compute
+# API is enabled) can be "not found" for a while, so IAM bindings are retried (6 x 15 s)
+retry() { local i; for i in 1 2 3 4 5 6; do run "$@" && return 0; [ "${DRY_RUN:-0}" = 1 ] && return 0;
+  echo "  retry $i/6 in 15 s"; sleep 15; done; die "failed 6 times: $*"; }
 say() { printf '\n== %s\n' "$*"; }
 
 load_lanes() {
@@ -112,16 +116,16 @@ cmd_up() {
     run gcloud services enable "${APIS[@]}" --project "$P"
     sa_exists "$FN_SA@$P.iam.gserviceaccount.com" "$P" ||
       run gcloud iam service-accounts create "$FN_SA" --project "$P" --display-name "WasteLess functions"
-    run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$FN_SA@$P.iam.gserviceaccount.com" \
+    retry gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$FN_SA@$P.iam.gserviceaccount.com" \
       --role roles/run.invoker --condition=None -q --format=none
     for r in "${LOADER_ROLES[@]}"; do
-      run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$LOADER" --role "$r" --condition=None -q --format=none
+      retry gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$LOADER" --role "$r" --condition=None -q --format=none
     done
     # actAs only on the functions' SA (deploy --service-account), not project-wide
-    run gcloud iam service-accounts add-iam-policy-binding "$FN_SA@$P.iam.gserviceaccount.com" --project "$P" \
+    retry gcloud iam service-accounts add-iam-policy-binding "$FN_SA@$P.iam.gserviceaccount.com" --project "$P" \
       --member "serviceAccount:$LOADER" --role roles/iam.serviceAccountUser -q --format=none
     for r in "${BUILD_ROLES[@]}"; do  # gen2 builds run as the default compute SA in projects created after 2024
-      run gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$N-compute@developer.gserviceaccount.com" \
+      retry gcloud projects add-iam-policy-binding "$P" --member "serviceAccount:$N-compute@developer.gserviceaccount.com" \
         --role "$r" --condition=None -q --format=none
     done
   done
@@ -131,7 +135,7 @@ cmd_up() {
       --image-family ubuntu-2404-lts-amd64 --image-project ubuntu-os-cloud --boot-disk-size 200GB \
       --boot-disk-type pd-balanced --service-account "$LOADER" --scopes cloud-platform \
       --maintenance-policy MIGRATE --restart-on-failure --deletion-protection \
-      --metadata "lanes=$(IFS=,; echo "${LANES[*]}"),classes=$(IFS=,; echo "${CLASSES[*]}"),region=$REGION,branch=$BRANCH"
+      --metadata "lanes=$(IFS=:; echo "${LANES[*]}"),classes=$(IFS=:; echo "${CLASSES[*]}"),region=$REGION,branch=$BRANCH"
   fi
   [ "${DRY_RUN:-0}" = 1 ] && { echo "DRY_RUN: copy lane.sh to the VM, run bootstrap, add its deploy key"; return; }
   say "waiting for SSH on $VM_NAME"
@@ -158,7 +162,7 @@ meta() { curl -sf -H "Metadata-Flavor: Google" "http://metadata.google.internal/
 cmd_bootstrap() {
   meta "instance/name" >/dev/null 2>&1 || die "bootstrap runs on the loader VM (no GCE metadata server here)"
   local lanes region branch
-  lanes="$(meta instance/attributes/lanes)"; region="$(meta instance/attributes/region)"; branch="$(meta instance/attributes/branch)"
+  lanes="$(meta instance/attributes/lanes | tr : ,)"; region="$(meta instance/attributes/region)"; branch="$(meta instance/attributes/branch)"
   say "bootstrap on $(hostname): lanes $lanes, region $region, branch $branch"
   if ! command -v mvn >/dev/null || ! command -v java >/dev/null || ! command -v tmux >/dev/null; then
     run sudo apt-get update -y
