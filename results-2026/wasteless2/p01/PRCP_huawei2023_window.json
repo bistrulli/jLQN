@@ -1,0 +1,19 @@
+{
+ "sid": "p01",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn01-4f.lqn",
+ "label": "PRCP_huawei2023",
+ "variant": "prcp",
+ "trace": "huawei2023",
+ "cfg": "PRCP",
+ "prefix": "p01prcp-",
+ "t0": "2026-12-03T20:13:50Z",
+ "t1": "2026-12-03T20:23:52Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p01prcp-entr1",
+  "p01prcp-entr2",
+  "p01prcp-entr3"
+ ]
+}
