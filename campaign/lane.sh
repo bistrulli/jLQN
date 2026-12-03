@@ -11,6 +11,8 @@
 #   bash campaign/lane.sh logs <lane>   follow the log of one lane (Ctrl-C to leave)
 #   bash campaign/lane.sh stop      stop every lane (a later start resumes)
 #   bash campaign/lane.sh why <lane>    show the cause of the last failure (deploy log, service state)
+#   bash campaign/lane.sh running   what is still running: lane services and processes on the VM, builds and
+#                                   functions in each project (exit 0 only when nothing runs)
 #   bash campaign/lane.sh vm-stop   stop the VM (only the disk is billed); vm-start to start it again
 #   bash campaign/lane.sh bootstrap (runs ON the VM, called by `up`)
 #
@@ -263,7 +265,7 @@ cmd_lanes() {  # pilot | start | stop
   case "$1" in
     pilot) echo "pilot started (first system of each lane). Watch: bash campaign/lane.sh status ; bash campaign/lane.sh logs <lane>" ;;
     start) echo "campaign started. Watch: bash campaign/lane.sh status ; bash campaign/lane.sh logs <lane>" ;;
-    stop) echo "lanes stopped (start resumes)" ;;
+    stop) echo "lanes stopped (start resumes); checking:"; cmd_running ;;
   esac
 }
 
@@ -297,6 +299,27 @@ cmd_why() {
     echo '== gcloud on the VM'; gcloud --version 2>&1 | head -3; gcloud config list 2>&1 | grep -E 'account|project'"
 }
 
+cmd_running() {
+  load_lanes; need_tools
+  local busy=0 L out
+  say "loader VM $VM_NAME"
+  out="$(on_vm "for L in ${LANES[*]}; do printf '%s %s\n' \$L \$(systemctl is-active wl-lane@\$L 2>/dev/null); done;
+    printf 'processes campaign.py=%s locust=%s gcloud=%s\n' \$(pgrep -fc 'campaign/campaign.py run' || true) \
+      \$(pgrep -fc 'bin/locust' || true) \$(pgrep -fc 'google-cloud-sdk|/snap/bin/gcloud|gcloud.py' || true)")" || die "cannot reach the VM"
+  echo "$out"
+  grep -Eq ' (active|activating|reloading)$' <<<"$out" && busy=1
+  grep -Eq 'campaign.py=[1-9]|locust=[1-9]|gcloud=[1-9]' <<<"$out" && busy=1
+  for P in "${LANES[@]}"; do
+    say "project $P"
+    local builds fns
+    builds="$(gcloud builds list --project "$P" --region "$REGION" --ongoing --format='value(id)' 2>/dev/null | wc -l | tr -d ' ')"
+    fns="$(gcloud functions list --project "$P" --regions "$REGION" --format='value(name)' 2>/dev/null | wc -l | tr -d ' ')"
+    echo "builds in progress: $builds   deployed functions: $fns (idle functions with min-instances 0 cost nothing)"
+    [ "$builds" = 0 ] || busy=1
+  done
+  if [ "$busy" = 0 ]; then echo; echo "NOTHING RUNNING"; else echo; echo "STILL RUNNING (see above)"; exit 1; fi
+}
+
 cmd_vm() {  # vm-start | vm-stop | ssh
   load_lanes; need_tools
   case "$1" in
@@ -314,6 +337,7 @@ case "${1:-}" in
   status) cmd_status ;;
   logs) cmd_logs "${2:-}" ;;
   why) cmd_why "${2:-}" ;;
+  running) cmd_running ;;
   bootstrap) cmd_bootstrap ;;
-  *) sed -n '2,25p' "$0"; exit 2 ;;
+  *) sed -n '2,27p' "$0"; exit 2 ;;
 esac
