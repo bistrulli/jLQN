@@ -1,0 +1,19 @@
+{
+ "sid": "p01",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn01-4f.lqn",
+ "label": "GCR_twitter",
+ "variant": "gcr",
+ "trace": "twitter",
+ "cfg": "GCR",
+ "prefix": "p01gcr-",
+ "t0": "2026-12-03T18:43:18Z",
+ "t1": "2026-12-03T18:53:20Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p01gcr-entr1",
+  "p01gcr-entr2",
+  "p01gcr-entr3"
+ ]
+}
