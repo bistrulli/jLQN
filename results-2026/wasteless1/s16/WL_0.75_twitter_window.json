@@ -1,0 +1,22 @@
+{
+ "sid": "s16",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn16-7f.lqn",
+ "label": "WL_0.75_twitter",
+ "variant": "w75",
+ "trace": "twitter",
+ "cfg": "WL_0.75",
+ "prefix": "s16w75-",
+ "t0": "2026-12-04T04:53:43Z",
+ "t1": "2026-12-04T05:03:44Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s16w75-entr1",
+  "s16w75-entr2",
+  "s16w75-entr3",
+  "s16w75-entr4",
+  "s16w75-entr5",
+  "s16w75-entr6"
+ ]
+}
