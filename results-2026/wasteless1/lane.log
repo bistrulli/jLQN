@@ -1,6 +1,3 @@
-2026-12-04T00:12:41Z [wasteless1] s14 GCR_twitter: start (variant gcr, trace twitter)
-2026-12-04T00:21:48Z [wasteless1] s14 WL_0.75_twitter: collected; flags none
-2026-12-04T00:22:42Z [wasteless1] s14 GCR_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T00:22:43Z [wasteless1] s14 WL_0.25_twitter: start (variant w25, trace twitter)
 2026-12-04T00:31:50Z [wasteless1] s14 GCR_twitter: collected; flags none
 2026-12-04T00:32:44Z [wasteless1] s14 WL_0.25_twitter: done in 601 s, collection at t1 + 540 s
@@ -398,3 +395,6 @@
 2026-12-04T19:54:11Z [wasteless1] s14az NC_azure2019: collected; flags none
 2026-12-04T19:55:01Z [wasteless1] s14az PRCP_azure2019: done in 602 s, collection at t1 + 540 s
 2026-12-04T19:55:02Z [wasteless1] s14az GCR_azure2019: start (variant gcr, trace azure2019, users x0.7)
+2026-12-04T20:04:12Z [wasteless1] s14az PRCP_azure2019: collected; flags none
+2026-12-04T20:05:04Z [wasteless1] s14az GCR_azure2019: done in 602 s, collection at t1 + 540 s
+2026-12-04T20:05:04Z [wasteless1] s15az PRCP_azure2019: start (variant prcp, trace azure2019, users x0.7)
