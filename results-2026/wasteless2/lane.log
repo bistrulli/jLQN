@@ -1,48 +1,3 @@
-2026-12-03T15:40:15Z [wasteless2] deploy p01nc-entr1 failed (attempt 2/3)
-2026-12-03T15:40:15Z [wasteless2] deploy p01gcr-entr1 failed (attempt 2/3)
-2026-12-03T15:40:16Z [wasteless2] deploy p01nc-entr3 failed (attempt 2/3)
-2026-12-03T15:41:17Z [wasteless2] deploy p01nc-entr1 failed (attempt 3/3)
-2026-12-03T15:41:17Z [wasteless2] deploy p01gcr-entr2 failed (attempt 3/3)
-2026-12-03T15:41:17Z [wasteless2] deploy p01gcr-entr3 failed (attempt 3/3)
-2026-12-03T15:41:17Z [wasteless2] deploy p01nc-entr2 failed (attempt 3/3)
-2026-12-03T15:41:17Z [wasteless2] deploy p01gcr-entr1 failed (attempt 3/3)
-2026-12-03T15:41:18Z [wasteless2] deploy p01nc-entr3 failed (attempt 3/3)
-2026-12-03T15:42:20Z [wasteless2] deploy p01w50-entr1 failed (attempt 1/3)
-2026-12-03T15:43:22Z [wasteless2] deploy p01w50-entr1 failed (attempt 2/3)
-2026-12-03T15:44:24Z [wasteless2] deploy p01w50-entr1 failed (attempt 3/3)
-2026-12-03T15:45:24Z [wasteless2] ERROR deploy p01: deploy p01nc-entr1 failed 3 times, see /home/emilio-imt/lanes/wasteless2/work/p01/nc/lqn01-4f.lqn/Entr1/deploy.log; retrying once in the foreground
-2026-12-03T15:45:30Z [wasteless2] deploy p01gcr-entr2 failed (attempt 1/3)
-2026-12-03T15:45:30Z [wasteless2] deploy p01nc-entr2 failed (attempt 1/3)
-2026-12-03T15:45:31Z [wasteless2] deploy p01nc-entr1 failed (attempt 1/3)
-2026-12-03T15:45:31Z [wasteless2] deploy p01gcr-entr3 failed (attempt 1/3)
-2026-12-03T15:45:31Z [wasteless2] deploy p01gcr-entr1 failed (attempt 1/3)
-2026-12-03T15:45:31Z [wasteless2] deploy p01nc-entr3 failed (attempt 1/3)
-2026-12-03T15:46:33Z [wasteless2] deploy p01nc-entr2 failed (attempt 2/3)
-2026-12-03T15:46:33Z [wasteless2] deploy p01nc-entr1 failed (attempt 2/3)
-2026-12-03T15:46:33Z [wasteless2] deploy p01gcr-entr2 failed (attempt 2/3)
-2026-12-03T15:46:33Z [wasteless2] deploy p01gcr-entr3 failed (attempt 2/3)
-2026-12-03T15:46:33Z [wasteless2] deploy p01gcr-entr1 failed (attempt 2/3)
-2026-12-03T15:46:33Z [wasteless2] deploy p01nc-entr3 failed (attempt 2/3)
-2026-12-03T15:47:35Z [wasteless2] deploy p01nc-entr2 failed (attempt 3/3)
-2026-12-03T15:47:35Z [wasteless2] deploy p01gcr-entr2 failed (attempt 3/3)
-2026-12-03T15:47:35Z [wasteless2] deploy p01gcr-entr3 failed (attempt 3/3)
-2026-12-03T15:47:35Z [wasteless2] deploy p01nc-entr1 failed (attempt 3/3)
-2026-12-03T15:47:36Z [wasteless2] deploy p01gcr-entr1 failed (attempt 3/3)
-2026-12-03T15:47:36Z [wasteless2] deploy p01nc-entr3 failed (attempt 3/3)
-2026-12-03T15:48:40Z [wasteless2] deploy p01prcp-entr1 failed (attempt 1/3)
-2026-12-03T15:48:43Z [wasteless2] deploy p01w50-entr1 failed (attempt 1/3)
-2026-12-03T15:48:43Z [wasteless2] deploy p01w50-entr3 failed (attempt 1/3)
-2026-12-03T15:48:44Z [wasteless2] deploy p01w50-entr2 failed (attempt 1/3)
-2026-12-03T15:49:42Z [wasteless2] deploy p01prcp-entr1 failed (attempt 2/3)
-2026-12-03T15:49:45Z [wasteless2] deploy p01w50-entr1 failed (attempt 2/3)
-2026-12-03T15:49:45Z [wasteless2] deploy p01w50-entr3 failed (attempt 2/3)
-2026-12-03T15:49:46Z [wasteless2] deploy p01w50-entr2 failed (attempt 2/3)
-2026-12-03T15:50:44Z [wasteless2] deploy p01prcp-entr1 failed (attempt 3/3)
-2026-12-03T15:50:47Z [wasteless2] deploy p01w50-entr1 failed (attempt 3/3)
-2026-12-03T15:50:47Z [wasteless2] deploy p01w50-entr3 failed (attempt 3/3)
-2026-12-03T15:50:48Z [wasteless2] deploy p01w50-entr2 failed (attempt 3/3)
-2026-12-03T15:51:48Z [wasteless2] FAILED p01: deploy p01nc-entr1 failed 3 times, see /home/emilio-imt/lanes/wasteless2/work/p01/nc/lqn01-4f.lqn/Entr1/deploy.log; next system
-2026-12-03T15:51:48Z [wasteless2] lane finished
 2026-12-03T16:04:25Z [wasteless2] start: 1 systems, 15 runs (dry=False)
 2026-12-03T16:04:29Z [wasteless2] deploy p01gcr-entr3 failed (attempt 1/3): ERROR: (gcloud.beta.functions.deploy) ResponseError: status=[409], code=[], message=[Could not create bucket gcf-v2-sources-368501180374-us-central1. ]
 2026-12-03T16:04:29Z [wasteless2] deploy p01nc-entr1 failed (attempt 1/3): ERROR: (gcloud.beta.functions.deploy) ResponseError: status=[409], code=[], message=[Could not create bucket gcf-v2-sources-368501180374-us-central1. ]
@@ -396,5 +351,50 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
 
 2026-12-04T09:31:09Z [wasteless2] update p07nc-entr1 failed (attempt 2/3): 00004-6xs&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr1%22%0Aresource.labels.revision_name%3D%22p07nc-entr1-00004-6xs%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:31:52Z [wasteless2] update p07nc-entr2 failed (attempt 1/3): 00003-qrt&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr2%22%0Aresource.labels.revision_name%3D%22p07nc-entr2-00003-qrt%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:31:52Z [wasteless2] update p07nc-entr3 failed (attempt 1/3): 00003-cvl&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr3%22%0Aresource.labels.revision_name%3D%22p07nc-entr3-00003-cvl%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:31:52Z [wasteless2] update p07nc-entr7 failed (attempt 1/3): 00003-4x6&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr7%22%0Aresource.labels.revision_name%3D%22p07nc-entr7-00003-4x6%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:32:01Z [wasteless2] update p07nc-entr8 failed (attempt 1/3): 00003-6k2&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr8%22%0Aresource.labels.revision_name%3D%22p07nc-entr8-00003-6k2%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:32:02Z [wasteless2] update p07nc-entr9 failed (attempt 1/3): 00003-g2q&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr9%22%0Aresource.labels.revision_name%3D%22p07nc-entr9-00003-g2q%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:32:26Z [wasteless2] update p07nc-entr3 failed (attempt 2/3): 00004-5sz&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr3%22%0Aresource.labels.revision_name%3D%22p07nc-entr3-00004-5sz%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:32:26Z [wasteless2] update p07nc-entr2 failed (attempt 2/3): 00004-4fm&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr2%22%0Aresource.labels.revision_name%3D%22p07nc-entr2-00004-4fm%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:32:27Z [wasteless2] update p07nc-entr7 failed (attempt 2/3): 00004-8lb&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr7%22%0Aresource.labels.revision_name%3D%22p07nc-entr7-00004-8lb%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:32:28Z [wasteless2] update p07nc-entr13 failed (attempt 1/3): 003-5bw&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr13%22%0Aresource.labels.revision_name%3D%22p07nc-entr13-00003-5bw%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:32:36Z [wasteless2] update p07nc-entr8 failed (attempt 2/3): 00004-vhk&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr8%22%0Aresource.labels.revision_name%3D%22p07nc-entr8-00004-vhk%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:32:47Z [wasteless2] update p07nc-entr14 failed (attempt 1/3): 003-cgp&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr14%22%0Aresource.labels.revision_name%3D%22p07nc-entr14-00003-cgp%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:33:05Z [wasteless2] update p07gcr-entr1 failed (attempt 1/3): 003-76b&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07gcr-entr1%22%0Aresource.labels.revision_name%3D%22p07gcr-entr1-00003-76b%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:33:06Z [wasteless2] update p07gcr-entr2 failed (attempt 1/3): 003-p2n&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07gcr-entr2%22%0Aresource.labels.revision_name%3D%22p07gcr-entr2-00003-p2n%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:33:07Z [wasteless2] update p07gcr-entr3 failed (attempt 1/3): 003-dbp&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07gcr-entr3%22%0Aresource.labels.revision_name%3D%22p07gcr-entr3-00003-dbp%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:33:21Z [wasteless2] update p07nc-entr14 failed (attempt 2/3): 004-fd7&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr14%22%0Aresource.labels.revision_name%3D%22p07nc-entr14-00004-fd7%22 
 For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
 
