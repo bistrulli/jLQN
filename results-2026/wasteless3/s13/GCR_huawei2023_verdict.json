@@ -1,0 +1,25 @@
+{
+ "label": "GCR_huawei2023",
+ "duration_s": 602.0,
+ "locust": {
+  "requests": 2318,
+  "failures": 0,
+  "rt_mean_ms": 28945.206199554843,
+  "rt_p95_ms": 133000.0
+ },
+ "billable_s": 25993.7965755736,
+ "cost_usd": 0.6858529226339213,
+ "starts": 116,
+ "instances_max": 50,
+ "delivery_min": 0.9574632637277649,
+ "service_time_max_dev": 0.13458275862068958,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}

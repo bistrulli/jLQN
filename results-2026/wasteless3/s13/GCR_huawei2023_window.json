@@ -1,0 +1,21 @@
+{
+ "sid": "s13",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn13-6f.lqn",
+ "label": "GCR_huawei2023",
+ "variant": "gcr",
+ "trace": "huawei2023",
+ "cfg": "GCR",
+ "prefix": "s13gcr-",
+ "t0": "2026-12-04T00:10:07Z",
+ "t1": "2026-12-04T00:20:09Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s13gcr-entr1",
+  "s13gcr-entr2",
+  "s13gcr-entr3",
+  "s13gcr-entr4",
+  "s13gcr-entr5"
+ ]
+}
