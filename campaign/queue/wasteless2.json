@@ -7248,6 +7248,228 @@
    "est_min": 43.0,
    "load_scale": 0.14,
    "rerun_of": "p15"
+  },
+  {
+   "sid": "s01az",
+   "cls": "synch",
+   "model": "campaign/models/20250522_synch/lqn01-8f.lqn",
+   "prcp": true,
+   "demands": {
+    "Entr1": 0.3901,
+    "Entr2": 0.0901,
+    "Entr3": 1.9501,
+    "Entr4": 0.1401,
+    "Entr5": 2.6401000000000003,
+    "Entr6": 2.8201,
+    "Entr7": 1.71
+   },
+   "visits": {
+    "Entr1": 1.0,
+    "Entr2": 0.15000000000000002,
+    "Entr3": 0.20000000000000004,
+    "Entr4": 0.25000000000000006,
+    "Entr5": 0.3350000000000001,
+    "Entr6": 0.5000000000000001,
+    "Entr7": 1.0
+   },
+   "variants": {
+    "nc": {
+     "cfg": "NC",
+     "functions": {
+      "Entr1": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr6": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr7": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "s01aznc-"
+    },
+    "gcr": {
+     "cfg": "GCR",
+     "functions": {
+      "Entr1": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr6": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr7": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "s01azgcr-"
+    },
+    "w50": {
+     "cfg": "WL_0.5",
+     "functions": {
+      "Entr1": {
+       "concurrency": 6,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 25,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 15,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr6": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr7": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "s01azw50-"
+    },
+    "prcp": {
+     "cfg": "PRCP",
+     "functions": {
+      "Entr1": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1856
+      },
+      "Entr2": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1664
+      },
+      "Entr3": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1664
+      },
+      "Entr4": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1472
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1856
+      },
+      "Entr6": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1856
+      },
+      "Entr7": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1856
+      }
+     },
+     "prefix": "s01azprcp-"
+    }
+   },
+   "aliases": {},
+   "results_of": {
+    "GCR_azure2019": "GCR_azure2019",
+    "NC_azure2019": "NC_azure2019",
+    "PRCP_azure2019": "PRCP_azure2019",
+    "WL_0.5_azure2019": "WL_0.5_azure2019"
+   },
+   "runs": [
+    {
+     "variant": "prcp",
+     "trace": "azure2019",
+     "label": "PRCP_azure2019"
+    },
+    {
+     "variant": "w50",
+     "trace": "azure2019",
+     "label": "WL_0.5_azure2019"
+    },
+    {
+     "variant": "gcr",
+     "trace": "azure2019",
+     "label": "GCR_azure2019"
+    },
+    {
+     "variant": "nc",
+     "trace": "azure2019",
+     "label": "NC_azure2019"
+    }
+   ],
+   "est_min": 43.0,
+   "rerun_of": "s01",
+   "load_scale": 0.7
   }
  ]
 }
