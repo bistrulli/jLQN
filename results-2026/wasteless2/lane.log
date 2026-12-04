@@ -177,3 +177,5 @@ Creating Revision...........................Terminated
 2026-12-03T23:49:07Z [wasteless2] p17 GCR_huawei2023: done in 602 s, collection at t1 + 540 s
 2026-12-03T23:49:07Z [wasteless2] p17 WL_0.5_huawei2023: start (variant w50, trace huawei2023)
 2026-12-03T23:58:11Z [wasteless2] p17 GCR_huawei2023: collected; flags none
+2026-12-03T23:59:09Z [wasteless2] p17 WL_0.5_huawei2023: done in 602 s, collection at t1 + 540 s
+2026-12-03T23:59:09Z [wasteless2] p17 NC_huawei2023: start (variant nc, trace huawei2023)
