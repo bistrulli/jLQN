@@ -1,0 +1,22 @@
+{
+ "sid": "s16",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn16-7f.lqn",
+ "label": "GCR_twitter",
+ "variant": "gcr",
+ "trace": "twitter",
+ "cfg": "GCR",
+ "prefix": "s16gcr-",
+ "t0": "2026-12-04T05:13:47Z",
+ "t1": "2026-12-04T05:23:49Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s16gcr-entr1",
+  "s16gcr-entr2",
+  "s16gcr-entr3",
+  "s16gcr-entr4",
+  "s16gcr-entr5",
+  "s16gcr-entr6"
+ ]
+}
