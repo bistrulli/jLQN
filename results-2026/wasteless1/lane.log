@@ -1,4 +1,3 @@
-2026-12-03T19:32:42Z [wasteless1] s04 NC_huawei2023: start (variant nc, trace huawei2023)
 2026-12-03T19:41:48Z [wasteless1] s04 PRCP_azure2019: collected; flags none
 2026-12-03T19:42:44Z [wasteless1] s04 NC_huawei2023: done in 602 s, collection at t1 + 540 s
 2026-12-03T19:42:44Z [wasteless1] s04 GCR_huawei2023: start (variant gcr, trace huawei2023)
@@ -398,3 +397,4 @@
 2026-12-04T16:34:35Z [wasteless1] s11 GCR_twitter: already collected, skipped
 2026-12-04T16:34:35Z [wasteless1] s11 NC_twitter: already collected, skipped
 2026-12-04T16:34:35Z [wasteless1] s11 WL_0.5_twitter: ran at 2026-12-04T16:21:31Z but not collected: collecting it, not running it again
+2026-12-04T16:35:58Z [wasteless1] s12: 40 functions deployed and configured in 83 s
