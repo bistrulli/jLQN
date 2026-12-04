@@ -308,3 +308,5 @@ Creating Revision.............................Terminated
 2026-12-04T06:54:54Z [wasteless3] a11: 44 functions deployed and configured in 117 s
 2026-12-04T06:56:07Z [wasteless3] a12: 40 functions deployed and configured in 73 s
 2026-12-04T07:12:05Z [wasteless3] a11 GCR_twitter: start (variant gcr, trace twitter)
+2026-12-04T07:22:06Z [wasteless3] a11 GCR_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T07:22:06Z [wasteless3] a11 NC_twitter: start (variant nc, trace twitter)
