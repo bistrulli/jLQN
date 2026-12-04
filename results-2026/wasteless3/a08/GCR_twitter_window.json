@@ -1,0 +1,20 @@
+{
+ "sid": "a08",
+ "cls": "asynch",
+ "model": "campaign/models/20250526_asynch/lqn08-5f.lqn",
+ "label": "GCR_twitter",
+ "variant": "gcr",
+ "trace": "twitter",
+ "cfg": "GCR",
+ "prefix": "a08gcr-",
+ "t0": "2026-12-04T04:52:57Z",
+ "t1": "2026-12-04T05:02:57Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "a08gcr-entr1",
+  "a08gcr-entr2",
+  "a08gcr-entr3",
+  "a08gcr-entr4"
+ ]
+}
