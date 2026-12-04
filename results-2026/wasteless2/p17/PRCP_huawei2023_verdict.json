@@ -1,0 +1,25 @@
+{
+ "label": "PRCP_huawei2023",
+ "duration_s": 602.0,
+ "locust": {
+  "requests": 11131,
+  "failures": 0,
+  "rt_mean_ms": 5422.911222110689,
+  "rt_p95_ms": 13000.0
+ },
+ "billable_s": 148758.7540586546,
+ "cost_usd": 4.2442732017359885,
+ "starts": 663,
+ "instances_max": 233,
+ "delivery_min": 0.999296394019349,
+ "service_time_max_dev": 0.14750039676241866,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
