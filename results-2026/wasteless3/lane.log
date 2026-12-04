@@ -1,5 +1,3 @@
-2026-12-03T15:45:31Z [wasteless3] deploy s07nc-entr5 failed (attempt 1/3)
-2026-12-03T15:45:31Z [wasteless3] deploy s07nc-entr3 failed (attempt 1/3)
 2026-12-03T15:45:31Z [wasteless3] deploy s07nc-entr4 failed (attempt 1/3)
 2026-12-03T15:46:32Z [wasteless3] deploy s07nc-entr1 failed (attempt 2/3)
 2026-12-03T15:46:33Z [wasteless3] deploy s07nc-entr2 failed (attempt 2/3)
@@ -398,3 +396,5 @@ Creating Revision.............................Terminated
 2026-12-04T12:49:05Z [wasteless3] a19 GCR_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T12:52:58Z [wasteless3] x10: 6 functions deployed and configured in 233 s
 2026-12-04T12:54:10Z [wasteless3] a20 WL_SEAMS_twitter: start (variant sms, trace twitter)
+2026-12-04T12:58:14Z [wasteless3] a19 GCR_twitter: collected; flags none
+2026-12-04T12:58:43Z [wasteless3] a19: 36 functions deleted
