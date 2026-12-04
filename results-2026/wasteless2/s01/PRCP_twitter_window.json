@@ -1,0 +1,23 @@
+{
+ "sid": "s01",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn01-8f.lqn",
+ "label": "PRCP_twitter",
+ "variant": "prcp",
+ "trace": "twitter",
+ "cfg": "PRCP",
+ "prefix": "s01prcp-",
+ "t0": "2026-12-04T00:29:16Z",
+ "t1": "2026-12-04T00:39:17Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s01prcp-entr1",
+  "s01prcp-entr2",
+  "s01prcp-entr3",
+  "s01prcp-entr4",
+  "s01prcp-entr5",
+  "s01prcp-entr6",
+  "s01prcp-entr7"
+ ]
+}
