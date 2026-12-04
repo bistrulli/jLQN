@@ -16,7 +16,10 @@ system, in queue order:
      --prefix), and at t1 + 540 s collect the run from Cloud Monitoring/Logging (collect.py), compute the gates and
      commit + push the run to the branch results-<lane> (results-2026/<lane>/<sid>/<label>_*);
   4. delete the system's functions after its last collection.
-Rerun to resume: a run with its <label>_cloud.json already in the results is skipped; deployed functions are reused.
+Rerun to resume: a run with its <label>_cloud.json already in the results is skipped; one with only its _window.json
+(it ran, its collection was lost) is collected, not run again; deployed functions are reused. A system gets its DONE
+marker only when every run is collected, so the next start completes an INCOMPLETE one. Transient Google API errors
+in the zero-instance check are retried (retry()).
 """
 from __future__ import annotations
 
@@ -32,8 +35,10 @@ import threading
 import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
+from typing import Callable, TypeVar
 
-REPO = Path(__file__).resolve().parents[1]
+T = TypeVar("T")
+REPO =Path(__file__).resolve().parents[1]
 JAR = REPO / "target" / "jLQN-0.0.1-SNAPSHOT.jar"
 HOME = Path.home()
 P_CPU, P_GIB = 0.000024, 0.0000025  # Cloud Run Tier 1, request-based billing, $ per vCPU-s and GiB-s
@@ -50,6 +55,30 @@ def now() -> dt.datetime:
 
 def iso(t: dt.datetime) -> str:
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def transient(e: BaseException) -> bool:
+    """A Google API error worth retrying: HTTP 429/5xx, a connection error or timeout, a token-refresh hiccup."""
+    code = getattr(getattr(e, "response", None), "status_code", None)
+    if code is not None:
+        return code == 429 or code >= 500
+    return isinstance(e, OSError) or type(e).__name__ in ("TransportError", "RefreshError")
+
+
+def retry(fn: Callable[[], T], what: str, log: Callable[[str], None], attempts: int = 5, first_wait_s: float = 30,
+          sleep: Callable[[float], None] = time.sleep) -> T:
+    """fn() retried on transient errors (waits 30, 60, 120, 240 s); any other error is raised at once.
+    Campaign 2026-12-04: one HTTP 503 from Cloud Monitoring in the zero-instance check skipped a19 NC_twitter."""
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            if not transient(e) or i == attempts - 1:
+                raise
+            wait = first_wait_s * 2 ** i
+            log(f"{what} failed ({str(e)[:160]}); retry {i + 2}/{attempts} in {wait:.0f} s")
+            sleep(wait)
+    raise ValueError(f"retry: attempts must be >= 1, got {attempts}")
 
 
 class Lane:
@@ -281,7 +310,7 @@ class Lane:
     def wait_zero(self, services: list[str]) -> bool:
         deadline = time.time() + ZERO_WAIT_S
         while True:
-            counts = self.instances_now(services)
+            counts = retry(lambda: self.instances_now(services), "zero-instance check", self.log)
             busy = {k: c for k, c in counts.items() if c > 0}
             if not busy:
                 return True
@@ -297,7 +326,12 @@ class Lane:
         if (d / f"{label}_cloud.json").exists():
             self.log(f"{s['sid']} {label}: already collected, skipped")
             return
-        services = [self.service(s, v, f) for f in self.functions(s)]
+        if (d / f"{label}_window.json").exists():  # it ran, its collection was lost (restart, API error): collect it
+            meta = json.loads((d / f"{label}_window.json").read_text())
+            self.log(f"{s['sid']} {label}: ran at {meta['t0']} but not collected: collecting it, not running it again")
+            pending.append(ex.submit(self.collect_later, s, meta))
+            return
+        services =[self.service(s, v, f) for f in self.functions(s)]
         # metrics are visible up to 2 min late: give the instance started by the last update time to show up
         settle = self.ready_at.get(s["sid"], 0) + SETTLE_S - time.time()
         if settle > 0 and not self.dry:
@@ -512,6 +546,11 @@ class Lane:
         for f in pending:
             f.result()
         self.delete(s)
+        d = self.res_root / s["sid"]
+        missing = [r["label"] for r in s["runs"] if not (d / f"{r['label']}_cloud.json").exists()]
+        if missing:  # no DONE: the next start of the lane deploys the system again and completes only these runs
+            self.log(f"INCOMPLETE {s['sid']}: {missing} not collected; the next start of the lane completes them")
+            return
         done.parent.mkdir(parents=True, exist_ok=True)
         done.write_text(iso(now()))
         self.push([done], f"{self.lane} {s['sid']} DONE")
