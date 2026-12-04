@@ -1,0 +1,28 @@
+{
+ "sid": "x03",
+ "cls": "async100",
+ "model": "campaign/models/20261203_async100/lqn03-12f.lqn",
+ "label": "GCR_twitter",
+ "variant": "gcr",
+ "trace": "twitter",
+ "cfg": "GCR",
+ "prefix": "x03gcr-",
+ "t0": "2026-12-04T17:47:06Z",
+ "t1": "2026-12-04T17:57:07Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "x03gcr-entr1",
+  "x03gcr-entr2",
+  "x03gcr-entr3",
+  "x03gcr-entr4",
+  "x03gcr-entr5",
+  "x03gcr-entr6",
+  "x03gcr-entr7",
+  "x03gcr-entr8",
+  "x03gcr-entr9",
+  "x03gcr-entr10",
+  "x03gcr-entr11"
+ ],
+ "load_scale": 1.0
+}
