@@ -1,0 +1,32 @@
+{
+ "sid": "p03r",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn03-16f.lqn",
+ "label": "WL_SEAMS_twitter",
+ "variant": "sms",
+ "trace": "twitter",
+ "cfg": "WL_SEAMS",
+ "prefix": "p03rsms-",
+ "t0": "2026-12-04T07:22:00Z",
+ "t1": "2026-12-04T07:32:02Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p03rsms-entr1",
+  "p03rsms-entr2",
+  "p03rsms-entr3",
+  "p03rsms-entr4",
+  "p03rsms-entr5",
+  "p03rsms-entr6",
+  "p03rsms-entr7",
+  "p03rsms-entr8",
+  "p03rsms-entr9",
+  "p03rsms-entr10",
+  "p03rsms-entr11",
+  "p03rsms-entr12",
+  "p03rsms-entr13",
+  "p03rsms-entr14",
+  "p03rsms-entr15"
+ ],
+ "load_scale": 0.18
+}
