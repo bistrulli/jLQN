@@ -311,3 +311,5 @@ Creating Revision.......................Terminated
 2026-12-04T06:55:12Z [wasteless1] s16 WL_0.5_huawei2023: already collected, skipped
 2026-12-04T06:56:11Z [wasteless1] s18: 30 functions deployed and configured in 59 s
 2026-12-04T07:11:18Z [wasteless1] s16 PRCP_huawei2023: start (variant prcp, trace huawei2023)
+2026-12-04T07:21:20Z [wasteless1] s16 PRCP_huawei2023: done in 602 s, collection at t1 + 540 s
+2026-12-04T07:21:20Z [wasteless1] s16 GCR_huawei2023: start (variant gcr, trace huawei2023)
