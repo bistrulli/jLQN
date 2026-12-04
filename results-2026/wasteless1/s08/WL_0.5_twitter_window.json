@@ -1,0 +1,32 @@
+{
+ "sid": "s08",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn08-16f.lqn",
+ "label": "WL_0.5_twitter",
+ "variant": "w50",
+ "trace": "twitter",
+ "cfg": "WL_0.5",
+ "prefix": "s08w50-",
+ "t0": "2026-12-04T14:41:04Z",
+ "t1": "2026-12-04T14:51:05Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s08w50-entr1",
+  "s08w50-entr2",
+  "s08w50-entr3",
+  "s08w50-entr4",
+  "s08w50-entr5",
+  "s08w50-entr6",
+  "s08w50-entr7",
+  "s08w50-entr8",
+  "s08w50-entr9",
+  "s08w50-entr10",
+  "s08w50-entr11",
+  "s08w50-entr12",
+  "s08w50-entr13",
+  "s08w50-entr14",
+  "s08w50-entr15"
+ ],
+ "load_scale": 1.0
+}
