@@ -1,0 +1,22 @@
+{
+ "sid": "s18az",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn18-6f.lqn",
+ "label": "PRCP_azure2019",
+ "variant": "prcp",
+ "trace": "azure2019",
+ "cfg": "PRCP",
+ "prefix": "s18azprcp-",
+ "t0": "2026-12-04T20:55:15Z",
+ "t1": "2026-12-04T21:05:16Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s18azprcp-entr1",
+  "s18azprcp-entr2",
+  "s18azprcp-entr3",
+  "s18azprcp-entr4",
+  "s18azprcp-entr5"
+ ],
+ "load_scale": 0.7
+}
