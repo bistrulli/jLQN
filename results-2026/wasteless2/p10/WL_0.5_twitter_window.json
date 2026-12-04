@@ -1,0 +1,24 @@
+{
+ "sid": "p10",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn10-8f.lqn",
+ "label": "WL_0.5_twitter",
+ "variant": "w50",
+ "trace": "twitter",
+ "cfg": "WL_0.5",
+ "prefix": "p10w50-",
+ "t0": "2026-12-04T12:45:59Z",
+ "t1": "2026-12-04T12:56:01Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p10w50-entr1",
+  "p10w50-entr2",
+  "p10w50-entr3",
+  "p10w50-entr4",
+  "p10w50-entr5",
+  "p10w50-entr6",
+  "p10w50-entr7"
+ ],
+ "load_scale": 1.0
+}
