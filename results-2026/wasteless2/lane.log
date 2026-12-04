@@ -193,3 +193,4 @@ Creating Revision...........................Terminated
 2026-12-04T00:38:23Z [wasteless2] s01 WL_0.75_twitter: collected; flags none
 2026-12-04T00:39:17Z [wasteless2] s01 PRCP_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T00:39:18Z [wasteless2] s01 WL_0.25_twitter: start (variant w25, trace twitter)
+2026-12-04T00:48:24Z [wasteless2] s01 PRCP_twitter: collected; flags none
