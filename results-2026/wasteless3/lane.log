@@ -1,5 +1,3 @@
-2026-12-04T00:30:11Z [wasteless3] s13 PRCP_huawei2023: done in 601 s, collection at t1 + 540 s
-2026-12-04T00:30:11Z [wasteless3] a01 WL_SEAMS_twitter: start (variant sms, trace twitter)
 2026-12-04T00:39:16Z [wasteless3] s13 PRCP_huawei2023: collected; flags none
 2026-12-04T00:39:47Z [wasteless3] s13: 35 functions deleted
 2026-12-04T00:40:12Z [wasteless3] a01 WL_SEAMS_twitter: done in 601 s, collection at t1 + 540 s
@@ -398,3 +396,5 @@
 2026-12-04T19:35:01Z [wasteless3] x11: 18 functions deleted
 2026-12-04T19:37:42Z [wasteless3] x13 NC_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T19:37:43Z [wasteless3] x13 GCR_twitter: start (variant gcr, trace twitter)
+2026-12-04T19:46:57Z [wasteless3] x13 NC_twitter: collected; flags none
+2026-12-04T19:47:44Z [wasteless3] x13 GCR_twitter: done in 601 s, collection at t1 + 540 s
