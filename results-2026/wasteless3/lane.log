@@ -1,4 +1,3 @@
-2026-12-04T00:50:14Z [wasteless3] a01 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T00:59:20Z [wasteless3] a01 GCR_twitter: collected; flags none
 2026-12-04T01:00:15Z [wasteless3] a01 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T01:00:16Z [wasteless3] a01 NC_twitter: start (variant nc, trace twitter)
@@ -398,3 +397,4 @@
 2026-12-04T19:58:46Z [wasteless3] x14 GCR_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T19:58:46Z [wasteless3] x14 NC_twitter: start (variant nc, trace twitter)
 2026-12-04T20:07:51Z [wasteless3] x14 GCR_twitter: collected; flags none
+2026-12-04T20:08:47Z [wasteless3] x14 NC_twitter: done in 601 s, collection at t1 + 540 s
