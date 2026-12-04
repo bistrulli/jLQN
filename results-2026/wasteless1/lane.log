@@ -191,3 +191,6 @@ Creating Revision.......................Terminated
 2026-12-04T01:11:59Z [wasteless1] s14 WL_0.5_azure2019: collected; flags ['censored']
 2026-12-04T01:12:54Z [wasteless1] s14 NC_azure2019: done in 602 s, collection at t1 + 540 s
 2026-12-04T01:12:54Z [wasteless1] s14 PRCP_azure2019: start (variant prcp, trace azure2019)
+2026-12-04T01:22:02Z [wasteless1] s14 NC_azure2019: collected; flags ['censored']
+2026-12-04T01:22:56Z [wasteless1] s14 PRCP_azure2019: done in 602 s, collection at t1 + 540 s
+2026-12-04T01:22:56Z [wasteless1] s14 GCR_azure2019: start (variant gcr, trace azure2019)
