@@ -1,0 +1,25 @@
+{
+ "sid": "s15az",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn15-9f.lqn",
+ "label": "NC_azure2019",
+ "variant": "nc",
+ "trace": "azure2019",
+ "cfg": "NC",
+ "prefix": "s15aznc-",
+ "t0": "2026-12-04T20:15:06Z",
+ "t1": "2026-12-04T20:25:08Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s15aznc-entr1",
+  "s15aznc-entr2",
+  "s15aznc-entr3",
+  "s15aznc-entr4",
+  "s15aznc-entr5",
+  "s15aznc-entr6",
+  "s15aznc-entr7",
+  "s15aznc-entr8"
+ ],
+ "load_scale": 0.7
+}
