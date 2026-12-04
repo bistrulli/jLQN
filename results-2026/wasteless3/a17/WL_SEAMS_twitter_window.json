@@ -1,0 +1,25 @@
+{
+ "sid": "a17",
+ "cls": "asynch",
+ "model": "campaign/models/20250526_asynch/lqn17-9f.lqn",
+ "label": "WL_SEAMS_twitter",
+ "variant": "sms",
+ "trace": "twitter",
+ "cfg": "WL_SEAMS",
+ "prefix": "a17sms-",
+ "t0": "2026-12-04T11:28:44Z",
+ "t1": "2026-12-04T11:38:45Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "a17sms-entr1",
+  "a17sms-entr2",
+  "a17sms-entr3",
+  "a17sms-entr4",
+  "a17sms-entr5",
+  "a17sms-entr6",
+  "a17sms-entr7",
+  "a17sms-entr8"
+ ],
+ "load_scale": 1.0
+}
