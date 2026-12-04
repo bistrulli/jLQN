@@ -1,4 +1,3 @@
-2026-12-03T19:23:26Z [wasteless2] p01 GCR_azure2019: start (variant gcr, trace azure2019)
 2026-12-03T19:32:30Z [wasteless2] p01 NC_twitter: collected; flags none
 2026-12-03T19:33:28Z [wasteless2] p01 GCR_azure2019: done in 602 s, collection at t1 + 540 s
 2026-12-03T19:33:29Z [wasteless2] p01 WL_0.5_azure2019: start (variant w50, trace azure2019)
@@ -398,3 +397,4 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T12:14:55Z [wasteless2] p09 GCR_twitter: collected; flags none
 2026-12-04T12:15:51Z [wasteless2] p09 WL_SEAMS_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T12:15:52Z [wasteless2] p10 NC_twitter: start (variant nc, trace twitter)
+2026-12-04T12:24:58Z [wasteless2] p09 WL_SEAMS_twitter: collected; flags none
