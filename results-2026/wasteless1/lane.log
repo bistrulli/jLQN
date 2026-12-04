@@ -318,3 +318,5 @@ Creating Revision.......................Terminated
 2026-12-04T07:31:22Z [wasteless1] s18 GCR_twitter: start (variant gcr, trace twitter)
 2026-12-04T07:40:28Z [wasteless1] s16 GCR_huawei2023: collected; flags none
 2026-12-04T07:40:58Z [wasteless1] s16: 36 functions deleted
+2026-12-04T07:41:24Z [wasteless1] s18 GCR_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-04T07:41:24Z [wasteless1] s18 WL_0.5_twitter: start (variant w50, trace twitter)
