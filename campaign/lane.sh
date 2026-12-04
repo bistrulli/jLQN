@@ -17,6 +17,8 @@
 #   bash campaign/lane.sh running   what is still running: lane services and processes on the VM, builds and
 #                                   functions in each project (exit 0 only when nothing runs)
 #   bash campaign/lane.sh vm-stop   stop the VM (only the disk is billed); vm-start to start it again
+#   bash campaign/lane.sh autostop  the VM powers itself off (as vm-stop) once every lane has finished (run it after
+#                                   `start`; campaign/autostop.sh on the VM); autostop-cancel undoes it
 #   bash campaign/lane.sh bootstrap (runs ON the VM, called by `up`)
 #
 # Lanes: campaign/lanes/<project>.env (GCP_PROJECT_ID, GCP_REGION, GCP_ZONE, LANE_CLASS). The VM lives in the first
@@ -353,6 +355,20 @@ cmd_running() {
   if [ "$busy" = 0 ]; then echo; echo "NOTHING RUNNING"; else echo; echo "STILL RUNNING (see above)"; exit 1; fi
 }
 
+cmd_autostop() {  # autostop | autostop-cancel
+  load_lanes; need_tools
+  local remote="sudo systemctl stop wl-autostop 2>/dev/null || true; sudo systemctl reset-failed wl-autostop 2>/dev/null || true"
+  if [ "$1" = autostop ]; then
+    remote="set -e; cd ~/jLQN; git pull -q --ff-only; $remote; sudo systemd-run --unit wl-autostop --description 'power off when every lane has finished' /bin/bash \$HOME/jLQN/campaign/autostop.sh ${LANES[*]}"
+  fi
+  [ "${DRY_RUN:-0}" = 1 ] && { echo "DRY_RUN on $VM_NAME: $remote"; return; }
+  on_vm "$remote"
+  on_vm "systemctl --no-pager --plain status wl-autostop 2>&1 | head -3 || true"
+  [ "$1" = autostop ] && echo "the VM powers itself off once every lane has finished (log: sudo journalctl -u wl-autostop)"
+  [ "$1" = autostop-cancel ] && echo "autostop cancelled"
+  return 0
+}
+
 cmd_vm() {  # vm-start | vm-stop | ssh
   load_lanes; need_tools
   case "$1" in
@@ -366,6 +382,7 @@ case "${1:-}" in
   up) cmd_up ;;
   check) cmd_check ;;
   ssh|vm-stop|vm-start) cmd_vm "$1" ;;
+  autostop|autostop-cancel) cmd_autostop "$1" ;;
   pilot|start|stop) cmd_lanes "$1" "${2:-}" ;;
   status) cmd_status ;;
   logs) cmd_logs "${2:-}" ;;
@@ -373,5 +390,5 @@ case "${1:-}" in
   running) cmd_running ;;
   reset) cmd_reset ;;
   bootstrap) cmd_bootstrap ;;
-  *) sed -n '2,29p' "$0"; exit 2 ;;
+  *) sed -n '2,31p' "$0"; exit 2 ;;
 esac
