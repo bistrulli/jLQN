@@ -1,10 +1,3 @@
-2026-12-03T19:12:37Z [wasteless1] s04 NC_azure2019: done in 602 s, collection at t1 + 540 s
-2026-12-03T19:12:38Z [wasteless1] s04 GCR_azure2019: start (variant gcr, trace azure2019)
-2026-12-03T19:21:43Z [wasteless1] s04 NC_azure2019: collected; flags none
-2026-12-03T19:22:39Z [wasteless1] s04 GCR_azure2019: done in 602 s, collection at t1 + 540 s
-2026-12-03T19:22:40Z [wasteless1] s04 PRCP_azure2019: start (variant prcp, trace azure2019)
-2026-12-03T19:31:45Z [wasteless1] s04 GCR_azure2019: collected; flags none
-2026-12-03T19:32:42Z [wasteless1] s04 PRCP_azure2019: done in 602 s, collection at t1 + 540 s
 2026-12-03T19:32:42Z [wasteless1] s04 NC_huawei2023: start (variant nc, trace huawei2023)
 2026-12-03T19:41:48Z [wasteless1] s04 PRCP_azure2019: collected; flags none
 2026-12-03T19:42:44Z [wasteless1] s04 NC_huawei2023: done in 602 s, collection at t1 + 540 s
@@ -398,3 +391,10 @@
 2026-12-04T16:21:30Z [wasteless1] s11 NC_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T16:21:31Z [wasteless1] s11 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T16:30:47Z [wasteless1] s11 NC_twitter: collected; flags none
+2026-12-04T16:31:33Z [wasteless1] s11 WL_0.5_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-04T16:31:34Z [wasteless1] s12 GCR_twitter: start (variant gcr, trace twitter)
+2026-12-04T16:32:58Z [wasteless1] start: 22 systems, 149 runs (dry=False)
+2026-12-04T16:34:35Z [wasteless1] s11: 54 functions deployed and configured in 97 s
+2026-12-04T16:34:35Z [wasteless1] s11 GCR_twitter: already collected, skipped
+2026-12-04T16:34:35Z [wasteless1] s11 NC_twitter: already collected, skipped
+2026-12-04T16:34:35Z [wasteless1] s11 WL_0.5_twitter: ran at 2026-12-04T16:21:31Z but not collected: collecting it, not running it again
