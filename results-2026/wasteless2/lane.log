@@ -240,3 +240,4 @@ Creating Revision...........................Terminated
 2026-12-04T03:09:51Z [wasteless2] p02 GCR_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T03:09:52Z [wasteless2] p02 NC_twitter: start (variant nc, trace twitter)
 2026-12-04T03:11:05Z [wasteless2] p03: 60 functions deployed and configured in 1279 s
+2026-12-04T03:19:02Z [wasteless2] p02 GCR_twitter: collected; flags ['service_time_off']
