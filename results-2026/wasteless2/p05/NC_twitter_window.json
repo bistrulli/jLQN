@@ -1,0 +1,23 @@
+{
+ "sid": "p05",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn05-7f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "p05nc-",
+ "t0": "2026-12-04T08:40:19Z",
+ "t1": "2026-12-04T08:50:20Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p05nc-entr1",
+  "p05nc-entr2",
+  "p05nc-entr3",
+  "p05nc-entr4",
+  "p05nc-entr5",
+  "p05nc-entr6"
+ ],
+ "load_scale": 1.0
+}
