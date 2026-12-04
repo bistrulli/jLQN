@@ -1,0 +1,25 @@
+{
+ "label": "GCR_azure2019",
+ "duration_s": 602.0,
+ "locust": {
+  "requests": 2012,
+  "failures": 0,
+  "rt_mean_ms": 42848.78915976048,
+  "rt_p95_ms": 170000.0
+ },
+ "billable_s": 33213.664209656185,
+ "cost_usd": 0.8763509633287068,
+ "starts": 159,
+ "instances_max": 67,
+ "delivery_min": 0.8986051502145922,
+ "service_time_max_dev": 0.07926134094358406,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": true,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
