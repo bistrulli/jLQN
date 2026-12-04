@@ -1,0 +1,23 @@
+{
+ "sid": "s01",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn01-8f.lqn",
+ "label": "WL_0.75_twitter",
+ "variant": "w75",
+ "trace": "twitter",
+ "cfg": "WL_0.75",
+ "prefix": "s01w75-",
+ "t0": "2026-12-04T00:19:13Z",
+ "t1": "2026-12-04T00:29:15Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s01w75-entr1",
+  "s01w75-entr2",
+  "s01w75-entr3",
+  "s01w75-entr4",
+  "s01w75-entr5",
+  "s01w75-entr6",
+  "s01w75-entr7"
+ ]
+}
