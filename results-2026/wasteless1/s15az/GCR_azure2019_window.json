@@ -1,0 +1,25 @@
+{
+ "sid": "s15az",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn15-9f.lqn",
+ "label": "GCR_azure2019",
+ "variant": "gcr",
+ "trace": "azure2019",
+ "cfg": "GCR",
+ "prefix": "s15azgcr-",
+ "t0": "2026-12-04T20:35:11Z",
+ "t1": "2026-12-04T20:45:12Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s15azgcr-entr1",
+  "s15azgcr-entr2",
+  "s15azgcr-entr3",
+  "s15azgcr-entr4",
+  "s15azgcr-entr5",
+  "s15azgcr-entr6",
+  "s15azgcr-entr7",
+  "s15azgcr-entr8"
+ ],
+ "load_scale": 0.7
+}
