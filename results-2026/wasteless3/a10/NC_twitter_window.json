@@ -1,0 +1,29 @@
+{
+ "sid": "a10",
+ "cls": "asynch",
+ "model": "campaign/models/20250526_asynch/lqn10-14f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "a10nc-",
+ "t0": "2026-12-04T05:58:07Z",
+ "t1": "2026-12-04T06:08:08Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "a10nc-entr1",
+  "a10nc-entr2",
+  "a10nc-entr3",
+  "a10nc-entr4",
+  "a10nc-entr5",
+  "a10nc-entr6",
+  "a10nc-entr7",
+  "a10nc-entr8",
+  "a10nc-entr9",
+  "a10nc-entr10",
+  "a10nc-entr11",
+  "a10nc-entr12",
+  "a10nc-entr13"
+ ]
+}
