@@ -1,0 +1,22 @@
+{
+ "sid": "a05",
+ "cls": "asynch",
+ "model": "campaign/models/20250526_asynch/lqn05-7f.lqn",
+ "label": "WL_SEAMS_twitter",
+ "variant": "sms",
+ "trace": "twitter",
+ "cfg": "WL_SEAMS",
+ "prefix": "a05sms-",
+ "t0": "2026-12-04T03:20:39Z",
+ "t1": "2026-12-04T03:30:40Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "a05sms-entr1",
+  "a05sms-entr2",
+  "a05sms-entr3",
+  "a05sms-entr4",
+  "a05sms-entr5",
+  "a05sms-entr6"
+ ]
+}
