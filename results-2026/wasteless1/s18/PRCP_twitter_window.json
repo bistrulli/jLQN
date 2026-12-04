@@ -1,0 +1,22 @@
+{
+ "sid": "s18",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn18-6f.lqn",
+ "label": "PRCP_twitter",
+ "variant": "prcp",
+ "trace": "twitter",
+ "cfg": "PRCP",
+ "prefix": "s18prcp-",
+ "t0": "2026-12-04T08:01:28Z",
+ "t1": "2026-12-04T08:11:30Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s18prcp-entr1",
+  "s18prcp-entr2",
+  "s18prcp-entr3",
+  "s18prcp-entr4",
+  "s18prcp-entr5"
+ ],
+ "load_scale": 1.0
+}

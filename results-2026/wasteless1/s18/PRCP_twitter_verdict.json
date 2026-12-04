@@ -1,0 +1,25 @@
+{
+ "label": "PRCP_twitter",
+ "duration_s": 602.0,
+ "locust": {
+  "requests": 11683,
+  "failures": 0,
+  "rt_mean_ms": 6158.180117156852,
+  "rt_p95_ms": 14000.0
+ },
+ "billable_s": 169620.29626892888,
+ "cost_usd": 4.821472593695978,
+ "starts": 767,
+ "instances_max": 322,
+ "delivery_min": 0.9866310160427807,
+ "service_time_max_dev": 0.059437302030929784,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
