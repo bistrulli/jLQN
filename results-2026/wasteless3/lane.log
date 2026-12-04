@@ -1,6 +1,3 @@
-2026-12-04T02:20:27Z [wasteless3] a03 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
-2026-12-04T02:20:28Z [wasteless3] a03 GCR_twitter: start (variant gcr, trace twitter)
-2026-12-04T02:29:33Z [wasteless3] a03 WL_0.5_twitter: collected; flags none
 2026-12-04T02:30:29Z [wasteless3] a03 GCR_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T02:30:30Z [wasteless3] a04 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T02:38:16Z [wasteless3] a05: 18 functions deployed and configured in 467 s
@@ -398,3 +395,6 @@
 2026-12-04T21:27:34Z [wasteless3] x19: 20 functions deleted
 2026-12-04T21:28:04Z [wasteless3] a19r NC_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T21:28:05Z [wasteless3] a19r WL_SEAMS_twitter: start (variant sms, trace twitter)
+2026-12-04T21:37:14Z [wasteless3] a19r NC_twitter: collected; flags none
+2026-12-04T21:38:06Z [wasteless3] a19r WL_SEAMS_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T21:38:07Z [wasteless3] a19r WL_0.5_twitter: start (variant w50, trace twitter)
