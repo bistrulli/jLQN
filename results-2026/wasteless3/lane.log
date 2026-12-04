@@ -251,3 +251,5 @@ Creating Revision.............................Terminated
 2026-12-04T04:15:42Z [wasteless3] a08: 8 functions deployed and configured in 296 s
 2026-12-04T04:19:52Z [wasteless3] a06 NC_twitter: collected; flags none
 2026-12-04T04:20:05Z [wasteless3] a06: 15 functions deleted
+2026-12-04T04:22:51Z [wasteless3] a07 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T04:22:51Z [wasteless3] a07 NC_twitter: start (variant nc, trace twitter)
