@@ -1,0 +1,22 @@
+{
+ "sid": "p13",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn13-6f.lqn",
+ "label": "WL_0.5_twitter",
+ "variant": "w50",
+ "trace": "twitter",
+ "cfg": "WL_0.5",
+ "prefix": "p13w50-",
+ "t0": "2026-12-04T14:46:26Z",
+ "t1": "2026-12-04T14:56:27Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p13w50-entr1",
+  "p13w50-entr2",
+  "p13w50-entr3",
+  "p13w50-entr4",
+  "p13w50-entr5"
+ ],
+ "load_scale": 0.83
+}
