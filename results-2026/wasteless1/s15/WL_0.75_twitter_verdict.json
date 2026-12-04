@@ -1,0 +1,25 @@
+{
+ "label": "WL_0.75_twitter",
+ "duration_s": 602.0,
+ "locust": {
+  "requests": 10252,
+  "failures": 0,
+  "rt_mean_ms": 7245.092073054825,
+  "rt_p95_ms": 15000.0
+ },
+ "billable_s": 135637.53936706576,
+ "cost_usd": 3.57883091541901,
+ "starts": 560,
+ "instances_max": 211,
+ "delivery_min": 0.9796848300740458,
+ "service_time_max_dev": 0.060083003206942154,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
