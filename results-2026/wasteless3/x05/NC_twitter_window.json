@@ -1,0 +1,21 @@
+{
+ "sid": "x05",
+ "cls": "async100",
+ "model": "campaign/models/20261203_async100/lqn05-5f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "x05nc-",
+ "t0": "2026-12-04T18:30:13Z",
+ "t1": "2026-12-04T18:40:14Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "x05nc-entr1",
+  "x05nc-entr2",
+  "x05nc-entr3",
+  "x05nc-entr4"
+ ],
+ "load_scale": 1.0
+}
