@@ -1,0 +1,25 @@
+{
+ "label": "PRCP_azure2019",
+ "duration_s": 601.0,
+ "locust": {
+  "requests": 10674,
+  "failures": 0,
+  "rt_mean_ms": 7820.460906610701,
+  "rt_p95_ms": 17000.0
+ },
+ "billable_s": 193979.72882850704,
+ "cost_usd": 5.513247659456403,
+ "starts": 874,
+ "instances_max": 333,
+ "delivery_min": 0.9735149192444565,
+ "service_time_max_dev": 0.07297972785337414,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
