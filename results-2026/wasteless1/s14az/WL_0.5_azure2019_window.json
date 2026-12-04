@@ -1,0 +1,25 @@
+{
+ "sid": "s14az",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn14-9f.lqn",
+ "label": "WL_0.5_azure2019",
+ "variant": "w50",
+ "trace": "azure2019",
+ "cfg": "WL_0.5",
+ "prefix": "s14azw50-",
+ "t0": "2026-12-04T19:24:55Z",
+ "t1": "2026-12-04T19:34:57Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s14azw50-entr1",
+  "s14azw50-entr2",
+  "s14azw50-entr3",
+  "s14azw50-entr4",
+  "s14azw50-entr5",
+  "s14azw50-entr6",
+  "s14azw50-entr7",
+  "s14azw50-entr8"
+ ],
+ "load_scale": 0.7
+}
