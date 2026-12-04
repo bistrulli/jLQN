@@ -1,0 +1,24 @@
+{
+ "sid": "s15",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn15-9f.lqn",
+ "label": "NC_huawei2023",
+ "variant": "nc",
+ "trace": "huawei2023",
+ "cfg": "NC",
+ "prefix": "s15nc-",
+ "t0": "2026-12-04T04:13:34Z",
+ "t1": "2026-12-04T04:23:35Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s15nc-entr1",
+  "s15nc-entr2",
+  "s15nc-entr3",
+  "s15nc-entr4",
+  "s15nc-entr5",
+  "s15nc-entr6",
+  "s15nc-entr7",
+  "s15nc-entr8"
+ ]
+}
