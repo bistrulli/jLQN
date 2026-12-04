@@ -1,7 +1,7 @@
 {
  "p04nc-entr1": {
   "service": "p04nc-entr1",
-  "revision": "p04nc-entr1-00003-nb8",
+  "revision": "p04nc-entr1-00005-pmh",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -18,7 +18,7 @@
  },
  "p04nc-entr2": {
   "service": "p04nc-entr2",
-  "revision": "p04nc-entr2-00003-tvw",
+  "revision": "p04nc-entr2-00005-zbb",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -35,7 +35,7 @@
  },
  "p04nc-entr3": {
   "service": "p04nc-entr3",
-  "revision": "p04nc-entr3-00006-b9m",
+  "revision": "p04nc-entr3-00008-crs",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -52,7 +52,7 @@
  },
  "p04nc-entr4": {
   "service": "p04nc-entr4",
-  "revision": "p04nc-entr4-00004-q46",
+  "revision": "p04nc-entr4-00006-9c6",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -69,7 +69,7 @@
  },
  "p04nc-entr5": {
   "service": "p04nc-entr5",
-  "revision": "p04nc-entr5-00003-xzx",
+  "revision": "p04nc-entr5-00005-4qt",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -86,7 +86,7 @@
  },
  "p04gcr-entr1": {
   "service": "p04gcr-entr1",
-  "revision": "p04gcr-entr1-00003-h95",
+  "revision": "p04gcr-entr1-00005-glx",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -103,7 +103,7 @@
  },
  "p04gcr-entr2": {
   "service": "p04gcr-entr2",
-  "revision": "p04gcr-entr2-00005-xwc",
+  "revision": "p04gcr-entr2-00007-kks",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -120,7 +120,7 @@
  },
  "p04gcr-entr3": {
   "service": "p04gcr-entr3",
-  "revision": "p04gcr-entr3-00003-m5d",
+  "revision": "p04gcr-entr3-00005-6p7",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -137,7 +137,7 @@
  },
  "p04gcr-entr4": {
   "service": "p04gcr-entr4",
-  "revision": "p04gcr-entr4-00004-g58",
+  "revision": "p04gcr-entr4-00006-zgd",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -154,7 +154,7 @@
  },
  "p04gcr-entr5": {
   "service": "p04gcr-entr5",
-  "revision": "p04gcr-entr5-00003-wx6",
+  "revision": "p04gcr-entr5-00005-cf8",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -171,7 +171,7 @@
  },
  "p04w50-entr1": {
   "service": "p04w50-entr1",
-  "revision": "p04w50-entr1-00003-fwp",
+  "revision": "p04w50-entr1-00005-c7h",
   "concurrency": 3,
   "cpu": "1",
   "memory": "1024M",
@@ -188,7 +188,7 @@
  },
  "p04w50-entr2": {
   "service": "p04w50-entr2",
-  "revision": "p04w50-entr2-00003-t57",
+  "revision": "p04w50-entr2-00005-mn6",
   "concurrency": 4,
   "cpu": "1",
   "memory": "1024M",
@@ -205,7 +205,7 @@
  },
  "p04w50-entr3": {
   "service": "p04w50-entr3",
-  "revision": "p04w50-entr3-00002-jcz",
+  "revision": "p04w50-entr3-00004-9v2",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -222,7 +222,7 @@
  },
  "p04w50-entr4": {
   "service": "p04w50-entr4",
-  "revision": "p04w50-entr4-00002-bnt",
+  "revision": "p04w50-entr4-00004-nhb",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -239,7 +239,7 @@
  },
  "p04w50-entr5": {
   "service": "p04w50-entr5",
-  "revision": "p04w50-entr5-00002-7j4",
+  "revision": "p04w50-entr5-00004-4wp",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
