@@ -1,6 +1,3 @@
-2026-12-04T02:13:07Z [wasteless1] s14 NC_huawei2023: done in 602 s, collection at t1 + 540 s
-2026-12-04T02:13:07Z [wasteless1] s15 WL_0.75_twitter: start (variant w75, trace twitter)
-2026-12-04T02:22:15Z [wasteless1] s14 NC_huawei2023: collected; flags none
 2026-12-04T02:23:00Z [wasteless1] s14: 56 functions deleted
 2026-12-04T02:23:09Z [wasteless1] s15 WL_0.75_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T02:23:10Z [wasteless1] s15 NC_twitter: start (variant nc, trace twitter)
@@ -398,3 +395,6 @@
 2026-12-04T21:34:46Z [wasteless1] s18az: 20 functions deleted
 2026-12-04T21:35:23Z [wasteless1] s19az PRCP_azure2019: done in 602 s, collection at t1 + 540 s
 2026-12-04T21:35:23Z [wasteless1] s19az NC_azure2019: start (variant nc, trace azure2019, users x0.7)
+2026-12-04T21:44:29Z [wasteless1] s19az PRCP_azure2019: collected; flags none
+2026-12-04T21:45:25Z [wasteless1] s19az NC_azure2019: done in 602 s, collection at t1 + 540 s
+2026-12-04T21:45:26Z [wasteless1] s19az GCR_azure2019: start (variant gcr, trace azure2019, users x0.7)
