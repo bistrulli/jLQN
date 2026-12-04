@@ -1,0 +1,25 @@
+{
+ "sid": "s15az",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn15-9f.lqn",
+ "label": "PRCP_azure2019",
+ "variant": "prcp",
+ "trace": "azure2019",
+ "cfg": "PRCP",
+ "prefix": "s15azprcp-",
+ "t0": "2026-12-04T20:05:04Z",
+ "t1": "2026-12-04T20:15:06Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s15azprcp-entr1",
+  "s15azprcp-entr2",
+  "s15azprcp-entr3",
+  "s15azprcp-entr4",
+  "s15azprcp-entr5",
+  "s15azprcp-entr6",
+  "s15azprcp-entr7",
+  "s15azprcp-entr8"
+ ],
+ "load_scale": 0.7
+}
