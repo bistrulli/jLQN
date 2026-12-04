@@ -223,3 +223,4 @@ Creating Revision...........................Terminated
 2026-12-04T02:18:45Z [wasteless2] s01 NC_azure2019: collected; flags ['censored']
 2026-12-04T02:19:39Z [wasteless2] s01 WL_0.5_huawei2023: done in 602 s, collection at t1 + 540 s
 2026-12-04T02:19:40Z [wasteless2] s01 PRCP_huawei2023: start (variant prcp, trace huawei2023)
+2026-12-04T02:28:46Z [wasteless2] s01 WL_0.5_huawei2023: collected; flags none
