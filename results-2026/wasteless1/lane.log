@@ -182,3 +182,6 @@ Creating Revision.......................Terminated
 2026-12-04T00:41:52Z [wasteless1] s14 WL_0.25_twitter: collected; flags none
 2026-12-04T00:42:47Z [wasteless1] s14 WL_1.0_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T00:42:48Z [wasteless1] s14 PRCP_twitter: start (variant prcp, trace twitter)
+2026-12-04T00:51:55Z [wasteless1] s14 WL_1.0_twitter: collected; flags none
+2026-12-04T00:52:49Z [wasteless1] s14 PRCP_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-04T00:52:50Z [wasteless1] s14 WL_0.5_azure2019: start (variant w50, trace azure2019)
