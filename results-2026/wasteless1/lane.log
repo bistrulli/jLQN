@@ -1,5 +1,3 @@
-2026-12-03T15:51:48Z [wasteless1] FAILED s04: deploy s04nc-entr1 failed 3 times, see /home/emilio-imt/lanes/wasteless1/work/s04/nc/lqn04-7f.lqn/Entr1/deploy.log; next system
-2026-12-03T15:51:48Z [wasteless1] lane finished
 2026-12-03T16:04:25Z [wasteless1] start: 1 systems, 11 runs (dry=False)
 2026-12-03T16:04:29Z [wasteless1] deploy s04nc-entr6 failed (attempt 1/3): ERROR: (gcloud.beta.functions.deploy) ResponseError: status=[409], code=[], message=[Could not create bucket gcf-v2-sources-177846129250-us-central1. ]
 2026-12-03T16:04:29Z [wasteless1] deploy s04nc-entr5 failed (attempt 1/3): ERROR: (gcloud.beta.functions.deploy) ResponseError: status=[409], code=[], message=[Could not create bucket gcf-v2-sources-177846129250-us-central1. ]
@@ -398,3 +396,5 @@ Creating Revision.......................Terminated
 2026-12-04T13:54:55Z [wasteless1] s06 WL_0.5_twitter: collected; flags none
 2026-12-04T13:55:47Z [wasteless1] s06 GCR_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T13:55:48Z [wasteless1] s06 NC_twitter: start (variant nc, trace twitter)
+2026-12-04T14:04:58Z [wasteless1] s06 GCR_twitter: collected; flags none
+2026-12-04T14:05:50Z [wasteless1] s06 NC_twitter: done in 602 s, collection at t1 + 540 s
