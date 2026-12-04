@@ -1,0 +1,22 @@
+{
+ "sid": "p13",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn13-6f.lqn",
+ "label": "WL_SEAMS_twitter",
+ "variant": "sms",
+ "trace": "twitter",
+ "cfg": "WL_SEAMS",
+ "prefix": "p13sms-",
+ "t0": "2026-12-04T14:16:20Z",
+ "t1": "2026-12-04T14:26:21Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p13sms-entr1",
+  "p13sms-entr2",
+  "p13sms-entr3",
+  "p13sms-entr4",
+  "p13sms-entr5"
+ ],
+ "load_scale": 0.83
+}
