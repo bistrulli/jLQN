@@ -1,4 +1,3 @@
-2026-12-03T19:03:22Z [wasteless2] p01 PRCP_twitter: start (variant prcp, trace twitter)
 2026-12-03T19:12:27Z [wasteless2] p01 WL_0.25_twitter: collected; flags none
 2026-12-03T19:13:24Z [wasteless2] p01 PRCP_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-03T19:13:24Z [wasteless2] p01 NC_twitter: start (variant nc, trace twitter)
@@ -398,3 +397,4 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T11:54:53Z [wasteless2] p09 WL_0.5_twitter: collected; flags none
 2026-12-04T11:55:47Z [wasteless2] p09 NC_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T11:55:48Z [wasteless2] p09 GCR_twitter: start (variant gcr, trace twitter, users x0.54)
+2026-12-04T12:04:54Z [wasteless2] p09 NC_twitter: collected; flags none
