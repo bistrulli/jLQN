@@ -1,0 +1,25 @@
+{
+ "label": "GCR_twitter",
+ "duration_s": 601.0,
+ "locust": {
+  "requests": 3324,
+  "failures": 0,
+  "rt_mean_ms": 23231.92748511832,
+  "rt_p95_ms": 101000.0
+ },
+ "billable_s": 41362.85907358404,
+ "cost_usd": 1.0913695389449514,
+ "starts": 158,
+ "instances_max": 70,
+ "delivery_min": 0.9554523093741457,
+ "service_time_max_dev": 0.06414665958166266,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
