@@ -1,6 +1,3 @@
-2026-12-03T15:42:20Z [wasteless3] deploy s07nc-entr7 failed (attempt 1/3)
-2026-12-03T15:43:22Z [wasteless3] deploy s07nc-entr7 failed (attempt 2/3)
-2026-12-03T15:44:24Z [wasteless3] deploy s07nc-entr7 failed (attempt 3/3)
 2026-12-03T15:45:24Z [wasteless3] ERROR deploy s07: deploy s07nc-entr1 failed 3 times, see /home/emilio-imt/lanes/wasteless3/work/s07/nc/lqn07-8f.lqn/Entr1/deploy.log; retrying once in the foreground
 2026-12-03T15:45:30Z [wasteless3] deploy s07nc-entr1 failed (attempt 1/3)
 2026-12-03T15:45:30Z [wasteless3] deploy s07nc-entr2 failed (attempt 1/3)
@@ -398,3 +395,6 @@ Creating Revision.............................Terminated
 2026-12-04T12:29:02Z [wasteless3] a19 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T12:29:10Z [wasteless3] a18: 72 functions deleted
 2026-12-04T12:37:38Z [wasteless3] a20: 52 functions deployed and configured in 1123 s
+2026-12-04T12:38:10Z [wasteless3] a19 WL_SEAMS_twitter: collected; flags none
+2026-12-04T12:39:03Z [wasteless3] a19 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T12:39:04Z [wasteless3] a19 GCR_twitter: start (variant gcr, trace twitter)
