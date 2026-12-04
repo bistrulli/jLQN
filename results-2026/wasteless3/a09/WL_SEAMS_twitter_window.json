@@ -1,0 +1,20 @@
+{
+ "sid": "a09",
+ "cls": "asynch",
+ "model": "campaign/models/20250526_asynch/lqn09-5f.lqn",
+ "label": "WL_SEAMS_twitter",
+ "variant": "sms",
+ "trace": "twitter",
+ "cfg": "WL_SEAMS",
+ "prefix": "a09sms-",
+ "t0": "2026-12-04T05:18:01Z",
+ "t1": "2026-12-04T05:28:02Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "a09sms-entr1",
+  "a09sms-entr2",
+  "a09sms-entr3",
+  "a09sms-entr4"
+ ]
+}
