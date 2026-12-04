@@ -288,3 +288,5 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T04:00:04Z [wasteless2] p03 WL_0.5_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T04:00:05Z [wasteless2] p03 GCR_twitter: start (variant gcr, trace twitter)
 2026-12-04T04:09:18Z [wasteless2] p03 WL_0.5_twitter: collected; flags ['delivery_low', 'throttled']
+2026-12-04T04:10:07Z [wasteless2] p03 GCR_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-04T04:10:07Z [wasteless2] ERROR deploy p04: deploy p04nc-entr5 failed 3 times, see /home/emilio-imt/lanes/wasteless2/work/p04/nc/lqn04-6f.lqn/Entr5/deploy.log; retrying once in the foreground
