@@ -1,0 +1,21 @@
+{
+ "sid": "p04",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn04-6f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "p04nc-",
+ "t0": "2026-12-04T04:28:34Z",
+ "t1": "2026-12-04T04:38:36Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p04nc-entr1",
+  "p04nc-entr2",
+  "p04nc-entr3",
+  "p04nc-entr4",
+  "p04nc-entr5"
+ ]
+}
