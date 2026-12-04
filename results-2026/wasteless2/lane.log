@@ -307,3 +307,5 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T05:35:19Z [wasteless2] p02r: 52 functions deployed and configured in 1090 s
 2026-12-04T05:53:32Z [wasteless2] p02r WL_SEAMS_twitter: start (variant sms, trace twitter, users x0.2)
 2026-12-04T05:55:54Z [wasteless2] p03r: 60 functions deployed and configured in 1235 s
+2026-12-04T06:03:34Z [wasteless2] p02r WL_SEAMS_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T06:03:35Z [wasteless2] p02r GCR_twitter: start (variant gcr, trace twitter, users x0.2)
