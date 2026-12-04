@@ -1,5 +1,3 @@
-For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
-
 2026-12-04T03:36:55Z [wasteless2] deploy p04gcr-entr1 failed (attempt 2/3): eate or update Cloud Run service p04gcr-entr1, Container Healthcheck failed. Quota exceeded for total allowable CPU per project per region. | Logs URL: https://console.cloud.google.com/logs/viewer?project=wasteless2&resource=cloud_run_revision/service_name/p04gcr-entr1/revision_name/p04gcr-entr1-00001-dar&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p04gcr-entr1%22%0Aresource.labels.revision_name%3D%22p04gcr-entr1-00001-dar%22  | For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
 2026-12-04T03:37:23Z [wasteless2] update p04gcr-entr2 failed (attempt 2/3): 003-f7z&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p04gcr-entr2%22%0Aresource.labels.revision_name%3D%22p04gcr-entr2-00003-f7z%22 
 For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
@@ -398,3 +396,5 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T19:34:19Z [wasteless2] p20: 56 functions deleted
 2026-12-04T19:34:21Z [wasteless2] p03r2 NC_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T19:34:23Z [wasteless2] p03r2 WL_0.5_twitter: start (variant w50, trace twitter, users x0.18)
+2026-12-04T19:42:02Z [wasteless2] p06r: 48 functions deployed and configured in 1063 s
+2026-12-04T19:43:35Z [wasteless2] p03r2 NC_twitter: collected; flags none
