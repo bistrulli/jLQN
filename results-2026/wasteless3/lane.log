@@ -330,3 +330,6 @@ Creating Revision.............................Terminated
 2026-12-04T08:21:24Z [wasteless3] a12 NC_twitter: collected; flags none
 2026-12-04T08:22:16Z [wasteless3] a12 GCR_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T08:22:17Z [wasteless3] a12 WL_0.5_twitter: start (variant w50, trace twitter)
+2026-12-04T08:31:25Z [wasteless3] a12 GCR_twitter: collected; flags none
+2026-12-04T08:32:18Z [wasteless3] a12 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T08:32:18Z [wasteless3] a13 GCR_twitter: start (variant gcr, trace twitter)
