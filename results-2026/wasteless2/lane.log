@@ -328,3 +328,5 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T06:54:43Z [wasteless2] p03r: 60 functions deployed and configured in 106 s
 2026-12-04T06:55:19Z [wasteless2] p04: 15 functions deployed and configured in 36 s
 2026-12-04T07:11:57Z [wasteless2] p03r NC_twitter: start (variant nc, trace twitter, users x0.18)
+2026-12-04T07:21:59Z [wasteless2] p03r NC_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T07:22:00Z [wasteless2] p03r WL_SEAMS_twitter: start (variant sms, trace twitter, users x0.18)
