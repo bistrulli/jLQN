@@ -1,0 +1,22 @@
+{
+ "sid": "p13",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn13-6f.lqn",
+ "label": "GCR_twitter",
+ "variant": "gcr",
+ "trace": "twitter",
+ "cfg": "GCR",
+ "prefix": "p13gcr-",
+ "t0": "2026-12-04T14:26:22Z",
+ "t1": "2026-12-04T14:36:23Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p13gcr-entr1",
+  "p13gcr-entr2",
+  "p13gcr-entr3",
+  "p13gcr-entr4",
+  "p13gcr-entr5"
+ ],
+ "load_scale": 0.83
+}
