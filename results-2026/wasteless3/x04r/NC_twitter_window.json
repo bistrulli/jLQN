@@ -1,0 +1,23 @@
+{
+ "sid": "x04r",
+ "cls": "async100",
+ "model": "campaign/models/20261203_async100/lqn04-7f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "x04rnc-",
+ "t0": "2026-12-04T23:18:04Z",
+ "t1": "2026-12-04T23:28:05Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "x04rnc-entr1",
+  "x04rnc-entr2",
+  "x04rnc-entr3",
+  "x04rnc-entr4",
+  "x04rnc-entr5",
+  "x04rnc-entr6"
+ ],
+ "load_scale": 1.0
+}
