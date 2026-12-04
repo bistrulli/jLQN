@@ -1,0 +1,22 @@
+{
+ "sid": "p19",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn19-6f.lqn",
+ "label": "WL_0.5_twitter",
+ "variant": "w50",
+ "trace": "twitter",
+ "cfg": "WL_0.5",
+ "prefix": "p19w50-",
+ "t0": "2026-12-04T18:04:01Z",
+ "t1": "2026-12-04T18:14:02Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p19w50-entr1",
+  "p19w50-entr2",
+  "p19w50-entr3",
+  "p19w50-entr4",
+  "p19w50-entr5"
+ ],
+ "load_scale": 1.0
+}
