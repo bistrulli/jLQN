@@ -1,0 +1,28 @@
+Starting Prometheus data export for a duration of 10 minutes with utilization 0.4...
+Filtering results for entries: Entr1, Entr2, Entr3, Entr4, Entr5
+Executing Query: sum(rate(stackdriver_cloud_run_revision_run_googleapis_com_request_latencies_count{response_code="20... at time 2026-12-04 11:12:06
+  URL: http://localhost:9090/api/v1/query
+  Query successful, 0 results.
+Executing Query: (sum by (service_name,configuration_name,revision_name) ( rate(stackdriver_cloud_run_revision_run_go... at time 2026-12-04 11:12:06
+  URL: http://localhost:9090/api/v1/query
+  Query successful, 0 results.
+Executing Query: sum(rate(stackdriver_cloud_run_revision_run_googleapis_com_container_cpu_usage_sum[10m])) by (servic... at time 2026-12-04 11:12:06
+  URL: http://localhost:9090/api/v1/query
+  Query successful, 0 results.
+Executing Query: avg_over_time(stackdriver_cloud_run_revision_run_googleapis_com_container_billable_instance_time[10m... at time 2026-12-04 11:12:06
+  URL: http://localhost:9090/api/v1/query
+  Query successful, 0 results.
+
+Processing results...
+
+Writing aggregated data to '/home/emilio-imt/lanes/wasteless1/results/results-2026/wasteless1/s19/PRCP_azure2019_metrics.csv'...
+Successfully wrote 0 rows to '/home/emilio-imt/lanes/wasteless1/results/results-2026/wasteless1/s19/PRCP_azure2019_metrics.csv'.
+Script finished.
+
+CSV Content (formatted):
++--------+-------+------+-------+--------+--------+--------------+
+| Func   | RPS   | RT   | CPU   | BILL   | Conc   | ScaledConc   |
++========+=======+======+=======+========+========+==============+
++--------+-------+------+-------+--------+--------+--------------+
+
+--- stderr ---
