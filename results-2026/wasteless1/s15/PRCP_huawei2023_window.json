@@ -1,0 +1,24 @@
+{
+ "sid": "s15",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn15-9f.lqn",
+ "label": "PRCP_huawei2023",
+ "variant": "prcp",
+ "trace": "huawei2023",
+ "cfg": "PRCP",
+ "prefix": "s15prcp-",
+ "t0": "2026-12-04T03:53:30Z",
+ "t1": "2026-12-04T04:03:31Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s15prcp-entr1",
+  "s15prcp-entr2",
+  "s15prcp-entr3",
+  "s15prcp-entr4",
+  "s15prcp-entr5",
+  "s15prcp-entr6",
+  "s15prcp-entr7",
+  "s15prcp-entr8"
+ ]
+}
