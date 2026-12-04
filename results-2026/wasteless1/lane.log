@@ -275,3 +275,4 @@ Creating Revision.......................Terminated
 2026-12-04T05:33:52Z [wasteless1] s16 NC_azure2019: start (variant nc, trace azure2019)
 2026-12-04T05:42:57Z [wasteless1] s16 WL_0.5_twitter: collected; flags none
 2026-12-04T05:43:53Z [wasteless1] s16 NC_azure2019: done in 602 s, collection at t1 + 540 s
+2026-12-04T05:43:54Z [wasteless1] s16 GCR_azure2019: start (variant gcr, trace azure2019)
