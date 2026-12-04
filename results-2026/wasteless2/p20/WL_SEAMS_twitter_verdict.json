@@ -1,0 +1,25 @@
+{
+ "label": "WL_SEAMS_twitter",
+ "duration_s": 601.0,
+ "locust": {
+  "requests": 78,
+  "failures": 0,
+  "rt_mean_ms": 50501.224120282604,
+  "rt_p95_ms": 187000.0
+ },
+ "billable_s": 157379.2572601712,
+ "cost_usd": 4.152491662386655,
+ "starts": 1145,
+ "instances_max": 174,
+ "delivery_min": 0.9736264911999168,
+ "service_time_max_dev": 0.13770980553287582,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
