@@ -1,0 +1,22 @@
+{
+ "sid": "p19",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn19-6f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "p19nc-",
+ "t0": "2026-12-04T18:24:05Z",
+ "t1": "2026-12-04T18:34:07Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p19nc-entr1",
+  "p19nc-entr2",
+  "p19nc-entr3",
+  "p19nc-entr4",
+  "p19nc-entr5"
+ ],
+ "load_scale": 1.0
+}
