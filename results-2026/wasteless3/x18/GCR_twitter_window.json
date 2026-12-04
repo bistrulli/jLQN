@@ -1,0 +1,21 @@
+{
+ "sid": "x18",
+ "cls": "async100",
+ "model": "campaign/models/20261203_async100/lqn18-5f.lqn",
+ "label": "GCR_twitter",
+ "variant": "gcr",
+ "trace": "twitter",
+ "cfg": "GCR",
+ "prefix": "x18gcr-",
+ "t0": "2026-12-04T14:05:22Z",
+ "t1": "2026-12-04T14:15:23Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "x18gcr-entr1",
+  "x18gcr-entr2",
+  "x18gcr-entr3",
+  "x18gcr-entr4"
+ ],
+ "load_scale": 1.0
+}
