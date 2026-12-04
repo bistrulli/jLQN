@@ -6806,6 +6806,448 @@
    "est_min": 43.0,
    "load_scale": 0.06,
    "rerun_of": "p06"
+  },
+  {
+   "sid": "p15r",
+   "cls": "par",
+   "model": "campaign/models/20250528_par/lqn15-18f.lqn",
+   "prcp": false,
+   "demands": {
+    "Entr1": 0.3001,
+    "Entr2": 0.2201,
+    "Entr3": 1.2015,
+    "Entr4": 2.2801,
+    "Entr5": 2.6813000000000002,
+    "Entr6": 0.15119999999999997,
+    "Entr7": 2.3711,
+    "Entr8": 2.6601000000000004,
+    "Entr9": 0.3901,
+    "Entr10": 0.6001,
+    "Entr11": 0.29009999999999997,
+    "Entr12": 0.8601,
+    "Entr13": 0.5101,
+    "Entr14": 2.5104,
+    "Entr15": 0.7101,
+    "Entr16": 1.4201,
+    "Entr17": 2.98
+   },
+   "visits": {
+    "Entr1": 1.0,
+    "Entr2": 0.1,
+    "Entr3": 0.062,
+    "Entr4": 0.129,
+    "Entr5": 0.13416,
+    "Entr6": 0.27347999999999995,
+    "Entr7": 0.5469600000000001,
+    "Entr8": 1.0939200000000018,
+    "Entr9": 1.2251904000000016,
+    "Entr10": 1.4102816640000009,
+    "Entr11": 1.5869191142400039,
+    "Entr12": 1.796751348096006,
+    "Entr13": 2.187839999999998,
+    "Entr14": 2.7348000000000003,
+    "Entr15": 5.469600000000001,
+    "Entr16": 8.204399999999914,
+    "Entr17": 16.408800000000465
+   },
+   "variants": {
+    "nc": {
+     "cfg": "NC",
+     "functions": {
+      "Entr1": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr6": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr7": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr8": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr9": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr10": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr11": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr12": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr13": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr14": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr15": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr16": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr17": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "p15rnc-"
+    },
+    "gcr": {
+     "cfg": "GCR",
+     "functions": {
+      "Entr1": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr6": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr7": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr8": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr9": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr10": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr11": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr12": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr13": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr14": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr15": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr16": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr17": {
+       "concurrency": 80,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "p15rgcr-"
+    },
+    "w50": {
+     "cfg": "WL_0.5",
+     "functions": {
+      "Entr1": {
+       "concurrency": 13,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 16,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 6,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr6": {
+       "concurrency": 34,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr7": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr8": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr9": {
+       "concurrency": 7,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr10": {
+       "concurrency": 5,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr11": {
+       "concurrency": 9,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr12": {
+       "concurrency": 3,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr13": {
+       "concurrency": 5,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr14": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr15": {
+       "concurrency": 3,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr16": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr17": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "p15rw50-"
+    },
+    "sms": {
+     "cfg": "WL_SEAMS",
+     "functions": {
+      "Entr1": {
+       "concurrency": 135,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 128,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 261,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 8,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 55,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr6": {
+       "concurrency": 484,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr7": {
+       "concurrency": 16,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr8": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr9": {
+       "concurrency": 9,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr10": {
+       "concurrency": 6,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr11": {
+       "concurrency": 12,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr12": {
+       "concurrency": 4,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr13": {
+       "concurrency": 7,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr14": {
+       "concurrency": 3,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr15": {
+       "concurrency": 3,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr16": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr17": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "p15rsms-"
+    }
+   },
+   "aliases": {},
+   "results_of": {
+    "NC_twitter": "NC_twitter",
+    "GCR_twitter": "GCR_twitter",
+    "WL_0.5_twitter": "WL_0.5_twitter",
+    "WL_SEAMS_twitter": "WL_SEAMS_twitter"
+   },
+   "runs": [
+    {
+     "variant": "w50",
+     "trace": "twitter",
+     "label": "WL_0.5_twitter"
+    },
+    {
+     "variant": "gcr",
+     "trace": "twitter",
+     "label": "GCR_twitter"
+    },
+    {
+     "variant": "sms",
+     "trace": "twitter",
+     "label": "WL_SEAMS_twitter"
+    },
+    {
+     "variant": "nc",
+     "trace": "twitter",
+     "label": "NC_twitter"
+    }
+   ],
+   "est_min": 43.0,
+   "load_scale": 0.14,
+   "rerun_of": "p15"
   }
  ]
 }
