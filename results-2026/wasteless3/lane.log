@@ -316,3 +316,6 @@ Creating Revision.............................Terminated
 2026-12-04T07:41:17Z [wasteless3] a11 NC_twitter: collected; flags none
 2026-12-04T07:42:09Z [wasteless3] a11 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T07:42:10Z [wasteless3] a11 WL_SEAMS_twitter: start (variant sms, trace twitter)
+2026-12-04T07:51:20Z [wasteless3] a11 WL_0.5_twitter: collected; flags none
+2026-12-04T07:52:11Z [wasteless3] a11 WL_SEAMS_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T07:52:12Z [wasteless3] a12 WL_SEAMS_twitter: start (variant sms, trace twitter)
