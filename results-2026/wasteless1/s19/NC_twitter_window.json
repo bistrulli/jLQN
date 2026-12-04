@@ -1,0 +1,22 @@
+{
+ "sid": "s19",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn19-6f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "s19nc-",
+ "t0": "2026-12-04T10:31:59Z",
+ "t1": "2026-12-04T10:42:00Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s19nc-entr1",
+  "s19nc-entr2",
+  "s19nc-entr3",
+  "s19nc-entr4",
+  "s19nc-entr5"
+ ],
+ "load_scale": 1.0
+}
