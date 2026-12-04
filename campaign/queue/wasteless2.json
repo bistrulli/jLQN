@@ -6250,6 +6250,230 @@
    ],
    "est_min": 43.0,
    "load_scale": 0.24
+  },
+  {
+   "sid": "p03r2",
+   "cls": "par",
+   "model": "campaign/models/20250528_par/lqn03-16f.lqn",
+   "prcp": false,
+   "demands": {
+    "Entr1": 1.8800999999999999,
+    "Entr2": 2.8914000000000004,
+    "Entr3": 2.3013,
+    "Entr4": 0.8812,
+    "Entr5": 1.5411,
+    "Entr6": 1.3701,
+    "Entr7": 0.5901,
+    "Entr8": 2.9501000000000004,
+    "Entr9": 1.1401,
+    "Entr10": 1.0301,
+    "Entr11": 1.7501,
+    "Entr12": 0.21039999999999998,
+    "Entr13": 2.6501,
+    "Entr14": 2.7701000000000002,
+    "Entr15": 0.89
+   },
+   "visits": {
+    "Entr1": 1.0,
+    "Entr2": 0.09,
+    "Entr3": 0.16,
+    "Entr4": 0.32,
+    "Entr5": 0.64,
+    "Entr6": 1.2800000000000002,
+    "Entr7": 1.433599999999999,
+    "Entr8": 1.6501759999999996,
+    "Entr9": 1.8568601599999988,
+    "Entr10": 2.1023856639999985,
+    "Entr11": 2.559999999999999,
+    "Entr12": 3.1999999999999886,
+    "Entr13": 6.399999999999955,
+    "Entr14": 9.599999999999905,
+    "Entr15": 19.200000000000045
+   },
+   "variants": {
+    "nc": {
+     "cfg": "NC",
+     "functions": {
+      "Entr1": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr6": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr7": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr8": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr9": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr10": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr11": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr12": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr13": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr14": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr15": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "p03r2nc-"
+    },
+    "w50": {
+     "cfg": "WL_0.5",
+     "functions": {
+      "Entr1": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr2": {
+       "concurrency": 3,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr3": {
+       "concurrency": 3,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr4": {
+       "concurrency": 6,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr5": {
+       "concurrency": 3,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr6": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr7": {
+       "concurrency": 5,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr8": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr9": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr10": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr11": {
+       "concurrency": 2,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr12": {
+       "concurrency": 12,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr13": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr14": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      },
+      "Entr15": {
+       "concurrency": 1,
+       "cpu": 1.0,
+       "memory_mib": 1024
+      }
+     },
+     "prefix": "p03r2w50-"
+    }
+   },
+   "aliases": {},
+   "results_of": {
+    "NC_twitter": "NC_twitter",
+    "WL_0.5_twitter": "WL_0.5_twitter"
+   },
+   "runs": [
+    {
+     "variant": "nc",
+     "trace": "twitter",
+     "label": "NC_twitter"
+    },
+    {
+     "variant": "w50",
+     "trace": "twitter",
+     "label": "WL_0.5_twitter"
+    }
+   ],
+   "est_min": 23.0,
+   "load_scale": 0.18,
+   "rerun_of": "p03r"
   }
  ]
 }
