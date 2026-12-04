@@ -1,0 +1,478 @@
+{
+ "s01aznc-entr1": {
+  "service": "s01aznc-entr1",
+  "revision": "s01aznc-entr1-00002-558",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01aznc-entr2": {
+  "service": "s01aznc-entr2",
+  "revision": "s01aznc-entr2-00002-89v",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01aznc-entr3": {
+  "service": "s01aznc-entr3",
+  "revision": "s01aznc-entr3-00002-tcv",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01aznc-entr4": {
+  "service": "s01aznc-entr4",
+  "revision": "s01aznc-entr4-00002-45h",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01aznc-entr5": {
+  "service": "s01aznc-entr5",
+  "revision": "s01aznc-entr5-00002-6dk",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01aznc-entr6": {
+  "service": "s01aznc-entr6",
+  "revision": "s01aznc-entr6-00002-vr7",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01aznc-entr7": {
+  "service": "s01aznc-entr7",
+  "revision": "s01aznc-entr7-00002-827",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azgcr-entr1": {
+  "service": "s01azgcr-entr1",
+  "revision": "s01azgcr-entr1-00002-mmz",
+  "concurrency": 80,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azgcr-entr2": {
+  "service": "s01azgcr-entr2",
+  "revision": "s01azgcr-entr2-00002-w77",
+  "concurrency": 80,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azgcr-entr3": {
+  "service": "s01azgcr-entr3",
+  "revision": "s01azgcr-entr3-00002-n48",
+  "concurrency": 80,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azgcr-entr4": {
+  "service": "s01azgcr-entr4",
+  "revision": "s01azgcr-entr4-00002-4bj",
+  "concurrency": 80,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azgcr-entr5": {
+  "service": "s01azgcr-entr5",
+  "revision": "s01azgcr-entr5-00002-m9k",
+  "concurrency": 80,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azgcr-entr6": {
+  "service": "s01azgcr-entr6",
+  "revision": "s01azgcr-entr6-00002-pb4",
+  "concurrency": 80,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azgcr-entr7": {
+  "service": "s01azgcr-entr7",
+  "revision": "s01azgcr-entr7-00002-m6n",
+  "concurrency": 80,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azw50-entr1": {
+  "service": "s01azw50-entr1",
+  "revision": "s01azw50-entr1-00002-skx",
+  "concurrency": 6,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azw50-entr2": {
+  "service": "s01azw50-entr2",
+  "revision": "s01azw50-entr2-00002-875",
+  "concurrency": 25,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azw50-entr3": {
+  "service": "s01azw50-entr3",
+  "revision": "s01azw50-entr3-00002-hts",
+  "concurrency": 2,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azw50-entr4": {
+  "service": "s01azw50-entr4",
+  "revision": "s01azw50-entr4-00002-vr2",
+  "concurrency": 15,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azw50-entr5": {
+  "service": "s01azw50-entr5",
+  "revision": "s01azw50-entr5-00002-m4m",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azw50-entr6": {
+  "service": "s01azw50-entr6",
+  "revision": "s01azw50-entr6-00002-wml",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azw50-entr7": {
+  "service": "s01azw50-entr7",
+  "revision": "s01azw50-entr7-00002-qsf",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1024M",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 977,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azprcp-entr1": {
+  "service": "s01azprcp-entr1",
+  "revision": "s01azprcp-entr1-00002-8mn",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1856Mi",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 1856,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azprcp-entr2": {
+  "service": "s01azprcp-entr2",
+  "revision": "s01azprcp-entr2-00002-j8q",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1664Mi",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 1664,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azprcp-entr3": {
+  "service": "s01azprcp-entr3",
+  "revision": "s01azprcp-entr3-00002-lmg",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1664Mi",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 1664,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azprcp-entr4": {
+  "service": "s01azprcp-entr4",
+  "revision": "s01azprcp-entr4-00002-wwv",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1472Mi",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 1472,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azprcp-entr5": {
+  "service": "s01azprcp-entr5",
+  "revision": "s01azprcp-entr5-00002-jz2",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1856Mi",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 1856,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azprcp-entr6": {
+  "service": "s01azprcp-entr6",
+  "revision": "s01azprcp-entr6-00002-pfl",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1856Mi",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 1856,
+  "cpu_v": 1.0,
+  "ok": true
+ },
+ "s01azprcp-entr7": {
+  "service": "s01azprcp-entr7",
+  "revision": "s01azprcp-entr7-00002-glx",
+  "concurrency": 1,
+  "cpu": "1",
+  "memory": "1856Mi",
+  "max": 400,
+  "min": 0,
+  "max_limits": {
+   "/metadata/annotations/run.googleapis.com/maxScale": 400,
+   "/spec/template/metadata/annotations/autoscaling.knative.dev/maxScale": 400
+  },
+  "max_effective": 400,
+  "memory_mib": 1856,
+  "cpu_v": 1.0,
+  "ok": true
+ }
+}
