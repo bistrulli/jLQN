@@ -1,6 +1,3 @@
-2026-12-04T03:19:53Z [wasteless2] p02 NC_twitter: done in 601 s, collection at t1 + 540 s
-2026-12-04T03:19:54Z [wasteless2] p02 WL_0.5_twitter: start (variant w50, trace twitter)
-2026-12-04T03:29:06Z [wasteless2] p02 NC_twitter: collected; flags ['delivery_low', 'throttled']
 2026-12-04T03:29:56Z [wasteless2] p02 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T03:29:56Z [wasteless2] p03 NC_twitter: start (variant nc, trace twitter)
 2026-12-04T03:33:39Z [wasteless2] deploy p04nc-entr3 failed (attempt 1/3): ot create or update Cloud Run service p04nc-entr3, Container Healthcheck failed. Quota exceeded for total allowable CPU per project per region. | Logs URL: https://console.cloud.google.com/logs/viewer?project=wasteless2&resource=cloud_run_revision/service_name/p04nc-entr3/revision_name/p04nc-entr3-00001-hav&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p04nc-entr3%22%0Aresource.labels.revision_name%3D%22p04nc-entr3-00001-hav%22  | For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
@@ -398,3 +395,6 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T18:44:09Z [wasteless2] p19 GCR_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T18:44:10Z [wasteless2] p20 WL_0.5_twitter: start (variant w50, trace twitter, users x0.05)
 2026-12-04T18:53:15Z [wasteless2] p19 GCR_twitter: collected; flags none
+2026-12-04T18:53:34Z [wasteless2] p19: 20 functions deleted
+2026-12-04T18:54:12Z [wasteless2] p20 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T18:54:12Z [wasteless2] p20 NC_twitter: start (variant nc, trace twitter, users x0.05)
