@@ -209,3 +209,7 @@ Creating Revision.......................Terminated
 2026-12-04T02:12:13Z [wasteless1] s14 GCR_huawei2023: collected; flags ['service_time_off']
 2026-12-04T02:13:07Z [wasteless1] s14 NC_huawei2023: done in 602 s, collection at t1 + 540 s
 2026-12-04T02:13:07Z [wasteless1] s15 WL_0.75_twitter: start (variant w75, trace twitter)
+2026-12-04T02:22:15Z [wasteless1] s14 NC_huawei2023: collected; flags none
+2026-12-04T02:23:00Z [wasteless1] s14: 56 functions deleted
+2026-12-04T02:23:09Z [wasteless1] s15 WL_0.75_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-04T02:23:10Z [wasteless1] s15 NC_twitter: start (variant nc, trace twitter)
