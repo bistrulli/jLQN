@@ -1,0 +1,29 @@
+{
+ "sid": "p02",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn02-14f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "p02nc-",
+ "t0": "2026-12-04T03:09:52Z",
+ "t1": "2026-12-04T03:19:53Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p02nc-entr1",
+  "p02nc-entr2",
+  "p02nc-entr3",
+  "p02nc-entr4",
+  "p02nc-entr5",
+  "p02nc-entr6",
+  "p02nc-entr7",
+  "p02nc-entr8",
+  "p02nc-entr9",
+  "p02nc-entr10",
+  "p02nc-entr11",
+  "p02nc-entr12",
+  "p02nc-entr13"
+ ]
+}
