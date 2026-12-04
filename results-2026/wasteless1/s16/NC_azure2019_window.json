@@ -1,0 +1,22 @@
+{
+ "sid": "s16",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn16-7f.lqn",
+ "label": "NC_azure2019",
+ "variant": "nc",
+ "trace": "azure2019",
+ "cfg": "NC",
+ "prefix": "s16nc-",
+ "t0": "2026-12-04T05:33:52Z",
+ "t1": "2026-12-04T05:43:53Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s16nc-entr1",
+  "s16nc-entr2",
+  "s16nc-entr3",
+  "s16nc-entr4",
+  "s16nc-entr5",
+  "s16nc-entr6"
+ ]
+}
