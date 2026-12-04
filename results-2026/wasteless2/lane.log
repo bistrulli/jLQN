@@ -244,3 +244,5 @@ Creating Revision...........................Terminated
 2026-12-04T03:19:53Z [wasteless2] p02 NC_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T03:19:54Z [wasteless2] p02 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T03:29:06Z [wasteless2] p02 NC_twitter: collected; flags ['delivery_low', 'throttled']
+2026-12-04T03:29:56Z [wasteless2] p02 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T03:29:56Z [wasteless2] p03 NC_twitter: start (variant nc, trace twitter)
