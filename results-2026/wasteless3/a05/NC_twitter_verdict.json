@@ -1,0 +1,25 @@
+{
+ "label": "NC_twitter",
+ "duration_s": 601.0,
+ "locust": {
+  "requests": 17740,
+  "failures": 0,
+  "rt_mean_ms": 3566.093998197678,
+  "rt_p95_ms": 9600.0
+ },
+ "billable_s": 137779.16804470413,
+ "cost_usd": 3.6353383318514045,
+ "starts": 782,
+ "instances_max": 267,
+ "delivery_min": 0.9856975902943957,
+ "service_time_max_dev": 0.08739196746314182,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 0.0,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": false
+}
