@@ -1,0 +1,24 @@
+{
+ "sid": "s14",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn14-9f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "s14nc-",
+ "t0": "2026-12-03T23:42:34Z",
+ "t1": "2026-12-03T23:52:36Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s14nc-entr1",
+  "s14nc-entr2",
+  "s14nc-entr3",
+  "s14nc-entr4",
+  "s14nc-entr5",
+  "s14nc-entr6",
+  "s14nc-entr7",
+  "s14nc-entr8"
+ ]
+}
