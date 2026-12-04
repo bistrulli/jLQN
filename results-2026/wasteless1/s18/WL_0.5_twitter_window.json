@@ -1,0 +1,22 @@
+{
+ "sid": "s18",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn18-6f.lqn",
+ "label": "WL_0.5_twitter",
+ "variant": "w50",
+ "trace": "twitter",
+ "cfg": "WL_0.5",
+ "prefix": "s18w50-",
+ "t0": "2026-12-04T07:41:24Z",
+ "t1": "2026-12-04T07:51:26Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s18w50-entr1",
+  "s18w50-entr2",
+  "s18w50-entr3",
+  "s18w50-entr4",
+  "s18w50-entr5"
+ ],
+ "load_scale": 1.0
+}
