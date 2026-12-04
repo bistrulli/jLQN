@@ -1,11 +1,3 @@
-2026-12-03T16:04:25Z [wasteless2] start: 1 systems, 15 runs (dry=False)
-2026-12-03T16:04:29Z [wasteless2] deploy p01gcr-entr3 failed (attempt 1/3): ERROR: (gcloud.beta.functions.deploy) ResponseError: status=[409], code=[], message=[Could not create bucket gcf-v2-sources-368501180374-us-central1. ]
-2026-12-03T16:04:29Z [wasteless2] deploy p01nc-entr1 failed (attempt 1/3): ERROR: (gcloud.beta.functions.deploy) ResponseError: status=[409], code=[], message=[Could not create bucket gcf-v2-sources-368501180374-us-central1. ]
-2026-12-03T16:04:39Z [wasteless2] deploy p01nc-entr3 failed (attempt 1/3): .........done. | Deploying function... | Terminated
-2026-12-03T16:04:39Z [wasteless2] deploy p01gcr-entr2 failed (attempt 1/3): .......done. | Deploying function... | [Build].......................................................................................Terminated
-2026-12-03T16:04:39Z [wasteless2] deploy p01nc-entr2 failed (attempt 1/3): ......done. | Deploying function... | [Build]...........................................................................................Terminated
-2026-12-03T16:04:39Z [wasteless2] deploy p01gcr-entr1 failed (attempt 1/3): .........done. | Deploying function... | [Build]..................................................................................Terminated
-2026-12-03T16:05:41Z [wasteless2] deploy p01gcr-entr1 failed (attempt 2/3):   gcloud feedback | To check gcloud for common problems, please run the following command: |   gcloud info --run-diagnostics
 2026-12-03T16:05:41Z [wasteless2] deploy p01gcr-entr2 failed (attempt 2/3):   gcloud feedback | To check gcloud for common problems, please run the following command: |   gcloud info --run-diagnostics
 2026-12-03T16:05:41Z [wasteless2] deploy p01nc-entr2 failed (attempt 2/3):   gcloud feedback | To check gcloud for common problems, please run the following command: |   gcloud info --run-diagnostics
 2026-12-03T16:05:41Z [wasteless2] deploy p01nc-entr3 failed (attempt 2/3):   gcloud feedback | To check gcloud for common problems, please run the following command: |   gcloud info --run-diagnostics
@@ -396,5 +388,13 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
 
 2026-12-04T09:33:21Z [wasteless2] update p07nc-entr14 failed (attempt 2/3): 004-fd7&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr14%22%0Aresource.labels.revision_name%3D%22p07nc-entr14-00004-fd7%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:33:56Z [wasteless2] FAILED p07: bash update.sh 1 400... exit 1: Deploying...
+Creating Revision............................................failed
+Deployment failed
+ERROR: (gcloud.run.services.update) Quota exceeded for total allowable CPU per project per region.
+
+Logs URL: https://console.cloud.google.com/logs/viewer?project=wasteless2&resource=cloud_run_revision/service_name/p07nc-entr2/revision_name/p07nc-entr2-00005-dw8&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr2%22%0Aresource.labels.revision_name%3D%22p07nc-entr2-00005-dw8%22 
 For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
 
