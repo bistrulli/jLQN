@@ -286,3 +286,4 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T03:50:02Z [wasteless2] p03 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T03:59:15Z [wasteless2] p03 WL_SEAMS_twitter: collected; flags ['delivery_low', 'throttled']
 2026-12-04T04:00:04Z [wasteless2] p03 WL_0.5_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-04T04:00:05Z [wasteless2] p03 GCR_twitter: start (variant gcr, trace twitter)
