@@ -1,0 +1,21 @@
+{
+ "sid": "a13",
+ "cls": "asynch",
+ "model": "campaign/models/20250526_asynch/lqn13-5f.lqn",
+ "label": "WL_0.5_twitter",
+ "variant": "w50",
+ "trace": "twitter",
+ "cfg": "WL_0.5",
+ "prefix": "a13w50-",
+ "t0": "2026-12-04T08:42:20Z",
+ "t1": "2026-12-04T08:52:21Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "a13w50-entr1",
+  "a13w50-entr2",
+  "a13w50-entr3",
+  "a13w50-entr4"
+ ],
+ "load_scale": 1.0
+}
