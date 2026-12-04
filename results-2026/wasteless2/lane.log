@@ -1,12 +1,3 @@
-2026-12-03T15:39:12Z [wasteless2] deploy p01gcr-entr3 failed (attempt 1/3)
-2026-12-03T15:39:12Z [wasteless2] deploy p01nc-entr1 failed (attempt 1/3)
-2026-12-03T15:39:12Z [wasteless2] deploy p01nc-entr2 failed (attempt 1/3)
-2026-12-03T15:39:12Z [wasteless2] deploy p01gcr-entr2 failed (attempt 1/3)
-2026-12-03T15:39:12Z [wasteless2] deploy p01gcr-entr1 failed (attempt 1/3)
-2026-12-03T15:39:12Z [wasteless2] deploy p01nc-entr3 failed (attempt 1/3)
-2026-12-03T15:40:15Z [wasteless2] deploy p01gcr-entr3 failed (attempt 2/3)
-2026-12-03T15:40:15Z [wasteless2] deploy p01nc-entr2 failed (attempt 2/3)
-2026-12-03T15:40:15Z [wasteless2] deploy p01gcr-entr2 failed (attempt 2/3)
 2026-12-03T15:40:15Z [wasteless2] deploy p01nc-entr1 failed (attempt 2/3)
 2026-12-03T15:40:15Z [wasteless2] deploy p01gcr-entr1 failed (attempt 2/3)
 2026-12-03T15:40:16Z [wasteless2] deploy p01nc-entr3 failed (attempt 2/3)
@@ -398,3 +389,12 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T09:19:38Z [wasteless2] p06 WL_0.5_twitter: collected; flags ['delivery_low', 'censored', 'throttled']
 2026-12-04T09:20:28Z [wasteless2] p06 GCR_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T09:20:28Z [wasteless2] p06 NC_twitter: start (variant nc, trace twitter, users x0.12)
+2026-12-04T09:29:37Z [wasteless2] p06 GCR_twitter: collected; flags ['service_time_off']
+2026-12-04T09:30:30Z [wasteless2] p06 NC_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T09:30:30Z [wasteless2] ERROR deploy p07: deploy p07w50-entr7 failed 3 times, see /home/emilio-imt/lanes/wasteless2/work/p07/w50/lqn07-15f.lqn/Entr7/deploy.log; retrying once in the foreground
+2026-12-04T09:30:35Z [wasteless2] update p07nc-entr1 failed (attempt 1/3): 00003-mmf&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr1%22%0Aresource.labels.revision_name%3D%22p07nc-entr1-00003-mmf%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+2026-12-04T09:31:09Z [wasteless2] update p07nc-entr1 failed (attempt 2/3): 00004-6xs&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22p07nc-entr1%22%0Aresource.labels.revision_name%3D%22p07nc-entr1-00004-6xs%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
