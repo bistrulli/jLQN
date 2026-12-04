@@ -1,0 +1,22 @@
+{
+ "sid": "a14",
+ "cls": "asynch",
+ "model": "campaign/models/20250526_asynch/lqn14-6f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "a14nc-",
+ "t0": "2026-12-04T09:42:28Z",
+ "t1": "2026-12-04T09:52:29Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "a14nc-entr1",
+  "a14nc-entr2",
+  "a14nc-entr3",
+  "a14nc-entr4",
+  "a14nc-entr5"
+ ],
+ "load_scale": 1.0
+}
