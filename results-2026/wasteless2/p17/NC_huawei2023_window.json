@@ -1,0 +1,20 @@
+{
+ "sid": "p17",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn17-5f.lqn",
+ "label": "NC_huawei2023",
+ "variant": "nc",
+ "trace": "huawei2023",
+ "cfg": "NC",
+ "prefix": "p17nc-",
+ "t0": "2026-12-03T23:59:09Z",
+ "t1": "2026-12-04T00:09:11Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p17nc-entr1",
+  "p17nc-entr2",
+  "p17nc-entr3",
+  "p17nc-entr4"
+ ]
+}
