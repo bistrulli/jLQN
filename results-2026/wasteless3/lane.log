@@ -213,3 +213,7 @@ Creating Revision.............................Terminated
 2026-12-04T02:30:29Z [wasteless3] a03 GCR_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T02:30:30Z [wasteless3] a04 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T02:38:16Z [wasteless3] a05: 18 functions deployed and configured in 467 s
+2026-12-04T02:39:34Z [wasteless3] a03 GCR_twitter: collected; flags none
+2026-12-04T02:39:52Z [wasteless3] a03: 20 functions deleted
+2026-12-04T02:40:31Z [wasteless3] a04 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T02:40:32Z [wasteless3] a04 NC_twitter: start (variant nc, trace twitter)
