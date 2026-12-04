@@ -1,5 +1,3 @@
-2026-12-03T20:23:41Z [wasteless3] s07 WL_0.5_huawei2023: done in 601 s, collection at t1 + 540 s
-2026-12-03T20:23:41Z [wasteless3] s07 NC_huawei2023: start (variant nc, trace huawei2023)
 2026-12-03T20:32:51Z [wasteless3] s07 WL_0.5_huawei2023: collected; flags none
 2026-12-03T20:33:43Z [wasteless3] s07 NC_huawei2023: done in 601 s, collection at t1 + 540 s
 2026-12-03T20:33:43Z [wasteless3] s07 PRCP_huawei2023: start (variant prcp, trace huawei2023)
@@ -398,3 +396,5 @@
 2026-12-04T16:40:00Z [wasteless3] x02: 26 functions deleted
 2026-12-04T16:46:15Z [wasteless3] x16: 34 functions deployed and configured in 582 s
 2026-12-04T16:53:53Z [wasteless3] x20 NC_twitter: start (variant nc, trace twitter)
+2026-12-04T17:03:54Z [wasteless3] x20 NC_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T17:03:55Z [wasteless3] x20 GCR_twitter: start (variant gcr, trace twitter)
