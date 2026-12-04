@@ -1,0 +1,22 @@
+{
+ "sid": "p13",
+ "cls": "par",
+ "model": "campaign/models/20250528_par/lqn13-6f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "p13nc-",
+ "t0": "2026-12-04T14:36:24Z",
+ "t1": "2026-12-04T14:46:25Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "p13nc-entr1",
+  "p13nc-entr2",
+  "p13nc-entr3",
+  "p13nc-entr4",
+  "p13nc-entr5"
+ ],
+ "load_scale": 0.83
+}
