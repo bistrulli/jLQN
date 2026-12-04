@@ -1,4 +1,3 @@
-2026-12-03T17:33:48Z [wasteless3] deploy s07nc-entr1 failed (attempt 1/3): .........done. | Deploying function... | [Build]..........................................................Terminated
 2026-12-03T17:34:50Z [wasteless3] deploy s07nc-entr1 failed (attempt 2/3):   gcloud feedback | To check gcloud for common problems, please run the following command: |   gcloud info --run-diagnostics
 2026-12-03T17:50:45Z [wasteless3] start: 1 systems, 15 runs (dry=False)
 2026-12-03T17:55:19Z [wasteless3] start: 1 systems, 15 runs (dry=False)
@@ -398,3 +397,4 @@
 2026-12-04T14:48:39Z [wasteless3] x06 GCR_twitter: start (variant gcr, trace twitter)
 2026-12-04T14:57:38Z [wasteless3] x06 NC_twitter: collected; flags none
 2026-12-04T14:58:40Z [wasteless3] x06 GCR_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T15:01:42Z [wasteless3] x09 NC_twitter: start (variant nc, trace twitter)
