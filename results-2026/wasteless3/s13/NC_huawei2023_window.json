@@ -1,0 +1,21 @@
+{
+ "sid": "s13",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn13-6f.lqn",
+ "label": "NC_huawei2023",
+ "variant": "nc",
+ "trace": "huawei2023",
+ "cfg": "NC",
+ "prefix": "s13nc-",
+ "t0": "2026-12-04T00:00:05Z",
+ "t1": "2026-12-04T00:10:06Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s13nc-entr1",
+  "s13nc-entr2",
+  "s13nc-entr3",
+  "s13nc-entr4",
+  "s13nc-entr5"
+ ]
+}
