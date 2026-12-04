@@ -322,3 +322,5 @@ Creating Revision.......................Terminated
 2026-12-04T07:41:24Z [wasteless1] s18 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T07:45:39Z [wasteless1] s19: 35 functions deployed and configured in 857 s
 2026-12-04T07:50:29Z [wasteless1] s18 GCR_twitter: collected; flags none
+2026-12-04T07:51:26Z [wasteless1] s18 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T07:51:26Z [wasteless1] s18 WL_1.0_twitter: start (variant w100, trace twitter)
