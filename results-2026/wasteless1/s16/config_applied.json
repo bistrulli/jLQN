@@ -1,7 +1,7 @@
 {
  "s16nc-entr1": {
   "service": "s16nc-entr1",
-  "revision": "s16nc-entr1-00002-4b7",
+  "revision": "s16nc-entr1-00004-ws5",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -18,7 +18,7 @@
  },
  "s16nc-entr2": {
   "service": "s16nc-entr2",
-  "revision": "s16nc-entr2-00002-qpf",
+  "revision": "s16nc-entr2-00004-xh7",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -35,7 +35,7 @@
  },
  "s16nc-entr3": {
   "service": "s16nc-entr3",
-  "revision": "s16nc-entr3-00002-l4s",
+  "revision": "s16nc-entr3-00004-r6s",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -52,7 +52,7 @@
  },
  "s16nc-entr4": {
   "service": "s16nc-entr4",
-  "revision": "s16nc-entr4-00002-6q2",
+  "revision": "s16nc-entr4-00004-rzq",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -69,7 +69,7 @@
  },
  "s16nc-entr5": {
   "service": "s16nc-entr5",
-  "revision": "s16nc-entr5-00002-2l4",
+  "revision": "s16nc-entr5-00004-zs5",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -86,7 +86,7 @@
  },
  "s16nc-entr6": {
   "service": "s16nc-entr6",
-  "revision": "s16nc-entr6-00002-cxq",
+  "revision": "s16nc-entr6-00004-jgx",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -103,7 +103,7 @@
  },
  "s16gcr-entr1": {
   "service": "s16gcr-entr1",
-  "revision": "s16gcr-entr1-00002-97v",
+  "revision": "s16gcr-entr1-00004-vzt",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -120,7 +120,7 @@
  },
  "s16gcr-entr2": {
   "service": "s16gcr-entr2",
-  "revision": "s16gcr-entr2-00002-frp",
+  "revision": "s16gcr-entr2-00004-lml",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -137,7 +137,7 @@
  },
  "s16gcr-entr3": {
   "service": "s16gcr-entr3",
-  "revision": "s16gcr-entr3-00002-xbg",
+  "revision": "s16gcr-entr3-00004-hmr",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -154,7 +154,7 @@
  },
  "s16gcr-entr4": {
   "service": "s16gcr-entr4",
-  "revision": "s16gcr-entr4-00002-gs9",
+  "revision": "s16gcr-entr4-00004-z6f",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -171,7 +171,7 @@
  },
  "s16gcr-entr5": {
   "service": "s16gcr-entr5",
-  "revision": "s16gcr-entr5-00002-jn8",
+  "revision": "s16gcr-entr5-00004-ttr",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -188,7 +188,7 @@
  },
  "s16gcr-entr6": {
   "service": "s16gcr-entr6",
-  "revision": "s16gcr-entr6-00002-ml2",
+  "revision": "s16gcr-entr6-00004-hww",
   "concurrency": 80,
   "cpu": "1",
   "memory": "1024M",
@@ -205,7 +205,7 @@
  },
  "s16w50-entr1": {
   "service": "s16w50-entr1",
-  "revision": "s16w50-entr1-00002-vdz",
+  "revision": "s16w50-entr1-00003-hng",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -222,7 +222,7 @@
  },
  "s16w50-entr2": {
   "service": "s16w50-entr2",
-  "revision": "s16w50-entr2-00002-6fr",
+  "revision": "s16w50-entr2-00003-jzp",
   "concurrency": 2,
   "cpu": "1",
   "memory": "1024M",
@@ -239,7 +239,7 @@
  },
  "s16w50-entr3": {
   "service": "s16w50-entr3",
-  "revision": "s16w50-entr3-00002-4kd",
+  "revision": "s16w50-entr3-00003-pd5",
   "concurrency": 2,
   "cpu": "1",
   "memory": "1024M",
@@ -256,7 +256,7 @@
  },
  "s16w50-entr4": {
   "service": "s16w50-entr4",
-  "revision": "s16w50-entr4-00002-xsm",
+  "revision": "s16w50-entr4-00003-5hc",
   "concurrency": 2,
   "cpu": "1",
   "memory": "1024M",
@@ -273,7 +273,7 @@
  },
  "s16w50-entr5": {
   "service": "s16w50-entr5",
-  "revision": "s16w50-entr5-00002-wl5",
+  "revision": "s16w50-entr5-00003-v4n",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -290,7 +290,7 @@
  },
  "s16w50-entr6": {
   "service": "s16w50-entr6",
-  "revision": "s16w50-entr6-00002-x27",
+  "revision": "s16w50-entr6-00003-2vq",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -307,7 +307,7 @@
  },
  "s16prcp-entr1": {
   "service": "s16prcp-entr1",
-  "revision": "s16prcp-entr1-00002-r24",
+  "revision": "s16prcp-entr1-00003-t7x",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1856Mi",
@@ -324,7 +324,7 @@
  },
  "s16prcp-entr2": {
   "service": "s16prcp-entr2",
-  "revision": "s16prcp-entr2-00002-ht4",
+  "revision": "s16prcp-entr2-00003-nd4",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1856Mi",
@@ -341,7 +341,7 @@
  },
  "s16prcp-entr3": {
   "service": "s16prcp-entr3",
-  "revision": "s16prcp-entr3-00002-tjv",
+  "revision": "s16prcp-entr3-00003-2dk",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1664Mi",
@@ -358,7 +358,7 @@
  },
  "s16prcp-entr4": {
   "service": "s16prcp-entr4",
-  "revision": "s16prcp-entr4-00002-hqj",
+  "revision": "s16prcp-entr4-00003-tfn",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1856Mi",
@@ -375,7 +375,7 @@
  },
  "s16prcp-entr5": {
   "service": "s16prcp-entr5",
-  "revision": "s16prcp-entr5-00002-29s",
+  "revision": "s16prcp-entr5-00003-684",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1856Mi",
@@ -392,7 +392,7 @@
  },
  "s16prcp-entr6": {
   "service": "s16prcp-entr6",
-  "revision": "s16prcp-entr6-00002-pf9",
+  "revision": "s16prcp-entr6-00003-2cp",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1856Mi",
@@ -409,7 +409,7 @@
  },
  "s16w75-entr1": {
   "service": "s16w75-entr1",
-  "revision": "s16w75-entr1-00002-t8r",
+  "revision": "s16w75-entr1-00003-fwk",
   "concurrency": 2,
   "cpu": "1",
   "memory": "1024M",
@@ -426,7 +426,7 @@
  },
  "s16w75-entr2": {
   "service": "s16w75-entr2",
-  "revision": "s16w75-entr2-00002-vnl",
+  "revision": "s16w75-entr2-00003-hw6",
   "concurrency": 4,
   "cpu": "1",
   "memory": "1024M",
@@ -443,7 +443,7 @@
  },
  "s16w75-entr3": {
   "service": "s16w75-entr3",
-  "revision": "s16w75-entr3-00002-xcr",
+  "revision": "s16w75-entr3-00003-x72",
   "concurrency": 3,
   "cpu": "1",
   "memory": "1024M",
@@ -460,7 +460,7 @@
  },
  "s16w75-entr4": {
   "service": "s16w75-entr4",
-  "revision": "s16w75-entr4-00002-g4t",
+  "revision": "s16w75-entr4-00003-jqz",
   "concurrency": 3,
   "cpu": "1",
   "memory": "1024M",
@@ -477,7 +477,7 @@
  },
  "s16w75-entr5": {
   "service": "s16w75-entr5",
-  "revision": "s16w75-entr5-00002-z6w",
+  "revision": "s16w75-entr5-00003-ns5",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -494,7 +494,7 @@
  },
  "s16w75-entr6": {
   "service": "s16w75-entr6",
-  "revision": "s16w75-entr6-00002-46m",
+  "revision": "s16w75-entr6-00003-fn4",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -511,7 +511,7 @@
  },
  "s16w100-entr1": {
   "service": "s16w100-entr1",
-  "revision": "s16w100-entr1-00002-whc",
+  "revision": "s16w100-entr1-00003-vxg",
   "concurrency": 3,
   "cpu": "1",
   "memory": "1024M",
@@ -528,7 +528,7 @@
  },
  "s16w100-entr2": {
   "service": "s16w100-entr2",
-  "revision": "s16w100-entr2-00002-785",
+  "revision": "s16w100-entr2-00003-vg4",
   "concurrency": 5,
   "cpu": "1",
   "memory": "1024M",
@@ -545,7 +545,7 @@
  },
  "s16w100-entr3": {
   "service": "s16w100-entr3",
-  "revision": "s16w100-entr3-00002-r5j",
+  "revision": "s16w100-entr3-00003-h6f",
   "concurrency": 4,
   "cpu": "1",
   "memory": "1024M",
@@ -562,7 +562,7 @@
  },
  "s16w100-entr4": {
   "service": "s16w100-entr4",
-  "revision": "s16w100-entr4-00002-rgp",
+  "revision": "s16w100-entr4-00003-snz",
   "concurrency": 4,
   "cpu": "1",
   "memory": "1024M",
@@ -579,7 +579,7 @@
  },
  "s16w100-entr5": {
   "service": "s16w100-entr5",
-  "revision": "s16w100-entr5-00002-cvs",
+  "revision": "s16w100-entr5-00003-thj",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
@@ -596,7 +596,7 @@
  },
  "s16w100-entr6": {
   "service": "s16w100-entr6",
-  "revision": "s16w100-entr6-00002-xx2",
+  "revision": "s16w100-entr6-00003-c7f",
   "concurrency": 1,
   "cpu": "1",
   "memory": "1024M",
