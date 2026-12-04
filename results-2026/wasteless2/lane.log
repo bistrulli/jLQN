@@ -298,3 +298,5 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T04:38:36Z [wasteless2] p04 NC_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T04:38:36Z [wasteless2] p04 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T04:47:41Z [wasteless2] p04 NC_twitter: collected; flags none
+2026-12-04T04:48:38Z [wasteless2] p04 WL_0.5_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-04T04:48:38Z [wasteless2] p04 GCR_twitter: start (variant gcr, trace twitter)
