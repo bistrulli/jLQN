@@ -342,3 +342,6 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T07:52:07Z [wasteless2] p04 WL_0.5_twitter: already collected, skipped
 2026-12-04T07:52:07Z [wasteless2] p04 GCR_twitter: start (variant gcr, trace twitter)
 2026-12-04T07:52:54Z [wasteless2] p05: 24 functions deployed and configured in 48 s
+2026-12-04T08:01:19Z [wasteless2] p03r GCR_twitter: collected; flags ['service_time_off']
+2026-12-04T08:02:09Z [wasteless2] p03r: 60 functions deleted
+2026-12-04T08:02:09Z [wasteless2] p04 GCR_twitter: done in 602 s, collection at t1 + 540 s
