@@ -1,0 +1,22 @@
+{
+ "sid": "s19",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn19-6f.lqn",
+ "label": "PRCP_huawei2023",
+ "variant": "prcp",
+ "trace": "huawei2023",
+ "cfg": "PRCP",
+ "prefix": "s19prcp-",
+ "t0": "2026-12-04T11:42:13Z",
+ "t1": "2026-12-04T11:52:15Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s19prcp-entr1",
+  "s19prcp-entr2",
+  "s19prcp-entr3",
+  "s19prcp-entr4",
+  "s19prcp-entr5"
+ ],
+ "load_scale": 1.0
+}
