@@ -1,0 +1,22 @@
+{
+ "sid": "s18",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn18-6f.lqn",
+ "label": "NC_twitter",
+ "variant": "nc",
+ "trace": "twitter",
+ "cfg": "NC",
+ "prefix": "s18nc-",
+ "t0": "2026-12-04T08:21:32Z",
+ "t1": "2026-12-04T08:31:34Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s18nc-entr1",
+  "s18nc-entr2",
+  "s18nc-entr3",
+  "s18nc-entr4",
+  "s18nc-entr5"
+ ],
+ "load_scale": 1.0
+}
