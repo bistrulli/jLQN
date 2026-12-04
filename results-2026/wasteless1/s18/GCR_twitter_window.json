@@ -1,0 +1,22 @@
+{
+ "sid": "s18",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn18-6f.lqn",
+ "label": "GCR_twitter",
+ "variant": "gcr",
+ "trace": "twitter",
+ "cfg": "GCR",
+ "prefix": "s18gcr-",
+ "t0": "2026-12-04T07:31:22Z",
+ "t1": "2026-12-04T07:41:24Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s18gcr-entr1",
+  "s18gcr-entr2",
+  "s18gcr-entr3",
+  "s18gcr-entr4",
+  "s18gcr-entr5"
+ ],
+ "load_scale": 1.0
+}
