@@ -296,3 +296,17 @@ Creating Revision.......................Terminated
 2026-12-04T06:44:07Z [wasteless1] s16 GCR_huawei2023: start (variant gcr, trace huawei2023)
 2026-12-04T06:52:32Z [wasteless1] start: 17 systems, 130 runs (dry=False)
 2026-12-04T06:52:57Z [wasteless1] start: 17 systems, 130 runs (dry=False)
+2026-12-04T06:55:12Z [wasteless1] s16: 36 functions deployed and configured in 135 s
+2026-12-04T06:55:12Z [wasteless1] s16 NC_twitter: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 PRCP_twitter: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 WL_0.75_twitter: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 WL_1.0_twitter: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 GCR_twitter: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 WL_0.5_twitter: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 NC_azure2019: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 GCR_azure2019: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 WL_0.5_azure2019: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 PRCP_azure2019: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 NC_huawei2023: already collected, skipped
+2026-12-04T06:55:12Z [wasteless1] s16 WL_0.5_huawei2023: already collected, skipped
+2026-12-04T06:56:11Z [wasteless1] s18: 30 functions deployed and configured in 59 s
