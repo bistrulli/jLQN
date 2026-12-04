@@ -1,11 +1,3 @@
-2026-12-03T15:41:18Z [wasteless1] deploy s04nc-entr2 failed (attempt 3/3)
-2026-12-03T15:41:18Z [wasteless1] deploy s04nc-entr6 failed (attempt 3/3)
-2026-12-03T15:42:20Z [wasteless1] deploy s04gcr-entr1 failed (attempt 1/3)
-2026-12-03T15:42:20Z [wasteless1] deploy s04gcr-entr2 failed (attempt 1/3)
-2026-12-03T15:43:22Z [wasteless1] deploy s04gcr-entr2 failed (attempt 2/3)
-2026-12-03T15:43:22Z [wasteless1] deploy s04gcr-entr1 failed (attempt 2/3)
-2026-12-03T15:44:24Z [wasteless1] deploy s04gcr-entr2 failed (attempt 3/3)
-2026-12-03T15:44:24Z [wasteless1] deploy s04gcr-entr1 failed (attempt 3/3)
 2026-12-03T15:45:24Z [wasteless1] ERROR deploy s04: deploy s04nc-entr1 failed 3 times, see /home/emilio-imt/lanes/wasteless1/work/s04/nc/lqn04-7f.lqn/Entr1/deploy.log; retrying once in the foreground
 2026-12-03T15:45:30Z [wasteless1] deploy s04nc-entr6 failed (attempt 1/3)
 2026-12-03T15:45:30Z [wasteless1] deploy s04nc-entr5 failed (attempt 1/3)
@@ -398,3 +390,11 @@ Creating Revision.......................Terminated
 2026-12-04T12:41:45Z [wasteless1] s02 GCR_twitter: collected; flags none
 2026-12-04T12:42:28Z [wasteless1] s02 NC_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T12:42:29Z [wasteless1] s02 WL_0.5_twitter: start (variant w50, trace twitter)
+2026-12-04T12:51:37Z [wasteless1] collection s02 NC_twitter failed (HTTP 500 from https://logging.googleapis.com/v2/entries:list: {
+  "error": {
+    "code": 500,
+    "message": "Internal error encountered.",
+    "status": "INTERNAL"
+  }
+}
+); retry in 120 s
