@@ -41,6 +41,7 @@ def trace_shape_cls(monkeypatch: pytest.MonkeyPatch) -> type:
     monkeypatch.setitem(sys.modules, "locust", stub)
     monkeypatch.setattr(sys, "dont_write_bytecode", True)  # no __pycache__ in driver_tmpl
     monkeypatch.delenv("WL_TRACE", raising=False)
+    monkeypatch.delenv("WL_LOAD_SCALE", raising=False)
     spec = importlib.util.spec_from_file_location("traceShape_under_test", TRACE_SHAPE)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -137,3 +138,40 @@ def test_playback_mechanism_unchanged(
     assert shape.tick() == (shape.data[600 % n], 1)
     shape.run_time = 601.0
     assert shape.tick() is None
+
+
+@pytest.mark.parametrize("raw", ["", "1", "1.0"])
+def test_load_scale_one_is_2025_behaviour(
+    trace_shape_cls: type, monkeypatch: pytest.MonkeyPatch, raw: str
+) -> None:
+    monkeypatch.chdir(DRIVER_DIR)
+    monkeypatch.setenv("WL_LOAD_SCALE", raw)
+    shape = trace_shape_cls()
+    assert list(shape.data) == rescale_2025(twitter_raw())
+    assert shape.scale == 1.0
+
+
+@pytest.mark.parametrize("name", [None, "azure2019"])
+def test_load_scale_scales_users(
+    trace_shape_cls: type, monkeypatch: pytest.MonkeyPatch, name: str | None
+) -> None:
+    monkeypatch.chdir(DRIVER_DIR)
+    if name is not None:
+        monkeypatch.setenv("WL_TRACE", name)
+    full = list(trace_shape_cls().data)
+    monkeypatch.setenv("WL_LOAD_SCALE", "0.2")
+    shape = trace_shape_cls()
+    assert np.allclose(shape.data, [0.2 * v for v in full], rtol=0, atol=1e-9)
+    assert np.isclose(max(shape.data), 0.2 * (SHIFT + MOD)) and np.isclose(min(shape.data), 0.2 * SHIFT)
+    shape.run_time = 30.0
+    assert shape.tick() == (shape.data[30], 1)
+
+
+@pytest.mark.parametrize("raw", ["0", "-0.5", "1.5", "abc"])
+def test_load_scale_invalid_fails_loudly(
+    trace_shape_cls: type, monkeypatch: pytest.MonkeyPatch, raw: str
+) -> None:
+    monkeypatch.chdir(DRIVER_DIR)
+    monkeypatch.setenv("WL_LOAD_SCALE", raw)
+    with pytest.raises(ValueError):
+        trace_shape_cls()

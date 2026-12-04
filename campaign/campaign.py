@@ -305,11 +305,13 @@ class Lane:
         zero = self.wait_zero(services)
         entr0 = self.variant_dir(s, v) / "Entr0"
         t0 = now()
-        self.log(f"{s['sid']} {label}: start (variant {v}, trace {trace})")
+        scale = float(s.get("load_scale", 1.0))  # par systems above the CPU quota at full load (make_queue.py)
+        self.log(f"{s['sid']} {label}: start (variant {v}, trace {trace}"
+                 + (f", users x{scale:g})" if scale != 1.0 else ")"))
         locust = str(REPO / ".venv" / "bin" / "locust")
         r = self.sh([locust, "--headless", "--csv", str(d / label), "-f", "SimpleWorkload.py,traceShape.py",
                      "--users", "1", f"--host=https://{self.region}-{self.project}.cloudfunctions.net/"],
-                    cwd=entr0, env={"WL_TRACE": trace}, timeout=RUN_S + 600, check=False, out=d / f"{label}_locust.log")
+                    cwd=entr0, env={"WL_TRACE": trace, "WL_LOAD_SCALE": repr(scale)}, timeout=RUN_S + 600, check=False, out=d / f"{label}_locust.log")
         t1 = now()
         if (entr0 / "clientrt.txt").exists():
             shutil.move(str(entr0 / "clientrt.txt"), str(d / f"{label}_clientrt.txt"))
@@ -318,7 +320,7 @@ class Lane:
                  *self.functions(s)], cwd=entr0, check=False, out=d / f"{label}_metrics.log")
         meta = {"sid": s["sid"], "cls": s["cls"], "model": s["model"], "label": label, "variant": v, "trace": trace,
                 "cfg": s["variants"][v]["cfg"], "prefix": s["variants"][v]["prefix"], "t0": iso(t0), "t1": iso(t1),
-                "from_zero": zero, "locust_exit": r.returncode, "services": services}
+                "from_zero": zero, "locust_exit": r.returncode, "services": services, "load_scale": scale}
         (d / f"{label}_window.json").write_text(json.dumps(meta, indent=1))
         self.log(f"{s['sid']} {label}: done in {(t1 - t0).total_seconds():.0f} s, collection at t1 + {COLLECT_AFTER_S} s")
         pending.append(ex.submit(self.collect_later, s, meta))

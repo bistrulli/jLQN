@@ -21,6 +21,17 @@ def resolveTraceFile(traceFile):
         return os.path.join(os.path.dirname(os.path.abspath(__file__)), TRACE_NAMES[choice])
     return choice
 
+def loadScale():
+    # Optional env var WL_LOAD_SCALE in (0, 1]: users = scale x the users of the rescaled trace (FGCS 2026: par
+    # systems whose no-concurrency deployment would exceed the project's CPU quota). Unset/empty -> 1 (2025).
+    raw = os.environ.get("WL_LOAD_SCALE", "")
+    if not raw:
+        return 1.0
+    scale = float(raw)
+    if not 0 < scale <= 1:
+        raise ValueError(f"WL_LOAD_SCALE must be in (0, 1]: {raw}")
+    return scale
+
 def loadTrace(traceFile):
     if traceFile.lower().endswith(".csv"):
         # first column, header row skipped (traces/*.csv: one column "requests")
@@ -49,6 +60,9 @@ class traceShape(LoadTestShape):
         mx = max(self.data)
         mn = min(self.data)
         self.data = [(v - mn)/(mx-mn)*self.mod+self.shift for v in self.data]
+        self.scale = loadScale()
+        if self.scale != 1.0:
+            self.data = [v * self.scale for v in self.data]
 
     def tick(self):
         run_time = self.get_run_time()
