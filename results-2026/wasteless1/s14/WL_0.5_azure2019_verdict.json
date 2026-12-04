@@ -1,0 +1,25 @@
+{
+ "label": "WL_0.5_azure2019",
+ "duration_s": 601.0,
+ "locust": {
+  "requests": 13656,
+  "failures": 0,
+  "rt_mean_ms": 7916.60970795063,
+  "rt_p95_ms": 17000.0
+ },
+ "billable_s": 226591.28850966928,
+ "cost_usd": 5.978668680271973,
+ "starts": 893,
+ "instances_max": 401,
+ "delivery_min": 0.9903420451299629,
+ "service_time_max_dev": 0.12752013329630674,
+ "not_from_zero": false,
+ "short_run": false,
+ "incomplete": false,
+ "delivery_low": false,
+ "service_time_off": false,
+ "requests_429_max_share": 7.140307033202428e-05,
+ "throttled": false,
+ "loader_cpu": false,
+ "censored": true
+}
