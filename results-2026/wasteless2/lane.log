@@ -1,6 +1,3 @@
-2026-12-04T03:49:13Z [wasteless2] p03 NC_twitter: collected; flags ['delivery_low', 'throttled']
-2026-12-04T03:50:01Z [wasteless2] p03 WL_SEAMS_twitter: done in 602 s, collection at t1 + 540 s
-2026-12-04T03:50:02Z [wasteless2] p03 WL_0.5_twitter: start (variant w50, trace twitter)
 2026-12-04T03:59:15Z [wasteless2] p03 WL_SEAMS_twitter: collected; flags ['delivery_low', 'throttled']
 2026-12-04T04:00:04Z [wasteless2] p03 WL_0.5_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T04:00:05Z [wasteless2] p03 GCR_twitter: start (variant gcr, trace twitter)
@@ -398,3 +395,6 @@ For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/tr
 2026-12-04T20:49:24Z [wasteless2] p15r WL_0.5_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T20:49:25Z [wasteless2] p15r GCR_twitter: start (variant gcr, trace twitter, users x0.14)
 2026-12-04T20:50:10Z [wasteless2] s01az: 28 functions deployed and configured in 649 s
+2026-12-04T20:58:40Z [wasteless2] p15r WL_0.5_twitter: collected; flags none
+2026-12-04T20:59:27Z [wasteless2] p15r GCR_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T20:59:28Z [wasteless2] p15r WL_SEAMS_twitter: start (variant sms, trace twitter, users x0.14)
