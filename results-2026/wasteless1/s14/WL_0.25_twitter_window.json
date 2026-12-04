@@ -1,0 +1,24 @@
+{
+ "sid": "s14",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn14-9f.lqn",
+ "label": "WL_0.25_twitter",
+ "variant": "w25",
+ "trace": "twitter",
+ "cfg": "WL_0.25",
+ "prefix": "s14w25-",
+ "t0": "2026-12-04T00:22:43Z",
+ "t1": "2026-12-04T00:32:44Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s14w25-entr1",
+  "s14w25-entr2",
+  "s14w25-entr3",
+  "s14w25-entr4",
+  "s14w25-entr5",
+  "s14w25-entr6",
+  "s14w25-entr7",
+  "s14w25-entr8"
+ ]
+}
