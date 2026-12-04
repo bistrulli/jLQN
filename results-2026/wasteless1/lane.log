@@ -1,4 +1,3 @@
-2026-12-03T16:08:12Z [wasteless1] deploy s04nc-entr3 failed (attempt 3/3):   [WARNING] Failed to find vendored functions-framework dependency. Installing version 2.0.1. |   [INFO] A new revision will be deployed serving with 100% traffic. | ERROR: (gcloud.beta.functions.deploy) ResponseError: status=[403], code=[], message=[Permission 'run.services.setIamPolicy' denied on resource 'projects/wasteless1/locations/us-central1/services/s04nc-entr3' (or resource may not exist).]
 2026-12-03T16:11:00Z [wasteless1] ERROR deploy s04: deploy s04nc-entr1 failed 3 times, see /home/emilio-imt/lanes/wasteless1/work/s04/nc/lqn04-7f.lqn/Entr1/deploy.log; retrying once in the foreground
 2026-12-03T16:41:19Z [wasteless1] start: 1 systems, 11 runs (dry=False)
 2026-12-03T16:41:44Z [wasteless1] ERROR deploy s04: bash update.sh 1 400... exit 143: Deploying...
@@ -398,3 +397,4 @@ Creating Revision.......................Terminated
 2026-12-04T14:40:13Z [wasteless1] s08 GCR_twitter: collected; flags none
 2026-12-04T14:41:03Z [wasteless1] s08 NC_twitter: done in 602 s, collection at t1 + 540 s
 2026-12-04T14:41:04Z [wasteless1] s08 WL_0.5_twitter: start (variant w50, trace twitter)
+2026-12-04T14:50:18Z [wasteless1] s08 NC_twitter: collected; flags none
