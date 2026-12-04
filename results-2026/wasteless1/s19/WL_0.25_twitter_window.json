@@ -1,0 +1,22 @@
+{
+ "sid": "s19",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn19-6f.lqn",
+ "label": "WL_0.25_twitter",
+ "variant": "w25",
+ "trace": "twitter",
+ "cfg": "WL_0.25",
+ "prefix": "s19w25-",
+ "t0": "2026-12-04T10:42:01Z",
+ "t1": "2026-12-04T10:52:02Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s19w25-entr1",
+  "s19w25-entr2",
+  "s19w25-entr3",
+  "s19w25-entr4",
+  "s19w25-entr5"
+ ],
+ "load_scale": 1.0
+}
