@@ -1,0 +1,21 @@
+{
+ "sid": "s13",
+ "cls": "synch",
+ "model": "campaign/models/20250522_synch/lqn13-6f.lqn",
+ "label": "WL_0.5_huawei2023",
+ "variant": "w50",
+ "trace": "huawei2023",
+ "cfg": "WL_0.5",
+ "prefix": "s13w50-",
+ "t0": "2026-12-03T23:50:03Z",
+ "t1": "2026-12-04T00:00:04Z",
+ "from_zero": true,
+ "locust_exit": 0,
+ "services": [
+  "s13w50-entr1",
+  "s13w50-entr2",
+  "s13w50-entr3",
+  "s13w50-entr4",
+  "s13w50-entr5"
+ ]
+}
