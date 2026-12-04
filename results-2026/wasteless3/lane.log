@@ -299,3 +299,6 @@ Creating Revision.............................Terminated
 2026-12-04T06:38:14Z [wasteless3] a10 WL_SEAMS_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T06:38:15Z [wasteless3] a11 GCR_twitter: start (variant gcr, trace twitter)
 2026-12-04T06:47:27Z [wasteless3] a10 WL_SEAMS_twitter: collected; flags none
+2026-12-04T06:48:08Z [wasteless3] a10: 52 functions deleted
+2026-12-04T06:48:16Z [wasteless3] a11 GCR_twitter: done in 601 s, collection at t1 + 540 s
+2026-12-04T06:48:17Z [wasteless3] a11 NC_twitter: start (variant nc, trace twitter)
