@@ -1,6 +1,3 @@
-2026-12-03T15:45:24Z [wasteless1] ERROR deploy s04: deploy s04nc-entr1 failed 3 times, see /home/emilio-imt/lanes/wasteless1/work/s04/nc/lqn04-7f.lqn/Entr1/deploy.log; retrying once in the foreground
-2026-12-03T15:45:30Z [wasteless1] deploy s04nc-entr6 failed (attempt 1/3)
-2026-12-03T15:45:30Z [wasteless1] deploy s04nc-entr5 failed (attempt 1/3)
 2026-12-03T15:45:30Z [wasteless1] deploy s04nc-entr3 failed (attempt 1/3)
 2026-12-03T15:45:31Z [wasteless1] deploy s04nc-entr2 failed (attempt 1/3)
 2026-12-03T15:45:31Z [wasteless1] deploy s04nc-entr1 failed (attempt 1/3)
@@ -398,3 +395,6 @@ Creating Revision.......................Terminated
   }
 }
 ); retry in 120 s
+2026-12-04T12:52:30Z [wasteless1] s02 WL_0.5_twitter: done in 602 s, collection at t1 + 540 s
+2026-12-04T12:52:31Z [wasteless1] s02 WL_SEAMS_twitter: start (variant sms, trace twitter)
+2026-12-04T12:53:58Z [wasteless1] s02 NC_twitter: collected; flags none
