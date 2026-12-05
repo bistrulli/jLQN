@@ -85,7 +85,7 @@ def scan_project(pid: str, out: list[Finding], errors: list[str]) -> None:
     for c in call("container.googleapis.com", "container", "clusters", "list"):
         auto = (c.get("autopilot") or {}).get("enabled")
         out.append(Finding("HIGH", pid, "GKE", c.get("name", "?"), c.get("location", "?"), c.get("status", "?"),
-                           f"{'autopilot' if auto else 'standard'}, nodes {c.get('currentNodeCount', '?')}"))
+                           f"{'autopilot' if auto else 'standard'}, nodes {c.get('currentNodeCount', 0)}"))
     for s in call("run.googleapis.com", "run", "services", "list"):
         md = s.get("metadata") or {}
         tmpl = ((s.get("spec") or {}).get("template") or {}).get("metadata") or {}
