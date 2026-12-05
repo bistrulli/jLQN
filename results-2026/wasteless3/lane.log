@@ -1,5 +1,3 @@
-2026-12-04T04:20:05Z [wasteless3] a06: 15 functions deleted
-2026-12-04T04:22:51Z [wasteless3] a07 WL_0.5_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-04T04:22:51Z [wasteless3] a07 NC_twitter: start (variant nc, trace twitter)
 2026-12-04T04:32:03Z [wasteless3] a07 WL_0.5_twitter: collected; flags none
 2026-12-04T04:32:52Z [wasteless3] a07 NC_twitter: done in 601 s, collection at t1 + 540 s
@@ -398,3 +396,5 @@
 2026-12-05T00:13:53Z [wasteless3] x13r: 30 functions deleted
 2026-12-05T00:15:19Z [wasteless3] x19r GCR_twitter: done in 601 s, collection at t1 + 540 s
 2026-12-05T00:15:19Z [wasteless3] x19r NC_twitter: start (variant nc, trace twitter, users x0.7)
+2026-12-05T00:24:29Z [wasteless3] x19r GCR_twitter: collected; flags ['delivery_low', 'service_time_off']
+2026-12-05T00:25:22Z [wasteless3] x19r NC_twitter: done in 602 s, collection at t1 + 540 s
